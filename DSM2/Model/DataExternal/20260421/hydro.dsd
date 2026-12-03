@@ -1,0 +1,37 @@
+
+     HECDSS Condensed Catalog of Record Pathnames in File C:\Users\esimon\DSM2\delta-model-automation\DSM2\Model\DataExter
+
+     Catalog Created on Dec 3, 2026 at  9:20     File Created on Apr 22, 2026
+     Number of Records:   3158                   DSS Version 6-WE,  File 6-KE
+     Sort Order: ABCFED
+
+ Tag    A Part     B Part    C Part          F Part           E Part   D Part
+
+ T2532  FILL+CHAN  BYOLO040  FLOW            DWR-DMS          1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    CHCCC006  FLOW-DIVERSION  DWR-DMS          1HOUR    01MAY2009 - 01APR2026
+ T2532  - - - -    CHDMC004  FLOW-EXPORT     DWR-DMS          1HOUR    01MAR2026 - 01MAY2026
+ T2532  - - - -    CHSWP003  FLOW-EXPORT     DWR-DMS          1HOUR    01MAR2026 - 01MAY2026
+ T2532  - - - -    CHVCT001  FLOW-EXPORT     DWR-DMS          1HOUR    01JAN2013 - 01APR2026
+ T2532  - - - -    RCAL009   FLOW            DWR-DMS          1HOUR    01JAN2007 - 01MAY2026
+ T2532  - - - -    RCSM075   FLOW            DWR-DMS          1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    ROLD034   FLOW-EXPORT     DWR-DMS          1HOUR    01MAY2009 - 01APR2026
+ T2532  - - - -    RSAC054   STAGE           DWR-DMS          15MIN    01MAR2026 - 01DEC2027
+ T2532  - - - -    RSAC155   FLOW            DWR-DMS          1HOUR    01JAN2007 - 01MAY2026
+ T2532  - - - -    RSAN112   FLOW            DWR-DMS          1HOUR    01JAN2007 - 01MAY2026
+ T2532  - - - -    SLBAR002  FLOW-EXPORT     DWR-DMS          1HOUR    01JAN2013 - 01MAY2026
+ T2532  HIST+CHAN  LIS       FLOW            DWR-OM-JOC-DSM2  1DAY     01JAN2007 - 01JAN2026
+ T2532  - - - -    - - - -   - - - - - - -   - - - - - - -    1HOUR    01JAN2007 - 01APR2026
+ T2532  HIST+GATE  CHWST000  POS             DWR-OM-JOC-DSM2  IR-YEAR  01JAN2026
+ T2532  RLTM+CHAN  CHCCC006  FLOW-DIVERSION  DWR-OM-JOC-DSM2  1DAY     01JAN2009 - 01JAN2026
+ T2532  - - - -    CHDMC004  FLOW-EXPORT     DWR-OM-JOC       1DAY     01JAN2026
+ T2532  - - - -    CHSWP003  FLOW-EXPORT     DWR-OM-JOC       1DAY     01JAN2026
+ T2532  - - - -    CHVCT001  FLOW-EXPORT     DWR-OM-JOC-DSM2  1DAY     01JAN2013 - 01JAN2026
+ T2532  - - - -    RCAL009   FLOW            DWR-OM-JOC-DSM2  1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    RCSM075   FLOW            DWR-OM-JOC-DSM2  1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    ROLD034   FLOW-EXPORT     DWR-OM-JOC-DSM2  1DAY     01JAN2009 - 01JAN2026
+ T2532  - - - -    RSAC054   STAGE           CDEC             1HOUR    01MAR2026 - 01APR2026
+ T2532  - - - -    RSAC155   FLOW            DWR-OM-JOC-DSM2  1DAY     01JAN2026
+ T2532  - - - -    - - - -   - - - - - - -   - - - - - - -    1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    RSAN112   FLOW            DWR-OM-JOC-DSM2  1DAY     01JAN2026
+ T2532  - - - -    - - - -   - - - - - - -   - - - - - - -    1HOUR    01JAN2007 - 01APR2026
+ T2532  - - - -    SLBAR002  FLOW-EXPORT     DWR-OM-JOC       1DAY     01JAN2026

@@ -1,0 +1,10 @@
+This worksheet is used to develop input data for DSM2 and for the weekly real-time assessment summary report.
+""
+Workflow:
+"Thuy Washburn at CVO sends Adam Witt four csv files with measured and forecast data based on four OMR scenarios (-6,500, -5,000, -3,500, -2000)"
+Adam copies flow_export_review.xlsx from previous week into current week input folder
+Adam copies csv data provided by CVO into the four data sheets in this folder and renames them to match CVO sheet names
+Adam updates cell A3 in plot_example worksheet to align with forecast start date for current week
+"If necessary, Adam extends data in each sheet by copying the last day and repeating that value into the future up to 3 weeks after the forecast start date"
+Figures and tables from plot_example are copied over to the current week's real-time assessment
+Adam sends weekly flow value and flow bin categories to Roja for ZOI plot labels

@@ -1,0 +1,24 @@
+
+     HECDSS Condensed Catalog of Record Pathnames in File C:\Users\esimon\DSM2\delta-model-automation\DSM2\Model\DataExter
+
+     Catalog Created on Dec 3, 2026 at  9:16     File Created on Jan 20, 2026
+     Number of Records:     30                   DSS Version 6-WE,  File 6-KE
+     Sort Order: ABCFED
+
+ Tag  A Part     B Part    C Part          F Part             E Part   D Part
+
+ T2   FORE+CHAN  BYOLO040  FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    CHCCC006  FLOW-DIVERSION  DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    CHDMC004  FLOW-EXPORT     DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    CHSWP003  FLOW-EXPORT     DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    CHVCT001  FLOW-EXPORT     DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    CHWST000  FLOW-ALLOTMENT  DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    - - - -   FLOW-MAX        DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    RCAL009   FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    RCSM075   FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    RMKL070   FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    ROLD034   FLOW-EXPORT     DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    RSAC155   FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    RSAN112   FLOW            DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   - - - -    SLBAR002  FLOW-EXPORT     DSM2-20260120-21A  1DAY     01JAN2025 - 01JAN2026
+ T2   FORE+GATE  CHWST000  POS             DSM2-20260120-21A  IR-YEAR  01JAN2025 - 01JAN2026

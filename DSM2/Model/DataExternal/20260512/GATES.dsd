@@ -1,0 +1,28 @@
+
+     HECDSS Condensed Catalog of Record Pathnames in File C:\Users\esimon\DSM2\delta-model-automation\DSM2\Model\DataExter
+
+     Catalog Created on Dec 3, 2026 at  9:04     File Created on May 14, 2026
+     Number of Records:    102                   DSS Version 6-WE,  File 6-KE
+     Sort Order: ABCFED
+
+ Tag   A Part     B Part      C Part             F Part        E Part     D Part
+
+ T102  HIST+GATE  GL_CN       INSTALL            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   PIPE_OP_DOWN       DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   WEIRELEVATION      DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   WEIRWIDTH          DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    MID_R       INSTALL            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   PIPE_OP_DOWN       DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   WEIRELEVATION      DWR-BDO       IR-DECADE  01JAN2000 - 01JAN2020
+ T102  - - - -    MTZSL       BOATLOCK_OP        DWR-ESO       IR-DECADE  01JAN2000 - 01JAN2020
+ T102  - - - -    - - - - -   FLASHBOARD_OP      DWR-ESO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   MOD_FLASHBOARD_OP  DWR-ESO       IR-DECADE  01JAN1990 - 01JAN2010
+ T102  - - - -    - - - - -   RADIAL_FRACT       DWR-ESO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   RADIAL_OP          DWR-ESO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    OLD_R       INSTALL            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    - - - - -   PIPE_OP_DOWN       DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2020
+ T102  - - - -    ORHRB       PIPEELEV           DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2010
+ T102  - - - -    - - - - -   PIPE_OP            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2010
+ T102  - - - -    - - - - -   WEIR_OP            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2010
+ T102  - - - -    ORHRB_FALL  WEIR_OP            DWR-BDO       IR-DECADE  01JAN1990 - 01JAN2010
+ T102  - - - -    RSAC128     POS                DWR-DMS-DSM2  IR-YEAR    01JAN1990 - 01JAN2026
