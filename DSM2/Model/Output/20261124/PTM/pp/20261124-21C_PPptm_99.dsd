@@ -1,0 +1,27 @@
+
+     HECDSS Condensed Catalog of Record Pathnames in File C:\Users\esimon\DSM2\delta-model-automation\DSM2\Model\Output\20
+
+     Catalog Created on Dec 3, 2026 at 15:52     File Created on Dec 3, 2026
+     Number of Records:     36                   DSS Version 6-WE,  File 6-WE
+     Sort Order: ABCFED
+
+ Tag  A Part     B Part        C Part     F Part        E Part  D Part
+
+ T36  PTMV8.2.2  DECKER        FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    DIVERSION_AG  FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    EXPORT_CVP    FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    EXPORT_SWP    FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    FRANKS        PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    GS            PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    GS_FLUX       FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    MIDDLERIVER   FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    OLDRIVER      FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    PASS_RIO      FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    PAST_CHIPPS   FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    PAST_MTZ      FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    RIO           PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    STM           PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    STM_FLUX      FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    SUT           PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    SUT_FLUX      FLUX       20261124-21C  15MIN   01NOV2026 - 01DEC2026
+ T36  - - - -    WHOLE         PTM_GROUP  20261124-21C  15MIN   01NOV2026 - 01DEC2026
