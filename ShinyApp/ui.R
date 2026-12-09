@@ -145,7 +145,7 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using current Delta condition flows or test your own. Review or edit the flow inputs below, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the map, charts, and tables."
+                "Run using current Delta condition flows or test your own. Review or edit the flow inputs below, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the map, charts, and tables. Click on the (i) icon near each figure title for additional details. Note: Real time data will display after a few seconds."
               )
             )
           ),
@@ -156,7 +156,7 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using current Delta condition flows or test your own. Review or edit the inputs below and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below."
+                "Run using current Delta condition flows or test your own. Review or edit the inputs below and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below. Click on the (i) icon near each figure title for additional details. Note: Real time data will display after a few seconds."
               )
             )
           )
@@ -172,7 +172,7 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using historical Delta condition flows or historical OMRI scenario flows. Select the archive week and flow source, review the read-only 7-day average inputs, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the maps, bar charts, tables, and Event Horizon plot."
+                "Run using historical Delta condition flows or historical OMRI scenario flows. Select the archive week and flow source, review the read-only 7-day average inputs, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the maps, bar charts, tables, and Event Horizon plot. Click on the (i) icon near each figure title for additional details."
               )
             )
           ),
@@ -183,7 +183,7 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using historical Delta condition flows or historical OMRI scenario flows. Select the archive week and flow source, review the read-only 7-day average inputs, and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below."
+                "Run using historical Delta condition flows or historical OMRI scenario flows. Select the archive week and flow source, review the read-only 7-day average inputs, and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below. Click on the (i) icon near each figure title for additional details."
               )
             )
           )
@@ -1112,7 +1112,7 @@ ui <- dashboardPage(
     title = tags$div(
       style = "display:flex;align-items:center;",
       tags$img(src = "logo.png", height = "30px", style = "margin-right:10px;"),
-      tags$span("*DRAFT Entrainment Dashboard", style = "font-family:Segoe UI Semibold;font-size:16px;")
+      tags$span("Entrainment Dashboard", style = "font-family:Segoe UI Semibold;font-size:16px;")
     )
   ),
   
@@ -2392,7 +2392,7 @@ ui <- dashboardPage(
                       div(
                         style = "margin-left: 30px;margin-right:50px;",
                         
-                        h1("*DRAFT Entrainment Dashboard"),
+                        h1("Entrainment Dashboard"),
                         h4("Version:",
                            tags$code(style = "margin-left:20px",
                                      paste0("  ", APP_VERSION, "  ")
@@ -2610,10 +2610,10 @@ ui <- dashboardPage(
                                 "pattern of entrainment into an intuitive distance-based metric.",
                                 "For a selected entrainment-risk threshold, the Event Horizon",
                                 "represents the shortest channel distance from Clifton Court",
-                                "Forebay to the upstream boundary of the corresponding high-risk",
+                                "Forebay to the Central Delta of the corresponding high-risk",
                                 "zone along the Old and Middle River corridor. A larger Event",
                                 "Horizon indicates that the selected risk level extends farther",
-                                "upstream, while a smaller Event Horizon indicates that the risk",
+                                "into the Central Delta, while a smaller Event Horizon indicates that the risk",
                                 "is more geographically constrained near the export facilities."
                               )
                             ),
@@ -2711,12 +2711,6 @@ ui <- dashboardPage(
                                  tags$b(","),
                                  tags$b("Italic", style = "font-style: italic"),
                                  "styles applied where appropriate. Additional accessibility features have been implemented or are planned for future releases to further improve accessibility:"
-                              ),
-                              h5(style = "margin-left: 60px; text-align: justify;","	- Adjustable text size: A text size adjustment option is available, allowing users to change the font size from small to large to improve readability. The default text size is Medium."),
-                              p(style = "text-align: center;",
-                                tags$span(style = "font-size: 0.83em;margin-right:20px;","Small"),
-                                tags$span(style = "font-size: 1.17em;margin-right:20px;","Medium"),
-                                tags$span(style = "font-size: 2.00em;","Large")
                               ),
                               h5(style = "margin-left: 60px; text-align: justify;","  - Colorblind-friendly color palette: A color palette option is available, allowing users to switch between different plot color schemes. By default, the application uses the Viridis color palette, which is designed to be perceptually uniform and accessible for users with color vision deficiency. Users may also switch to a high-contrast color palette to enhance visibility."),
                               h4("Browser Compatibility:"),
@@ -2866,7 +2860,7 @@ ui <- dashboardPage(
           icon("info-circle"),
           tags$span(
             tags$b("How to use this page: "),
-            "Use Library of runs to compare saved scenarios, OMRI Comparison to compare archive forecasts, or Compare 2 Scenarios to run two user-defined sets of inputs. Run or select scenarios first; charts and tables appear independently of the map. To create a spatial comparison, click Generate Spatial Map in that section. Map interpolation may take longer than model predictions; a loading indicator shows its progress and any reported error. PTM and Event Horizon support maps; ECO-PTM results use charts and tables."
+            "Use Library of runs to compare scenarios that have first been run in the Exploration and/or the Weekly Assessments tab, OMRI Comparison to compare archive forecasts, or Compare 2 Scenarios to run two user-defined sets of inputs. Run or select scenarios first; charts and tables appear independently of the map. To create a spatial comparison, click Generate Spatial Map in that section. Map interpolation may take longer than model predictions; a loading indicator shows its progress and any reported error. PTM and Event Horizon support maps; ECO-PTM results use charts and tables."
           )
         ),
         

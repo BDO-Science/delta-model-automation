@@ -12731,7 +12731,7 @@ server <- function(input, output, session) {
         "Josh Israel"
       ),
       Role = c(
-        "Activity Lead",
+        "Activity Lead (Administrator Contact)",
         "App Developer",
         "App Developer",
         "Model Developer",
@@ -12754,8 +12754,12 @@ server <- function(input, output, session) {
         rows = 6:6
       )|>
       tab_row_group(
+        label = html("<strong><em>Contra Costa Water District</strong></em>"), 
+        rows = 4:5
+      )|>
+      tab_row_group(
         label = html("<strong><em>Stantec</strong></em>"), 
-        rows = 1:5
+        rows = 1:3
       )|>
       cols_align(
         align = "center",
