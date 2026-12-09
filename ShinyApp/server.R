@@ -6961,11 +6961,22 @@ server <- function(input, output, session) {
       geometry = grid_polygons
     )
     
-    # Keep cells whose centers fall inside the Delta boundary.
-    grid_centers <- sf::st_centroid(
-      grid_sf
-    )
+    # ------------------------------------------------------------
+    # Restrict interpolation to the DSM2 domain.
+    #
+    # Exclude grid cells west of approximately Chipps Island.
+    # This prevents extrapolated entrainment shading from
+    # extending unnecessarily into western Suisun Bay.
+    # ------------------------------------------------------------
     
+    # Approximate western boundary near Chipps Island.
+    # Adjust slightly east/west if needed.
+    DSM2_WEST_LONGITUDE <- -121.87
+    
+    # Calculate grid cell centers.
+    grid_centers <- sf::st_centroid(grid_sf)
+    
+    # Identify cells inside the Delta boundary.
     inside_delta <- lengths(
       sf::st_intersects(
         grid_centers,
@@ -6973,14 +6984,32 @@ server <- function(input, output, session) {
       )
     ) > 0
     
+    # Convert grid centers to longitude/latitude.
+    grid_centers_wgs84 <- sf::st_transform(
+      grid_centers,
+      4326
+    )
+    
+    grid_coordinates <- sf::st_coordinates(
+      grid_centers_wgs84
+    )
+    
+    # Keep only cells east of the western DSM2 boundary.
+    inside_model_domain <- (
+      grid_coordinates[, "X"] >= DSM2_WEST_LONGITUDE
+    )
+    
+    # Apply both spatial restrictions.
+    keep_cells <- inside_delta & inside_model_domain
+    
     grid_sf <- grid_sf[
-      inside_delta,
+      keep_cells,
       ,
       drop = FALSE
     ]
     
     grid_centers <- grid_centers[
-      inside_delta,
+      keep_cells,
       ,
       drop = FALSE
     ]
@@ -8461,7 +8490,32 @@ server <- function(input, output, session) {
     is_ptm <- grepl('PTM Emulator',as.character(model[1]),fixed=TRUE)
     run_ids <- unique(as.character(df$Saved_Run_ID)); run_ids <- run_ids[!is.na(run_ids)]
     if (length(run_ids)==0L) run_ids <- 'Scenario'
-    colors <- stats::setNames(viridisLite::viridis(length(run_ids)),run_ids)
+    # Scenario colors: avoid bright yellow and maintain
+    # distinguishable colors when several scenarios overlap.
+    
+    scenario_palette <- c(
+      "#0072B2",  # Blue
+      "#D55E00",  # Orange-red
+      "#009E73",  # Green
+      "#CC79A7",  # Purple
+      "#56B4E9",  # Light blue
+      "#A6761D",  # Brown
+      "#882255",  # Dark pink
+      "#332288"   # Dark purple
+    )
+    
+    # Generate additional colors if more than 8 scenarios
+    # are included.
+    if (length(run_ids) > length(scenario_palette)) {
+      scenario_palette <- grDevices::colorRampPalette(
+        scenario_palette
+      )(length(run_ids))
+    }
+    
+    colors <- stats::setNames(
+      scenario_palette[seq_along(run_ids)],
+      run_ids
+    )
     overlays <- character()
     if (is_eh) {
       for (rid in run_ids) {
@@ -8515,11 +8569,35 @@ server <- function(input, output, session) {
         for (rid in run_ids) {
           d <- df[as.character(df$Saved_Run_ID)==rid,,drop=FALSE]
           if (!nrow(d)) next
-          map <- leaflet::addCircleMarkers(map,lng=d$longitude,lat=d$latitude,
-                                           radius=4+9*sqrt(d$score/100),color=unname(colors[rid]),
-                                           fillOpacity=0.5,weight=2,group=rid,
-                                           popup=paste0('<b>',rid,'</b><br>DSM2 node: ',d$DSM2_Node,
-                                                        '<br>Predicted entrainment: ',sprintf('%.1f%%',d$score)))
+          map <- leaflet::addCircleMarkers(
+            map,
+            lng = d$longitude,
+            lat = d$latitude,
+            
+            # Circle size represents predicted entrainment
+            radius = 4 + 9 * sqrt(d$score / 100),
+            
+            # Scenario-specific color
+            color = unname(colors[rid]),
+            fillColor = unname(colors[rid]),
+            
+            # Keep the outline visible
+            opacity = 0.85,
+            weight = 2,
+            
+            # Transparent fill to reveal overlapping scenarios
+            fill = TRUE,
+            fillOpacity = 0.20,
+            
+            group = rid,
+            
+            popup = paste0(
+              '<b>', rid, '</b>',
+              '<br>DSM2 node: ', d$DSM2_Node,
+              '<br>Predicted entrainment: ',
+              sprintf('%.1f%%', d$score)
+            )
+          )
           overlays <- c(overlays,rid)
         }
       }
@@ -10802,7 +10880,14 @@ server <- function(input, output, session) {
       )
     })
     
-    
+    # Store the entrainment threshold used for the most recent model run.
+    # Changing the UI selection alone will not update the maps.
+    executed_ptm_threshold <- eventReactive(
+      input[[paste0("run_", prefix, "_ptm")]],
+      {
+        as.numeric(input[[paste0(prefix, "_ptm_threshold")]])
+      }
+    )
     output[[paste0(
       prefix,
       "_ptm7_map"
@@ -10820,12 +10905,7 @@ server <- function(input, output, session) {
       make_combined_ptm_eh_map(
         ptm_df = ptm_data,
         eh_df = selected_eh_result(),
-        threshold = as.numeric(
-          input[[paste0(
-            prefix,
-            "_ptm_threshold"
-          )]]
-        )
+        threshold = executed_ptm_threshold()
       )
     })
     
@@ -10842,12 +10922,7 @@ server <- function(input, output, session) {
       
       make_ptm_map(
         data,
-        as.numeric(
-          input[[paste0(
-            prefix,
-            "_ptm_threshold"
-          )]]
-        )
+        executed_ptm_threshold()
       )
     })
     
@@ -10891,10 +10966,7 @@ server <- function(input, output, session) {
         
         plot <- make_ptm_png_plot(
           df = ptm_data,
-          threshold = input[[paste0(
-            prefix,
-            "_ptm_threshold"
-          )]],
+          threshold = executed_ptm_threshold(),
           title = paste(
             condition_label,
             ": 7-Day PTM Entrainment and Event Horizon"
@@ -10956,10 +11028,7 @@ server <- function(input, output, session) {
         
         plot <- make_ptm_png_plot(
           df = ptm_data,
-          threshold = input[[paste0(
-            prefix,
-            "_ptm_threshold"
-          )]],
+          threshold = executed_ptm_threshold(),
           title = paste(
             condition_label,
             ": 30-Day PTM Entrainment Risk Map"

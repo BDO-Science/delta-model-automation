@@ -1092,9 +1092,90 @@ run_page <- function(prefix, title, theme_class) {
                     )
                   ),
                   
-                  div(
-                    class = "wide-table-scroll",
-                    tableOutput(paste0(prefix, "_eco_table"))
+                  fluidRow(
+                    
+                    # LEFT PANEL: ECO-PTM MODEL RESULTS
+                    column(
+                      width = 7,
+                      
+                      h4(
+                        "ECO-PTM Predictions",
+                        style = "font-weight:600; margin-bottom:15px;"
+                      ),
+                      
+                      div(
+                        class = "wide-table-scroll",
+                        tableOutput(paste0(prefix, "_eco_table"))
+                      )
+                    ),
+                    
+                    # RIGHT PANEL: STATIC MIGRATION ROUTES FIGURE
+                    column(
+                      width = 5,
+                      
+                      div(
+                        style = paste(
+                          "background:#FFFFFF;",
+                          "border:1px solid #E0E0E0;",
+                          "border-radius:6px;",
+                          "padding:15px;"
+                        ),
+                        
+                        h4(
+                          "Juvenile Salmonid Migration Routes",
+                          style = paste(
+                            "font-weight:600;",
+                            "margin-top:0;",
+                            "margin-bottom:15px;"
+                          )
+                        ),
+                        
+                        tags$img(
+                          src = "ECOPTMPathways.png",
+                          alt = paste(
+                            "DSM2 computational grid showing five",
+                            "juvenile salmonid migration routes",
+                            "from Freeport to Chipps Island."
+                          ),
+                          style = paste(
+                            "width:100%;",
+                            "height:auto;",
+                            "display:block;",
+                            "margin:auto;"
+                          )
+                        ),
+                        
+                        tags$p(
+                          style = paste(
+                            "font-size:12px;",
+                            "line-height:1.5;",
+                            "color:#555;",
+                            "margin-top:12px;"
+                          ),
+                          
+                          "DSM2 computational grid and juvenile salmonid ",
+                          "migration routes from Freeport to Chipps Island. ",
+                          "Sac R. = Sacramento River, ",
+                          "Sut. Sl. = Sutter Slough, ",
+                          "Stm. Sl. = Steamboat Slough, ",
+                          "Geo. Sl. = Georgiana Slough, ",
+                          "DCC = Delta Cross Channel."
+                        ),
+                        
+                        tags$p(
+                          style = "font-size:12px; margin-bottom:0;",
+                          
+                          tags$strong("Source: "),
+                          
+                          tags$a(
+                            "San Francisco Estuary and Watershed Science",
+                            href = "https://doi.org/10.15447/sfews.2024v22iss4art4",
+                            target = "_blank",
+                            rel = "noopener noreferrer"
+                          )
+                        )
+                      )
+                    )
                   )
                 )
               )
