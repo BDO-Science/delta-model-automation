@@ -2485,7 +2485,7 @@ server <- function(input, output, session) {
   
   add_reset_view_control <- function(
     map,
-    lng = -121.60,
+    lng = -121.84,
     lat = 38.05,
     zoom = 9
   ) {
@@ -3046,7 +3046,7 @@ server <- function(input, output, session) {
       ) %>%
       add_reset_view_control(zoom = 9) %>%
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 9
       )
@@ -6882,9 +6882,154 @@ server <- function(input, output, session) {
         )
       )
   }
+  # ============================================================
+  # STATIC INTERPOLATION GRID CACHE
+  # ============================================================
+  
+  # Cache grid geometry for each requested resolution.
+  # The cache persists for the lifetime of the R process.
+  
+  entrainment_grid_cache <- new.env(
+    parent = emptyenv()
+  )
+  
+  get_cached_entrainment_grid <- function(
+    grid_cell_size = 600
+  ) {
+    
+    cache_key <- paste0(
+      "grid_",
+      grid_cell_size
+    )
+    
+    # Return existing grid if available
+    if (exists(
+      cache_key,
+      envir = entrainment_grid_cache,
+      inherits = FALSE
+    )) {
+      
+      message(
+        "[GRID CACHE] Using existing grid: ",
+        cache_key
+      )
+      
+      return(get(
+        cache_key,
+        envir = entrainment_grid_cache,
+        inherits = FALSE
+      ))
+    }
+    
+    message(
+      "[GRID CACHE] Building new grid: ",
+      cache_key
+    )
+    
+    # Prepare Delta boundary
+    boundary_utm <- delta_boundary %>%
+      sf::st_make_valid() %>%
+      sf::st_transform(26910) %>%
+      sf::st_union()
+    
+    # Generate grid polygons
+    grid_polygons <- sf::st_make_grid(
+      boundary_utm,
+      cellsize = grid_cell_size,
+      what = "polygons",
+      square = TRUE
+    )
+    
+    grid_sf <- sf::st_sf(
+      grid_id = seq_along(grid_polygons),
+      geometry = grid_polygons
+    )
+    
+    # Calculate cell centers
+    grid_centers <- sf::st_centroid(grid_sf)
+    
+    # Keep cells within Delta boundary
+    inside_delta <- lengths(
+      sf::st_intersects(
+        grid_centers,
+        boundary_utm
+      )
+    ) > 0
+    
+    # Western cutoff near Chipps Island
+    DSM2_WEST_LONGITUDE <- -121.84
+    
+    grid_centers_wgs84 <- sf::st_transform(
+      grid_centers,
+      4326
+    )
+    
+    grid_coordinates <- sf::st_coordinates(
+      grid_centers_wgs84
+    )
+    
+    inside_model_domain <- (
+      grid_coordinates[, "X"] >= DSM2_WEST_LONGITUDE
+    )
+    
+    keep_cells <- inside_delta & inside_model_domain
+    
+    grid_sf <- grid_sf[
+      keep_cells,
+      ,
+      drop = FALSE
+    ]
+    
+    grid_centers <- grid_centers[
+      keep_cells,
+      ,
+      drop = FALSE
+    ]
+    
+    # Prepare geometry for Leaflet once
+    grid_display <- sf::st_transform(
+      grid_sf,
+      4326
+    )
+    
+    boundary_display <- sf::st_transform(
+      sf::st_as_sf(boundary_utm),
+      4326
+    )
+    
+    # Convert interpolation locations once
+    center_sp <- methods::as(
+      grid_centers,
+      "Spatial"
+    )
+    
+    # Store prepared objects
+    cached <- list(
+      grid_sf = grid_sf,
+      grid_display = grid_display,
+      grid_centers = grid_centers,
+      center_sp = center_sp,
+      boundary_utm = boundary_utm,
+      boundary_display = boundary_display
+    )
+    
+    assign(
+      cache_key,
+      cached,
+      envir = entrainment_grid_cache
+    )
+    
+    message(
+      "[GRID CACHE] Grid cached with ",
+      nrow(grid_sf),
+      " cells."
+    )
+    
+    return(cached)
+  }
   make_entrainment_risk_surface <- function(
     nodes,
-    grid_cell_size = 300,
+    grid_cell_size = 400,
     idp = 2,
     nmax = 6,
     maximum_distance = 300000
@@ -6937,91 +7082,28 @@ server <- function(input, output, session) {
     )
     
     # ------------------------------------------------------------
-    # 2. Prepare the Delta boundary in projected coordinates
+    # 2-3. Retrieve cached interpolation grid
     # ------------------------------------------------------------
     
-    boundary_utm <- delta_boundary %>%
-      sf::st_make_valid() %>%
-      sf::st_transform(26910) %>%
-      sf::st_union()
-    
-    # ------------------------------------------------------------
-    # 3. Build a regular polygon grid in EPSG:26910
-    # ------------------------------------------------------------
-    
-    grid_polygons <- sf::st_make_grid(
-      boundary_utm,
-      cellsize = grid_cell_size,
-      what = "polygons",
-      square = TRUE
+    cached_grid <- get_cached_entrainment_grid(
+      grid_cell_size = grid_cell_size
     )
     
-    grid_sf <- sf::st_sf(
-      grid_id = seq_along(grid_polygons),
-      geometry = grid_polygons
-    )
+    # Retrieve prepared spatial objects
+    grid_sf <- cached_grid$grid_sf
     
-    # ------------------------------------------------------------
-    # Restrict interpolation to the DSM2 domain.
-    #
-    # Exclude grid cells west of approximately Chipps Island.
-    # This prevents extrapolated entrainment shading from
-    # extending unnecessarily into western Suisun Bay.
-    # ------------------------------------------------------------
+    grid_centers <- cached_grid$grid_centers
     
-    # Approximate western boundary near Chipps Island.
-    # Adjust slightly east/west if needed.
-    DSM2_WEST_LONGITUDE <- -121.87
+    boundary_utm <- cached_grid$boundary_utm
     
-    # Calculate grid cell centers.
-    grid_centers <- sf::st_centroid(grid_sf)
+    # Reuse previously prepared interpolation locations
+    center_sp <- cached_grid$center_sp
     
-    # Identify cells inside the Delta boundary.
-    inside_delta <- lengths(
-      sf::st_intersects(
-        grid_centers,
-        boundary_utm
-      )
-    ) > 0
-    
-    # Convert grid centers to longitude/latitude.
-    grid_centers_wgs84 <- sf::st_transform(
-      grid_centers,
-      4326
-    )
-    
-    grid_coordinates <- sf::st_coordinates(
-      grid_centers_wgs84
-    )
-    
-    # Keep only cells east of the western DSM2 boundary.
-    inside_model_domain <- (
-      grid_coordinates[, "X"] >= DSM2_WEST_LONGITUDE
-    )
-    
-    # Apply both spatial restrictions.
-    keep_cells <- inside_delta & inside_model_domain
-    
-    grid_sf <- grid_sf[
-      keep_cells,
-      ,
-      drop = FALSE
-    ]
-    
-    grid_centers <- grid_centers[
-      keep_cells,
-      ,
-      drop = FALSE
-    ]
     surface_timer$mark(
-      "grid-created",
-      paste0("cells_inside_delta=", nrow(grid_sf))
-    )
-    
-    validate(
-      need(
-        nrow(grid_sf) > 0,
-        "The Delta interpolation grid could not be created."
+      "grid-ready",
+      paste0(
+        "cells=", nrow(grid_sf),
+        "; cached=TRUE"
       )
     )
     
@@ -7029,15 +7111,13 @@ server <- function(input, output, session) {
     # 4. Interpolate at the polygon centers
     # ------------------------------------------------------------
     
+    # Convert current model predictions to spatial format
     node_sp <- methods::as(
       nodes_valid,
       "Spatial"
     )
     
-    center_sp <- methods::as(
-      grid_centers,
-      "Spatial"
-    )
+    # center_sp is already prepared in the cached grid
     
     idw_result <- gstat::idw(
       formula = entrainment ~ 1,
@@ -7062,11 +7142,14 @@ server <- function(input, output, session) {
     
     grid_sf$risk <- interpolated_values
     
-    grid_sf <- grid_sf %>%
-      dplyr::filter(
-        !is.na(risk),
-        is.finite(risk)
-      )
+    valid_cells <- !is.na(grid_sf$risk) &
+      is.finite(grid_sf$risk)
+    
+    grid_sf <- grid_sf[
+      valid_cells,
+      ,
+      drop = FALSE
+    ]
     
     validate(
       need(
@@ -7090,8 +7173,14 @@ server <- function(input, output, session) {
     # sent to Leaflet. No RasterLayer reprojection is needed.
     # ------------------------------------------------------------
     
-    grid_display <- grid_sf %>%
-      sf::st_transform(4326)
+    # Reuse cached Leaflet geometry
+    grid_display <- cached_grid$grid_display[
+      valid_cells,
+      ,
+      drop = FALSE
+    ]
+    
+    grid_display$risk <- grid_sf$risk
     
     surface_timer$mark(
       "complete",
@@ -7099,14 +7188,13 @@ server <- function(input, output, session) {
     )
     list(
       grid = grid_display,
+      
       nodes = sf::st_transform(
         nodes_valid,
         4326
       ),
-      boundary = sf::st_transform(
-        sf::st_as_sf(boundary_utm),
-        4326
-      )
+      
+      boundary = cached_grid$boundary_display
     )
   }
   make_entrainment_threshold_contour <- function(
@@ -7529,7 +7617,7 @@ server <- function(input, output, session) {
         options = leaflet::layersControlOptions(collapsed = FALSE)
       ) %>%
       add_reset_view_control(zoom = 9) %>%
-      leaflet::setView(lng = -121.60, lat = 38.05, zoom = 9)
+      leaflet::setView(lng = -121.84, lat = 38.05, zoom = 9)
   }
   
   make_ptm_comparison_png_plot <- function(df, map_bounds = NULL, title = "PTM Scenario Comparison") {
@@ -7741,7 +7829,7 @@ server <- function(input, output, session) {
     
     risk_surface <- make_entrainment_risk_surface(
       nodes = sf_nodes,
-      grid_cell_size = 300,
+      grid_cell_size = 400,
       idp = 2,
       nmax = 6,
       maximum_distance = 300000
@@ -7928,7 +8016,7 @@ server <- function(input, output, session) {
         zoom = 9
       ) %>%
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 9
       )
@@ -8244,7 +8332,7 @@ server <- function(input, output, session) {
       ) %>%
       
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 9
       )
@@ -8449,7 +8537,7 @@ server <- function(input, output, session) {
       ) %>%
       add_reset_view_control(zoom = 10) %>%
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 10
       )
@@ -8460,7 +8548,7 @@ server <- function(input, output, session) {
   ccwd_minimal_map <- function(label) {
     leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>%
       leaflet::addTiles() %>%
-      leaflet::setView(lng=-121.60,lat=38.05,zoom=9) %>%
+      leaflet::setView(lng=-121.84,lat=38.05,zoom=9) %>%
       leaflet::addControl(html=paste0('<div style="background:white;padding:10px;border:1px solid #ccc;border-radius:5px;">',label,'</div>'),position='topright')
   }
   
@@ -8476,7 +8564,7 @@ server <- function(input, output, session) {
     if (!'Scenario_Name' %in% names(df)) df$Scenario_Name <- as.character(df$Saved_Run_ID)
     if (!'Prediction_Final' %in% names(df)) return(ccwd_minimal_map('Predictions are missing from the comparison data.'))
     map <- leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>% leaflet::addTiles() %>%
-      leaflet::setView(lng=-121.60,lat=38.05,zoom=9)
+      leaflet::setView(lng=-121.84,lat=38.05,zoom=9)
     # Optional geographic layers must never prevent the prediction markers from loading.
     map <- tryCatch({
       if (inherits(delta_boundary,'sf') && nrow(delta_boundary)>0L)
@@ -8694,7 +8782,7 @@ server <- function(input, output, session) {
       
       add_reset_view_control(zoom = 10) |>
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 10
       )
@@ -13351,7 +13439,7 @@ server <- function(input, output, session) {
       
       add_reset_view_control(zoom = 9) %>%
       leaflet::setView(
-        lng = -121.60,
+        lng = -121.84,
         lat = 38.05,
         zoom = 9
       )

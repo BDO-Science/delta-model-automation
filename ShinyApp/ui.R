@@ -757,11 +757,63 @@ run_page <- function(prefix, title, theme_class) {
                       
                       br(),
                       
-                      tags$h4("30-Day Estimated Entrainment Percentage by Location (DSM2 Node)"),
+                      tags$h4(
+                        "30-Day Estimated Entrainment Percentage by Location (DSM2 Node)"
+                      ),
                       
-                      div(
-                        class = "wide-table-scroll",
-                        tableOutput(paste0(prefix, "_ptm30_table"))
+                      fluidRow(
+                        
+                        # LEFT: 30-day entrainment results table
+                        column(
+                          width = 7,
+                          
+                          div(
+                            class = "wide-table-scroll",
+                            tableOutput(paste0(prefix, "_ptm30_table"))
+                          )
+                        ),
+                        
+                        # RIGHT: 30-day DSM2 node reference map
+                        column(
+                          width = 5,
+                          
+                          div(
+                            style = paste(
+                              "background:#FFFFFF;",
+                              "border:1px solid #E0E0E0;",
+                              "border-radius:6px;",
+                              "padding:12px;"
+                            ),
+                            
+                            tags$h4(
+                              "30-Day Entrainment Model Nodes",
+                              style = "font-weight:600; margin-top:0;"
+                            ),
+                            
+                            tags$img(
+                              src = "Emulator30DayNodes.png",
+                              alt = "DSM2 channels and 30-day entrainment emulator nodes",
+                              style = paste(
+                                "width:100%;",
+                                "max-width:600px;",
+                                "height:auto;",
+                                "display:block;",
+                                "margin:auto;"
+                              )
+                            ),
+                            
+                            tags$p(
+                              "DSM2 channel network and the 39 nodes used by the ",
+                              "30-day entrainment emulator.",
+                              style = paste(
+                                "font-size:12px;",
+                                "color:#555;",
+                                "margin-top:10px;",
+                                "line-height:1.5;"
+                              )
+                            )
+                          )
+                        )
                       )
                     )
                   )
@@ -818,8 +870,59 @@ run_page <- function(prefix, title, theme_class) {
                   status = status_name,
                   solidHeader = TRUE,
                   
-                  tableOutput(
-                    paste0(prefix, "_ptm7_table")
+                  fluidRow(
+                    
+                    # LEFT: 7-day entrainment results table
+                    column(
+                      width = 7,
+                      
+                      div(
+                        class = "wide-table-scroll",
+                        tableOutput(paste0(prefix, "_ptm7_table"))
+                      )
+                    ),
+                    
+                    # RIGHT: 7-day DSM2 node reference map
+                    column(
+                      width = 5,
+                      
+                      div(
+                        style = paste(
+                          "background:#FFFFFF;",
+                          "border:1px solid #E0E0E0;",
+                          "border-radius:6px;",
+                          "padding:12px;"
+                        ),
+                        
+                        tags$h4(
+                          "7-Day Entrainment Model Nodes",
+                          style = "font-weight:600; margin-top:0;"
+                        ),
+                        
+                        tags$img(
+                          src = "Emulator7DayNodes.png",
+                          alt = "DSM2 channels and 7-day entrainment emulator nodes",
+                          style = paste(
+                            "width:100%;",
+                            "max-width:600px;",
+                            "height:auto;",
+                            "display:block;",
+                            "margin:auto;"
+                          )
+                        ),
+                        
+                        tags$p(
+                          "DSM2 channel network and the 15 nodes used by the ",
+                          "7-day entrainment emulator.",
+                          style = paste(
+                            "font-size:12px;",
+                            "color:#555;",
+                            "margin-top:10px;",
+                            "line-height:1.5;"
+                          )
+                        )
+                      )
+                    )
                   )
                 )
               )
