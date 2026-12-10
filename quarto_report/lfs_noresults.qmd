@@ -1,0 +1,83 @@
+**PTM Results Evaluation Period:** `r fmt_date(forecast_start_date)` – `r fmt_date(forecast_end_date)`
+
+**Particles Injected:** N/A. As of `r paste0(format(forecast_start_date, "%B "), as.integer(format(forecast_start_date, "%d")), ", ", format(forecast_start_date, "%Y"))`, the first SLS survey did not catch any LFS. Therefore, LFS Entrainment Estimates are not included in this week’s forecast summary.
+
+**PTM Injection Location:** Node(s) within each Delta Region identified in the maps below.
+
+**PTM Analysis Method:** LFS larva abundance is estimated in each Enhanced Delta Smelt Monitoring (EDSM) program subregion. Cumulative particle flux into CVP and SWP facilities is represented in PTM by one injection location per subregion. LFS larva entrainment is estimated by multiplying the LFS subregion abundance by cumulative particle flux into CVP and SWP facilities from the corresponding subregion injection point. LFS entrainment from each subregion is added together and reported at the LFS Region scale identified on the map below.
+
+::: notes
+**Notes:**
+
+- LFS regions and their corresponding DSM2 injection nodes are shown in @fig-longfin-regions-noresults, while EDSM subregions and their corresponding DSM2 injection nodes are shown in @fig-longfin-subregions-noresults.
+
+- No DSM2 nodes are west of the West Suisun Bay subregion, so the furthest west node in the DSM2 domain is used to represent particle entrainment for all subregions west of West Suisun Bay.
+
+- The DSM2 node used as an injection point, EDSM subregion, and LFS Region for reporting are shown in @tbl-longfin-nodes-noresults.
+
+- Regional and Delta-wide longfin smelt (LFS) larval population is estimated using SLS survey data and volumetric expansion methods developed by the Six-Agency Monitoring Survey Design Team.
+:::
+
+```{r}
+#| label: fig-longfin-regions-noresults
+#| fig-cap: "LFS Regions in the Sacramento-San Joaquin Delta"
+#| out-width: "90%"
+#| fig-align: center
+
+insert_static_figure(
+  "map_delta_longfinsmelt_region.png"
+)
+```
+
+The map shows the seven LFS regions — Sacramento/North Delta, Eastern Delta, Lower San Joaquin, Lower Sacramento, South Delta, Suisun, and Western Delta — each distinguished by a different color. DSM2 channels and node locations are also displayed, with node numbers labeled throughout the map.
+
+```{=latex}
+\clearpage
+\begin{landscape}
+```
+
+```{r}
+#| label: tbl-sls-processing-noresults
+#| tbl-cap: "Percent of Smelt Larva Survey Sample Results Processed"
+
+create_static_csv_table(
+  "static_sls_processing.csv"
+)
+```
+
+```{=latex}
+\end{landscape}
+\clearpage
+```
+
+::: key
+*Key: SLS = Smelt Larva Survey*
+:::
+
+The DSM2 node used as an injection point, EDSM subregion, and LFS Region for reporting are shown in the following table.
+
+```{r}
+#| label: tbl-longfin-nodes-noresults
+#| tbl-cap: "DSM2 Injection Node, Corresponding EDSM subregion, and LFS Region"
+
+create_static_csv_table(
+  "static_longfin_nodes.csv"
+)
+```
+
+```{=latex}
+\clearpage
+```
+
+```{r}
+#| label: fig-longfin-subregions-noresults
+#| fig-cap: "EDSM Subregions and DSM2 Node Locations in the Sacramento-San Joaquin Delta"
+#| out-width: "90%"
+#| fig-align: center
+
+insert_static_figure(
+  "map_delta_longfinsmelt.png"
+)
+```
+
+The map shows the 27 EDSM program subregions, each distinguished by a different color, spanning waterways from the Upper Sacramento River and North Delta down through the South Delta, Suisun Marsh, and San Pablo Bay. DSM2 node locations are displayed throughout the map with node numbers labeled, representing the injection points used to estimate cumulative particle flux into CVP and SWP facilities for each corresponding subregion.
