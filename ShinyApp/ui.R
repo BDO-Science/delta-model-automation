@@ -7,7 +7,7 @@ library(gt)
 source("ccwd_qgcd_excel.R", local=TRUE)
 CCWD_QGCD_DEFAULT <- ccwd_qgcd_default_or_na()
 APP_NAME <- "Entrainment Dashboard"
-APP_VERSION <- "1.1.0"
+APP_VERSION <- "1.1.1"
 
 # Scenario Comparison uses the same 2026 LightGBM feature inputs as Exploration.
 compare_ccwd_card <- function(id, label, value, description=NULL, kind="text") {
@@ -2606,7 +2606,7 @@ ui <- dashboardPage(
                            )
                         ),
                         h4("Date Last Updated:", weight = "bold", 
-                           tags$b("2026-12-01")
+                           tags$b("2026-12-11")
                         ),
                         
                         
@@ -2978,6 +2978,51 @@ ui <- dashboardPage(
                           
                           div(
                             style = "margin-left: 60px;",
+                            tags$div(
+                              style = paste(
+                                "margin-bottom: 24px;",
+                                "padding-left: 12px;",
+                                "border-left: 4px solid #3c8dbc;"
+                              ),
+                              
+                              h4(
+                                style = "margin-bottom: 8px; font-weight: 600;",
+                                "Version ",
+                                tags$code(
+                                  "1.1.1",
+                                  style = "font-weight: 400; margin-left: 10px;"
+                                ),
+                                tags$small(
+                                  style = paste(
+                                    "margin-left: 10px;",
+                                    "color: #777777;",
+                                    "font-weight: normal;"
+                                  ),
+                                  "December 11, 2026"
+                                )
+                              ),
+                              
+                              h5(
+                                style = "line-height: 1.6; margin: 6px 0 6px 30px; font-weight: normal;",
+                                tags$b("-Added: "),
+                                "Static DSM2 entrainment-node and ECO-PTM migration-route reference maps; ",
+                                "updated contact information, funding acknowledgments, and GitHub links."
+                              ),
+                              
+                              h5(
+                                style = "line-height: 1.6; margin: 6px 0 6px 30px; font-weight: normal;",
+                                tags$b("-Improved: "),
+                                "About, Exploration, and Scenario Comparison layouts and documentation; ",
+                                "map basemaps, spatial shading, and rendering performance."
+                              ),
+                              
+                              h5(
+                                style = "line-height: 1.6; margin: 6px 0 6px 30px; font-weight: normal;",
+                                tags$b("-Fixed: "),
+                                "Removed unused controls and refined map visualization behavior ",
+                                "for clearer interpretation of entrainment results."
+                              )
+                            ),
                             
                             tags$div(
                               style = paste(
