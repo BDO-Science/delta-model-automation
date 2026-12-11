@@ -145,7 +145,12 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using current Delta condition flows or test your own. Review or edit the flow inputs below, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the map, charts, and tables. Click on the (i) icon near each figure title for additional details. Note: Real time data will display after a few seconds."
+                "Run using current Delta condition flows or test your own. Review or edit the flow inputs below, select the risk threshold, and click Run Models. Model processing may take a few minutes. Results will appear below in the map, charts, and tables. Click on the (i) icon near each figure title for additional details. Current observed-flow data will display after retrieval."
+              ),
+              tags$div(class = "exploration-current-data-note",
+                uiOutput("exploration_current_data_summary_ptm"),
+                tags$a("View data sources and calculation methods in Data Access",
+                       href = "#", onclick = "$('.sidebar-menu a[data-value=\"data\"]').click(); return false;")
               )
             )
           ),
@@ -156,7 +161,12 @@ run_page <- function(prefix, title, theme_class) {
               icon("info-circle"),
               tags$span(
                 tags$b("How to use this page: "),
-                "Run using current Delta condition flows or test your own. Review or edit the inputs below and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below. Click on the (i) icon near each figure title for additional details. Note: Real time data will display after a few seconds."
+                "Run using current Delta condition flows or test your own. Review or edit the inputs below and click Run Models. Model processing may take a few minutes. ECO-PTM results will appear in the results table below. Click on the (i) icon near each figure title for additional details. Current observed-flow data will display after retrieval."
+              ),
+              tags$div(class = "exploration-current-data-note",
+                uiOutput("exploration_current_data_summary_eco"),
+                tags$a("View data sources and calculation methods in Data Access",
+                       href = "#", onclick = "$('.sidebar-menu a[data-value=\"data\"]').click(); return false;")
               )
             )
           )
@@ -1344,7 +1354,16 @@ ui <- dashboardPage(
         }
         
         .data-access-parameter-table .gt_table {
-          min-width: 640px;
+          width: 100% !important;
+          min-width: 0 !important;
+          max-width: 100% !important;
+          table-layout: fixed;
+        }
+        .data-access-parameter-table .gt_table th,
+        .data-access-parameter-table .gt_table td {
+          white-space: normal !important;
+          overflow-wrap: anywhere;
+          word-break: normal;
         }
         
         .data-access-parameter-table .gt_sourcenotes {
@@ -2676,6 +2695,12 @@ ui <- dashboardPage(
                               "."
                             )
                           ),
+                          h3("Funding and Development Acknowledgment"),
+                          p("The Entrainment Dashboard Shiny App development was directed by and completed in coordination with the U.S. Department of the Interior, Bureau of Reclamation, California-Great Basin Region, Bay-Delta Office."),
+                          p("Application source code: ",
+                            tags$a("BDO-Science/delta-model-automation on GitHub",
+                                   href = "https://github.com/BDO-Science/delta-model-automation",
+                                   target = "_blank", rel = "noopener noreferrer")),
                           h3(
                             "Purpose and Scientific Foundation"
                           ),
@@ -3044,13 +3069,144 @@ ui <- dashboardPage(
           icon("info-circle"),
           tags$span(
             tags$b("How to use this page: "),
-            "Use Library of runs to compare scenarios that have first been run in the Exploration and/or the Weekly Assessments tab, OMRI Comparison to compare archive forecasts, or Compare 2 Scenarios to run two user-defined sets of inputs. Run or select scenarios first; charts and tables appear independently of the map. To create a spatial comparison, click Generate Spatial Map in that section. Map interpolation may take longer than model predictions; a loading indicator shows its progress and any reported error. PTM and Event Horizon support maps; ECO-PTM results use charts and tables."
+            "Use Compare 2 Scenarios to run two user-defined sets of inputs, Library of runs to compare scenarios that have first been run in the Exploration and/or the Weekly Assessments tab, or Weekly Assessments Comparison to compare archive forecasts. Run or select scenarios first; charts and tables appear independently of the map. To create a spatial comparison, click Generate Spatial Map in that section. Map interpolation may take longer than model predictions; a loading indicator shows its progress and any reported error. PTM and Event Horizon support maps; ECO-PTM results use charts and tables."
           )
         ),
         
         tabsetPanel(
           id = "comparison_sections",
           
+          tabPanel(
+            "Compare 2 Scenarios",
+            fluidRow(
+              box(
+                width = 6, title = "Scenario 1", status = "warning", solidHeader = TRUE, class="compare-scenario-panel",
+                tags$div(class="compare-loading-cover", tags$div(class="compare-loading-pill", icon("spinner", class="fa-spin"), " Running scenario 1 models...")), 
+                tags$div(
+                  class = "section-heading-with-info",
+                  tags$h4("Inputs"),
+                  tags$div(
+                    class = "flow-info-hover",
+                    tags$span(class = "flow-info-trigger", tabindex = "0", role = "button", `aria-label` = "Scenario 1 input information", icon("info-circle")),
+                    tags$div(class = "flow-info-popover", tags$div(class = "flow-info-static", "Scenario 1 is initialized with the same latest observed 7-day average flows used by the Exploration page. Edit any input to create a user-defined scenario, then click Run Scenario 1."))
+                  )
+                ),
+                textInput(
+                  "compare_s1_name",
+                  "Scenario Name:",
+                  "COMPARE_01"
+                ),
+                tags$div(class="compare-fields-heading", "MODEL INPUTS", tags$span("Hover over an info icon for details")),
+                div(class = "compare-input-grid compare-new-model-grid",
+                    compare_ccwd_card("compare_s1_exp", "EXP: Combined CVP and SWP Export (cfs):", "6,000", "Latest observed 7-day average combined export; editable."),
+                    compare_ccwd_card("compare_s1_ver", "VER: San Joaquin River at Vernalis (cfs):", "3,000", "Latest observed 7-day average Vernalis flow."),
+                    compare_ccwd_card("compare_s1_sac", "SAC: Sacramento River at Freeport (cfs):", "18,000", "Latest observed 7-day average Freeport flow."),
+                    compare_ccwd_card("compare_s1_east", "EAST: East-Side River Flow (cfs):", "1,500", "Mokelumne + Calaveras + Cosumnes flows; observed 7-day average."),
+                    compare_ccwd_card("compare_s1_qgcd", "QGCD: Gross Delta Depletion (TAF/month):", if (is.finite(CCWD_QGCD_DEFAULT)) format(round(CCWD_QGCD_DEFAULT), big.mark=",", trim=TRUE) else "Unavailable", "Source: DAYFLOW-based daily gross channel depletion reference. Daily cfs is converted to monthly-equivalent TAF/month and averaged over seven days; the same default as Exploration."),
+                    compare_ccwd_card("compare_s1_qprec", "QPREC: Gross Delta Accretion (TAF/month):", "", "SCKC1 (Stockton Fire Station #4) IEM daily precip_in. For day d: average rainfall d−4 through d, multiply by 682,230 acres / 12,000 to obtain TAF/day, then multiply by calendar days in month. Average seven daily monthly-equivalent values. An isolated missing observation may be estimated from adjacent measured SCKC1 days and explicitly flagged; missing values are never automatically treated as zero."),
+                    compare_ccwd_card("compare_s1_dcc_flow", "DCC: Measured/Scenario Flow (cfs):", "", "Closed gates: 0 cfs. Open gates: use measured CDEC DCC flow when available; if missing, estimate from SAC as 0.1846 × SAC + 306.52 cfs."),
+                    compare_ccwd_card("compare_s1_dcc", "DCC Gate Status:", NULL, "0 = Closed, 1 = Open. In comparison scenarios the user chooses status.", kind="dcc"),
+                    compare_ccwd_card("compare_s1_risk", "Entrainment / Event Horizon Threshold (%):", NULL, "Threshold for PTM map and Event Horizon model.", kind="risk"),
+                    compare_ccwd_card("compare_s1_yol", "YOL: Yolo Bypass Flow (cfs):", "1,000", "SACWEIR plus FREWEIR, 7-day average for ECO-PTM."),
+                    compare_ccwd_card("compare_s1_moke", "MOKE: Mokelumne Flow (cfs):", "800", "7-day mean MOKE flow, for ECO-PTM.")
+                ),
+                actionButton("run_compare_s1", "Run Scenario 1", icon = icon("play"), class = "btn-success compare-run-action", width = "100%"),
+                tags$div(id="compare_s1_status", class="compare-status", `data-state`="idle",
+                         icon("info-circle"), "Ready. Default inputs are available; live source updates may continue loading.")
+              ),
+              box(
+                width = 6, title = "Scenario 2", status = "warning", solidHeader = TRUE, class="compare-scenario-panel",
+                tags$div(class="compare-loading-cover", tags$div(class="compare-loading-pill", icon("spinner", class="fa-spin"), " Running scenario 2 models...")), 
+                tags$div(
+                  class = "section-heading-with-info",
+                  tags$h4("Inputs"),
+                  tags$div(
+                    class = "flow-info-hover",
+                    tags$span(class = "flow-info-trigger", tabindex = "0", role = "button", `aria-label` = "Scenario 2 input information", icon("info-circle")),
+                    tags$div(class = "flow-info-popover", tags$div(class = "flow-info-static", "Scenario 2 starts from the same current-condition baseline as Scenario 1. Change only the variables you want to test, then click Run Scenario 2."))
+                  )
+                ),
+                textInput(
+                  "compare_s2_name",
+                  "Scenario Name:",
+                  "COMPARE_02"
+                ),
+                tags$div(class="compare-fields-heading", "MODEL INPUTS", tags$span("Hover over an info icon for details")),
+                div(class = "compare-input-grid compare-new-model-grid",
+                    compare_ccwd_card("compare_s2_exp", "EXP: Combined CVP and SWP Export (cfs):", "6,000", "Latest observed 7-day average combined export; editable."),
+                    compare_ccwd_card("compare_s2_ver", "VER: San Joaquin River at Vernalis (cfs):", "3,000", "Latest observed 7-day average Vernalis flow."),
+                    compare_ccwd_card("compare_s2_sac", "SAC: Sacramento River at Freeport (cfs):", "18,000", "Latest observed 7-day average Freeport flow."),
+                    compare_ccwd_card("compare_s2_east", "EAST: East-Side River Flow (cfs):", "1,500", "Mokelumne + Calaveras + Cosumnes flows; observed 7-day average."),
+                    compare_ccwd_card("compare_s2_qgcd", "QGCD: Gross Delta Depletion (TAF/month):", if (is.finite(CCWD_QGCD_DEFAULT)) format(round(CCWD_QGCD_DEFAULT), big.mark=",", trim=TRUE) else "Unavailable", "Source: DAYFLOW-based daily gross channel depletion reference. Daily cfs is converted to monthly-equivalent TAF/month and averaged over seven days; the same default as Exploration."),
+                    compare_ccwd_card("compare_s2_qprec", "QPREC: Gross Delta Accretion (TAF/month):", "", "SCKC1 (Stockton Fire Station #4) IEM daily precip_in. For day d: average rainfall d−4 through d, multiply by 682,230 acres / 12,000 to obtain TAF/day, then multiply by calendar days in month. Average seven daily monthly-equivalent values. An isolated missing observation may be estimated from adjacent measured SCKC1 days and explicitly flagged; missing values are never automatically treated as zero."),
+                    compare_ccwd_card("compare_s2_dcc_flow", "DCC: Measured/Scenario Flow (cfs):", "", "Closed gates: 0 cfs. Open gates: use measured CDEC DCC flow when available; if missing, estimate from SAC as 0.1846 × SAC + 306.52 cfs."),
+                    compare_ccwd_card("compare_s2_dcc", "DCC Gate Status:", NULL, "0 = Closed, 1 = Open. In comparison scenarios the user chooses status.", kind="dcc"),
+                    compare_ccwd_card("compare_s2_risk", "Entrainment / Event Horizon Threshold (%):", NULL, "Threshold for PTM map and Event Horizon model.", kind="risk"),
+                    compare_ccwd_card("compare_s2_yol", "YOL: Yolo Bypass Flow (cfs):", "1,000", "SACWEIR plus FREWEIR, 7-day average for ECO-PTM."),
+                    compare_ccwd_card("compare_s2_moke", "MOKE: Mokelumne Flow (cfs):", "800", "7-day mean MOKE flow, for ECO-PTM.")
+                ),
+                actionButton("run_compare_s2", "Run Scenario 2", icon = icon("play"), class = "btn-success compare-run-action", width = "100%"),
+                tags$div(id="compare_s2_status", class="compare-status", `data-state`="idle",
+                         icon("info-circle"), "Ready. Adjust inputs and click Run Scenario 2 when ready.")
+              )
+            ),
+            fluidRow(
+              box(width=12, title="Comparison Controls", status="primary", solidHeader=TRUE,
+                  tags$div(class="section-heading-with-info", tags$h4("Select Output"),
+                           tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison output information", icon("info-circle")),
+                                    tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "After both scenarios have been run, choose which emulator output to compare. PTM and Event Horizon outputs include a spatial comparison map; ECO-PTM outputs are compared in the chart and table."))
+                           )
+                  ),
+                  uiOutput("compare_two_readiness"),
+                  selectInput("compare_two_model", "Model:", choices=c("PTM Emulator 7-Day Entrainment","PTM Emulator 30-Day Entrainment","ECO-PTM Emulator Survival","ECO-PTM Emulator Interior Routing","Event Horizon"), selected="PTM Emulator 7-Day Entrainment"),
+                  conditionalPanel(condition="input.compare_two_model == 'PTM Emulator 7-Day Entrainment' || input.compare_two_model == 'PTM Emulator 30-Day Entrainment'",
+                                   selectInput("compare_two_map_threshold", "Map Risk Threshold (%):", choices=seq(15,80,by=5), selected=25)
+                  )
+              )
+            ),
+            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
+                         tags$div(class="section-heading-with-info", tags$h4("Scenario Comparison Chart"),
+                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison chart information", icon("info-circle")),
+                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "The chart compares Scenario 1 and Scenario 2 for the selected emulator output."))
+                                  )
+                         ), plotlyOutput("compare_two_plot",height=700))),
+            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
+                         tags$div(class="section-heading-with-info", tags$h4("Scenario Spatial Comparison Map"),
+                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Spatial comparison information", icon("info-circle")),
+                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "For PTM outputs, the map compares the two scenarios using the selected risk threshold. For Event Horizon, the predicted channel-path reaches are compared. ECO-PTM outputs do not have map geometry."))
+                                  )
+                         ), actionButton("generate_compare_two_map", "Generate Spatial Map", icon=icon("map"), class="btn-primary comparison-map-action"),
+                tags$div(id="compare_two_map_message", class="comparison-map-message", role="status", `aria-live`="polite", "Select Generate Spatial Map to build the map."),
+                         tags$p(class="figure-note", "Model results appear in the chart and table before spatial interpolation is requested."),
+                         tags$div(class="comparison-map-container",
+                  leafletOutput("compare_two_spatial_map", height = 650),
+                  tags$div(id="compare_two_map_progress", class="comparison-map-progress", role="status", `aria-live`="polite",
+                           tags$div(class="comparison-map-progress-content",
+                                    icon("spinner", class="fa-spin"),
+                                    tags$strong("Generating spatial map"),
+                                    tags$div(class="comparison-map-progress-detail", "Preparing map...")))),
+              downloadButton(
+                "download_compare_two_map",
+                "Download Two-Scenario Map (PNG)",
+                class = "btn-primary map-download"
+              ),
+              tags$p(
+                class = "figure-note",
+                paste(
+                  "Scenario-colored shading is a generalized interpolation of",
+                  "entrainment emulator outputs between supported DSM2 nodes.",
+                  "Opacity represents predicted entrainment percentage;",
+                  "spatial transitions are approximate."
+                )
+              ))),
+            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
+                         tags$div(class="section-heading-with-info", tags$h4("Detailed Scenario Comparison Results"),
+                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison table information", icon("info-circle")),
+                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "The table provides the detailed emulator outputs and input values for Scenario 1 and Scenario 2."))
+                                  )
+                         ), div(class="wide-table-scroll", tableOutput("compare_two_table"))))
+          ),
+
           tabPanel(
             "Library of runs",
             
@@ -3073,18 +3229,6 @@ ui <- dashboardPage(
                         "ECO-PTM Emulator Survival",
                         "ECO-PTM Emulator Interior Routing",
                         "Event Horizon"
-                      )
-                    )
-                  ),
-                  div(
-                    class = "comparison-control-item",
-                    conditionalPanel(
-                      condition = "input.comparison_model == 'PTM Emulator 7-Day Entrainment' || input.comparison_model == 'PTM Emulator 30-Day Entrainment'",
-                      selectInput(
-                        "comparison_map_threshold",
-                        "Map Risk Threshold (%):",
-                        choices = seq(15, 80, by = 5),
-                        selected = 25
                       )
                     )
                   ),
@@ -3223,7 +3367,7 @@ ui <- dashboardPage(
           ),
           
           tabPanel(
-            "OMRI Comparison",
+            "Weekly Assessments Comparison",
             
             fluidRow(
               box(
@@ -3411,136 +3555,6 @@ ui <- dashboardPage(
             )
           ),
           
-          tabPanel(
-            "Compare 2 Scenarios",
-            fluidRow(
-              box(
-                width = 6, title = "Scenario 1", status = "warning", solidHeader = TRUE, class="compare-scenario-panel",
-                tags$div(class="compare-loading-cover", tags$div(class="compare-loading-pill", icon("spinner", class="fa-spin"), " Running scenario 1 models...")), 
-                tags$div(
-                  class = "section-heading-with-info",
-                  tags$h4("Inputs"),
-                  tags$div(
-                    class = "flow-info-hover",
-                    tags$span(class = "flow-info-trigger", tabindex = "0", role = "button", `aria-label` = "Scenario 1 input information", icon("info-circle")),
-                    tags$div(class = "flow-info-popover", tags$div(class = "flow-info-static", "Scenario 1 is initialized with the same latest observed 7-day average flows used by the Exploration page. Edit any input to create a user-defined scenario, then click Run Scenario 1."))
-                  )
-                ),
-                textInput(
-                  "compare_s1_name",
-                  "Scenario Name:",
-                  "COMPARE_01"
-                ),
-                tags$div(class="compare-fields-heading", "MODEL INPUTS", tags$span("Hover over an info icon for details")),
-                div(class = "compare-input-grid compare-new-model-grid",
-                    compare_ccwd_card("compare_s1_exp", "EXP: Combined CVP and SWP Export (cfs):", "6,000", "Latest observed 7-day average combined export; editable."),
-                    compare_ccwd_card("compare_s1_ver", "VER: San Joaquin River at Vernalis (cfs):", "3,000", "Latest observed 7-day average Vernalis flow."),
-                    compare_ccwd_card("compare_s1_sac", "SAC: Sacramento River at Freeport (cfs):", "18,000", "Latest observed 7-day average Freeport flow."),
-                    compare_ccwd_card("compare_s1_east", "EAST: East-Side River Flow (cfs):", "1,500", "Mokelumne + Calaveras + Cosumnes flows; observed 7-day average."),
-                    compare_ccwd_card("compare_s1_qgcd", "QGCD: Gross Delta Depletion (TAF/month):", if (is.finite(CCWD_QGCD_DEFAULT)) format(round(CCWD_QGCD_DEFAULT), big.mark=",", trim=TRUE) else "Unavailable", "Source: DAYFLOW-based daily gross channel depletion reference. Daily cfs is converted to monthly-equivalent TAF/month and averaged over seven days; the same default as Exploration."),
-                    compare_ccwd_card("compare_s1_qprec", "QPREC: Gross Delta Accretion (TAF/month):", "", "SCKC1 (Stockton Fire Station #4) IEM daily precip_in. For day d: average rainfall d−4 through d, multiply by 682,230 acres / 12,000 to obtain TAF/day, then multiply by calendar days in month. Average seven daily monthly-equivalent values. An isolated missing observation may be estimated from adjacent measured SCKC1 days and explicitly flagged; missing values are never automatically treated as zero."),
-                    compare_ccwd_card("compare_s1_dcc_flow", "DCC: Measured/Scenario Flow (cfs):", "", "Closed gates: 0 cfs. Open gates: use measured CDEC DCC flow when available; if missing, estimate from SAC as 0.1846 × SAC + 306.52 cfs."),
-                    compare_ccwd_card("compare_s1_dcc", "DCC Gate Status:", NULL, "0 = Closed, 1 = Open. In comparison scenarios the user chooses status.", kind="dcc"),
-                    compare_ccwd_card("compare_s1_risk", "Entrainment / Event Horizon Threshold (%):", NULL, "Threshold for PTM map and Event Horizon model.", kind="risk"),
-                    compare_ccwd_card("compare_s1_yol", "YOL: Yolo Bypass Flow (cfs):", "1,000", "SACWEIR plus FREWEIR, 7-day average for ECO-PTM."),
-                    compare_ccwd_card("compare_s1_moke", "MOKE: Mokelumne Flow (cfs):", "800", "7-day mean MOKE flow, for ECO-PTM.")
-                ),
-                actionButton("run_compare_s1", "Run Scenario 1", icon = icon("play"), class = "btn-success compare-run-action", width = "100%"),
-                tags$div(id="compare_s1_status", class="compare-status", `data-state`="idle",
-                         icon("info-circle"), "Ready. Default inputs are available; live source updates may continue loading.")
-              ),
-              box(
-                width = 6, title = "Scenario 2", status = "warning", solidHeader = TRUE, class="compare-scenario-panel",
-                tags$div(class="compare-loading-cover", tags$div(class="compare-loading-pill", icon("spinner", class="fa-spin"), " Running scenario 2 models...")), 
-                tags$div(
-                  class = "section-heading-with-info",
-                  tags$h4("Inputs"),
-                  tags$div(
-                    class = "flow-info-hover",
-                    tags$span(class = "flow-info-trigger", tabindex = "0", role = "button", `aria-label` = "Scenario 2 input information", icon("info-circle")),
-                    tags$div(class = "flow-info-popover", tags$div(class = "flow-info-static", "Scenario 2 starts from the same current-condition baseline as Scenario 1. Change only the variables you want to test, then click Run Scenario 2."))
-                  )
-                ),
-                textInput(
-                  "compare_s2_name",
-                  "Scenario Name:",
-                  "COMPARE_02"
-                ),
-                tags$div(class="compare-fields-heading", "MODEL INPUTS", tags$span("Hover over an info icon for details")),
-                div(class = "compare-input-grid compare-new-model-grid",
-                    compare_ccwd_card("compare_s2_exp", "EXP: Combined CVP and SWP Export (cfs):", "6,000", "Latest observed 7-day average combined export; editable."),
-                    compare_ccwd_card("compare_s2_ver", "VER: San Joaquin River at Vernalis (cfs):", "3,000", "Latest observed 7-day average Vernalis flow."),
-                    compare_ccwd_card("compare_s2_sac", "SAC: Sacramento River at Freeport (cfs):", "18,000", "Latest observed 7-day average Freeport flow."),
-                    compare_ccwd_card("compare_s2_east", "EAST: East-Side River Flow (cfs):", "1,500", "Mokelumne + Calaveras + Cosumnes flows; observed 7-day average."),
-                    compare_ccwd_card("compare_s2_qgcd", "QGCD: Gross Delta Depletion (TAF/month):", if (is.finite(CCWD_QGCD_DEFAULT)) format(round(CCWD_QGCD_DEFAULT), big.mark=",", trim=TRUE) else "Unavailable", "Source: DAYFLOW-based daily gross channel depletion reference. Daily cfs is converted to monthly-equivalent TAF/month and averaged over seven days; the same default as Exploration."),
-                    compare_ccwd_card("compare_s2_qprec", "QPREC: Gross Delta Accretion (TAF/month):", "", "SCKC1 (Stockton Fire Station #4) IEM daily precip_in. For day d: average rainfall d−4 through d, multiply by 682,230 acres / 12,000 to obtain TAF/day, then multiply by calendar days in month. Average seven daily monthly-equivalent values. An isolated missing observation may be estimated from adjacent measured SCKC1 days and explicitly flagged; missing values are never automatically treated as zero."),
-                    compare_ccwd_card("compare_s2_dcc_flow", "DCC: Measured/Scenario Flow (cfs):", "", "Closed gates: 0 cfs. Open gates: use measured CDEC DCC flow when available; if missing, estimate from SAC as 0.1846 × SAC + 306.52 cfs."),
-                    compare_ccwd_card("compare_s2_dcc", "DCC Gate Status:", NULL, "0 = Closed, 1 = Open. In comparison scenarios the user chooses status.", kind="dcc"),
-                    compare_ccwd_card("compare_s2_risk", "Entrainment / Event Horizon Threshold (%):", NULL, "Threshold for PTM map and Event Horizon model.", kind="risk"),
-                    compare_ccwd_card("compare_s2_yol", "YOL: Yolo Bypass Flow (cfs):", "1,000", "SACWEIR plus FREWEIR, 7-day average for ECO-PTM."),
-                    compare_ccwd_card("compare_s2_moke", "MOKE: Mokelumne Flow (cfs):", "800", "7-day mean MOKE flow, for ECO-PTM.")
-                ),
-                actionButton("run_compare_s2", "Run Scenario 2", icon = icon("play"), class = "btn-success compare-run-action", width = "100%"),
-                tags$div(id="compare_s2_status", class="compare-status", `data-state`="idle",
-                         icon("info-circle"), "Ready. Adjust inputs and click Run Scenario 2 when ready.")
-              )
-            ),
-            fluidRow(
-              box(width=12, title="Comparison Controls", status="primary", solidHeader=TRUE,
-                  tags$div(class="section-heading-with-info", tags$h4("Select Output"),
-                           tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison output information", icon("info-circle")),
-                                    tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "After both scenarios have been run, choose which emulator output to compare. PTM and Event Horizon outputs include a spatial comparison map; ECO-PTM outputs are compared in the chart and table."))
-                           )
-                  ),
-                  uiOutput("compare_two_readiness"),
-                  selectInput("compare_two_model", "Model:", choices=c("PTM Emulator 7-Day Entrainment","PTM Emulator 30-Day Entrainment","ECO-PTM Emulator Survival","ECO-PTM Emulator Interior Routing","Event Horizon"), selected="PTM Emulator 7-Day Entrainment"),
-                  conditionalPanel(condition="input.compare_two_model == 'PTM Emulator 7-Day Entrainment' || input.compare_two_model == 'PTM Emulator 30-Day Entrainment'",
-                                   selectInput("compare_two_map_threshold", "Map Risk Threshold (%):", choices=seq(15,80,by=5), selected=25)
-                  )
-              )
-            ),
-            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
-                         tags$div(class="section-heading-with-info", tags$h4("Scenario Comparison Chart"),
-                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison chart information", icon("info-circle")),
-                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "The chart compares Scenario 1 and Scenario 2 for the selected emulator output."))
-                                  )
-                         ), plotlyOutput("compare_two_plot",height=700))),
-            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
-                         tags$div(class="section-heading-with-info", tags$h4("Scenario Spatial Comparison Map"),
-                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Spatial comparison information", icon("info-circle")),
-                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "For PTM outputs, the map compares the two scenarios using the selected risk threshold. For Event Horizon, the predicted channel-path reaches are compared. ECO-PTM outputs do not have map geometry."))
-                                  )
-                         ), actionButton("generate_compare_two_map", "Generate Spatial Map", icon=icon("map"), class="btn-primary comparison-map-action"),
-                tags$div(id="compare_two_map_message", class="comparison-map-message", role="status", `aria-live`="polite", "Select Generate Spatial Map to build the map."),
-                         tags$p(class="figure-note", "Model results appear in the chart and table before spatial interpolation is requested."),
-                         tags$div(class="comparison-map-container",
-                  leafletOutput("compare_two_spatial_map", height = 650),
-                  tags$div(id="compare_two_map_progress", class="comparison-map-progress", role="status", `aria-live`="polite",
-                           tags$div(class="comparison-map-progress-content",
-                                    icon("spinner", class="fa-spin"),
-                                    tags$strong("Generating spatial map"),
-                                    tags$div(class="comparison-map-progress-detail", "Preparing map...")))),
-              downloadButton(
-                "download_compare_two_map",
-                "Download Two-Scenario Map (PNG)",
-                class = "btn-primary map-download"
-              ),
-              tags$p(
-                class = "figure-note",
-                paste(
-                  "Scenario-colored shading is a generalized interpolation of",
-                  "entrainment emulator outputs between supported DSM2 nodes.",
-                  "Opacity represents predicted entrainment percentage;",
-                  "spatial transitions are approximate."
-                )
-              ))),
-            fluidRow(box(width=12,status="primary",solidHeader=FALSE,
-                         tags$div(class="section-heading-with-info", tags$h4("Detailed Scenario Comparison Results"),
-                                  tags$div(class="flow-info-hover", tags$span(class="flow-info-trigger", tabindex="0", role="button", `aria-label`="Comparison table information", icon("info-circle")),
-                                           tags$div(class="flow-info-popover", tags$div(class="flow-info-static", "The table provides the detailed emulator outputs and input values for Scenario 1 and Scenario 2."))
-                                  )
-                         ), div(class="wide-table-scroll", tableOutput("compare_two_table"))))
-          )
         )
       ),
       
@@ -3804,11 +3818,7 @@ ui <- dashboardPage(
                             
                             div(
                               class = "data-access-parameter-table",
-                              style = paste0(
-                                "height:650px;",
-                                "overflow-y:auto;",
-                                "overflow-x:auto;"
-                              ),
+                              style = "height:auto; overflow:visible;",
                               
                               gt::gt_output(
                                 "ecoptm_parameters_table"
@@ -3879,11 +3889,7 @@ ui <- dashboardPage(
                             
                             div(
                               class = "data-access-parameter-table",
-                              style = paste0(
-                                "height:650px;",
-                                "overflow-y:auto;",
-                                "overflow-x:auto;"
-                              ),
+                              style = "height:auto; overflow:visible;",
                               
                               gt::gt_output(
                                 "ptm_parameters_table"
@@ -3937,11 +3943,7 @@ ui <- dashboardPage(
                             
                             div(
                               class = "data-access-parameter-table",
-                              style = paste0(
-                                "height:650px;",
-                                "overflow-y:auto;",
-                                "overflow-x:auto;"
-                              ),
+                              style = "height:auto; overflow:visible;",
                               
                               gt::gt_output(
                                 "horizon_parameter_table"

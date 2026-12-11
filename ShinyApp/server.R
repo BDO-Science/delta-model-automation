@@ -1845,6 +1845,33 @@ server <- function(input, output, session) {
     )
   )
   
+  exploration_current_data_summary <- reactive({
+    state <- observed_flow_state()
+    if (!identical(state$status, "ready")) {
+      return(tags$span("Current data retrieval is in progress or unavailable; displayed defaults may not reflect a recent observation."))
+    }
+    inputs <- c("EXP", "VER", "SAC", "EAST", "YOL", "MOK")
+    valid <- lapply(inputs, function(key) {
+      item <- state[[key]]
+      if (is.null(item) || !isTRUE(item$ok)) return(NULL)
+      dt <- if (!is.null(item$latest_date)) item$latest_date else item$end_date
+      if (is.null(dt) || !length(dt) || is.na(as.Date(dt[1]))) return(NULL)
+      as.Date(dt[1])
+    })
+    dates <- as.Date(do.call(c, Filter(Negate(is.null), valid)), origin="1970-01-01")
+    if (!length(dates)) return(tags$span("The latest observation dates are currently unavailable."))
+    tags$span(
+      "Existing flow inputs use the latest available trailing 7-day average of daily observed flows ",
+      "from CDEC, USGS, and local sources where applicable (latest observation dates: ",
+      format(min(dates), "%m/%d/%Y"), "–", format(max(dates), "%m/%d/%Y"), "; ",
+      "retrieved ", format(state$updated_at, "%m/%d/%Y %I:%M %p"), "). ",
+      "Dates and sources vary by input; individual input information icons show details."
+    )
+  })
+
+  output$exploration_current_data_summary_ptm <- renderUI(exploration_current_data_summary())
+  output$exploration_current_data_summary_eco <- renderUI(exploration_current_data_summary())
+
   observed_note <- function(
     label,
     source_items = NULL,
@@ -2473,13 +2500,9 @@ server <- function(input, output, session) {
   
   add_osm_basemap <- function(map) {
     map %>%
-      leaflet::addTiles(
-        urlTemplate = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        attribution = "&copy; OpenStreetMap contributors",
-        group = "OpenStreetMap",
-        options = leaflet::tileOptions(
-          maxZoom = 19
-        )
+      leaflet::addProviderTiles(
+        leaflet::providers$Esri.WorldImagery,
+        group = "Esri World Imagery"
       )
   }
   
@@ -8547,7 +8570,7 @@ server <- function(input, output, session) {
   # Saved-run/OMRI request errors are handled by each output renderer below.
   ccwd_minimal_map <- function(label) {
     leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>%
-      leaflet::addTiles() %>%
+      leaflet::addProviderTiles(leaflet::providers$Esri.WorldImagery) %>%
       leaflet::setView(lng=-121.84,lat=38.05,zoom=9) %>%
       leaflet::addControl(html=paste0('<div style="background:white;padding:10px;border:1px solid #ccc;border-radius:5px;">',label,'</div>'),position='topright')
   }
@@ -8563,7 +8586,7 @@ server <- function(input, output, session) {
     }
     if (!'Scenario_Name' %in% names(df)) df$Scenario_Name <- as.character(df$Saved_Run_ID)
     if (!'Prediction_Final' %in% names(df)) return(ccwd_minimal_map('Predictions are missing from the comparison data.'))
-    map <- leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>% leaflet::addTiles() %>%
+    map <- leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>% leaflet::addProviderTiles(leaflet::providers$Esri.WorldImagery) %>%
       leaflet::setView(lng=-121.84,lat=38.05,zoom=9)
     # Optional geographic layers must never prevent the prediction markers from loading.
     map <- tryCatch({
@@ -11745,7 +11768,7 @@ server <- function(input, output, session) {
   # Spatial interpolation is intentionally opt-in; plots/tables must not wait for it.
   comparison_map_request <- eventReactive(input$generate_library_map, {
     list(data=comparison_data(), model=isolate(input$comparison_model),
-         threshold=isolate(input$comparison_map_threshold))
+         threshold=25)
   }, ignoreInit=TRUE)
   output$comparison_spatial_map <- renderLeaflet({
     ccwd_safe_map_request(function() {
@@ -11939,7 +11962,7 @@ server <- function(input, output, session) {
       )
     }
     
-    comparison_table_data
+    comparison_table_data[, setdiff(names(comparison_table_data), "Prediction_Raw"), drop = FALSE]
   })
   
   
@@ -12297,7 +12320,10 @@ server <- function(input, output, session) {
   output$compare_two_readiness <- renderUI({ NULL })
   
   compare_two_data <- reactive({req(compare_s1_result(),compare_s2_result(),input$compare_two_model); bind_rows(compare_s1_result(),compare_s2_result()) %>% filter(Model==input$compare_two_model)})
-  output$compare_two_table <- renderTable({format_comparison_table(compare_two_data())})
+  output$compare_two_table <- renderTable({
+    data <- format_comparison_table(compare_two_data())
+    data[, setdiff(names(data), "Prediction_Raw"), drop = FALSE]
+  })
   compare_two_map_request <- eventReactive(input$generate_compare_two_map, {
     list(data=compare_two_data(), model=isolate(input$compare_two_model),
          threshold=isolate(input$compare_two_map_threshold))
@@ -13578,9 +13604,9 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        `7-day` ~ gt::px(180),
-        `30-day` ~ gt::px(180)
+        Names ~ gt::pct(44),
+        `7-day` ~ gt::pct(28),
+        `30-day` ~ gt::pct(28)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13594,11 +13620,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
@@ -13679,9 +13705,9 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        Survival ~ gt::px(180),
-        `Interior Routing` ~ gt::px(180)
+        Names ~ gt::pct(44),
+        Survival ~ gt::pct(28),
+        `Interior Routing` ~ gt::pct(28)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13695,11 +13721,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
@@ -13787,8 +13813,8 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        Parameters ~ gt::px(360)
+        Names ~ gt::pct(44),
+        Parameters ~ gt::pct(56)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13803,11 +13829,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
