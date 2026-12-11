@@ -47,7 +47,7 @@ END
 IO_FILE
 MODEL      TYPE      IO      INTERVAL    FILE
 ptm        trace     out     none        ${DSM2OUTPUTDIR}/trace_${DSM2MODIFIER}_SPptm_${INSERT_NODE}.out    # Trace output file. This file is necessary to calculate the number of particles.
-ptm        anim      out     15min       ${DSM2OUTPUTDIR}/anim_db_${DSM2MODIFIER}_SPptm_${INSERT_NODE}.bin  # Animation file. 
+#ptm        anim      out     15min       ${DSM2OUTPUTDIR}/anim_db_${DSM2MODIFIER}_SPptm_${INSERT_NODE}.bin  # Animation file. 
 ptm        output    out     none        ${PTMOUTFILE}                 #Echoed run status                      
 ptm        echo      out     none        ${DSM2OUTPUTDIR}/ptm_echo_${DSM2MODIFIER}_SPptm_${INSERT_NODE}.inp #Echoed input   
 ptm        behavior  in      none       ./Input/PTM/sp/ptm_behavior_inputs_B.inp        
@@ -134,5 +134,5 @@ END
 
 PARTICLE_INSERTION
 NODE     NPARTS       DELAY     DURATION
-350	1000	30day	1day
+350	1000	22day	1day
 END

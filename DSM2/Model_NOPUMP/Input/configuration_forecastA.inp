@@ -1,7 +1,7 @@
 
 ENVVAR
 NAME                     VALUE  
-WEEK					 20261201
+WEEK					 20261208
 RUN			 A
 RUNPERIOD                21
 DSM2MODIFIER             ${WEEK}-${RUNPERIOD}${RUN}               #Study name used for DSM2 output                  
@@ -12,17 +12,17 @@ HISTFLOWVERSION          DWR-DMS
 HISTSTAGEVERSION         ${HISTFLOWVERSION}
 HISTQUALVERSION          DWR-DMS
 #runtime                
-START_DATE               29Oct2026
+START_DATE               13Nov2026
 START_TIME               0000
-FORE_START_DATE		 	01Dec2026
+FORE_START_DATE		 	08Dec2026
 FORE_START_TIME			0000
-QUAL_START_DATE          01Nov2026
-EC_START_DATE            24Nov2026
+QUAL_START_DATE          16Nov2026
+EC_START_DATE            01Dec2026
 PTM_START_DATE           ${QUAL_START_DATE}
-END_DATE                 22Dec2026
+END_DATE                 29Dec2026
 END_TIME                 2400
-QUAL_END_DATE            22Dec2026
-WARM_END_DATE            28Nov2026
+QUAL_END_DATE            29Dec2026
+WARM_END_DATE            05Dec2026
 QUAL_END_TIME            0000
 TEMPDIR                  z:/temp                                #Spacious directory for scratch files  
 RUNID			 DSM2-${DSM2MODIFIER}
