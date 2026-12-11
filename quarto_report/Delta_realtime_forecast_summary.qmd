@@ -259,7 +259,6 @@ figure_type = "standard"
 \clearpage
 ```
 
-
 ::: notes
 **Notes:** Contours indicate the proportional overlap of hourly average velocity Gaussian KDEs for a one-week period from DSM2 hydro simulations with and without Delta exports active. DSM2 nodes that were sufficiently different from neighboring nodes to create isolated contours at several OMR flows were removed.
 :::
@@ -290,13 +289,10 @@ figure_type = "standard"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
-
-
 ```{=latex}
 \clearpage
 \begin{landscape}
 ```
-
 
 ```{=openxml}
 <w:p>
@@ -311,7 +307,6 @@ figure_type = "standard"
   </w:pPr>
 </w:p>
 ```
-
 ```{r}
 #| label: tbl-channel-length
 #| tbl-cap: "Proportion of DSM2 Channel Length with Hydrologic Alteration from Pumping"
@@ -320,7 +315,6 @@ create_channel_length_table(
 run_paths$zoi
 )
 ```
-
 
 ```{=openxml}
 <w:p>
@@ -335,14 +329,10 @@ run_paths$zoi
   </w:pPr>
 </w:p>
 ```
-
-
 ```{=latex}
 \end{landscape}
 \clearpage
 ```
-
-
 
 ::: notes
 **Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
@@ -429,7 +419,6 @@ insert_static_figure(
 ```{=latex}
 \clearpage
 ```
-
 
 ### Neutrally Buoyant Particles (NP)
 
@@ -787,334 +776,22 @@ table_type = "survival"
 ## Longfin Smelt Larval Population and PTM Analysis
 
 ```{r}
-#| label: lfs-results-availability-note
+#| label: render-lfs-section
 #| echo: false
 #| results: asis
 
-if (!has_lfs_results) {
-  cat("*Longfin Smelt PTM results are not available for this forecast run.*\n\n")
+lfs_child_file <- if (has_lfs_results) {
+  "lfs_available.qmd"
+} else {
+  "lfs_noresults.qmd"
 }
-```
 
-**PTM Results Evaluation Period:** `r fmt_date(forecast_start_date)` – `r fmt_date(forecast_end_date)`
-
-**Particles Injected:** `r fmt_date(forecast_start_date)`
-
-**PTM Injection Location:** Node(s) within each Delta Region identified in the maps below.
-
-**PTM Analysis Method:** LFS larva abundance is estimated in each Enhanced Delta Smelt Monitoring (EDSM) program subregion. Cumulative particle flux into CVP and SWP facilities is represented in PTM by one injection location per subregion. LFS larva entrainment is estimated by multiplying the LFS subregion abundance by cumulative particle flux into CVP and SWP facilities from the corresponding subregion injection point. LFS entrainment from each subregion is added together and reported at the LFS Region scale.
-
-```{r}
-#| label: fig-longfin-subregions
-#| eval: !expr has_lfs_results
-#| fig-cap: "Map of Delta Showing Longfin Smelt Subregions and DSM2 Nodes"
-#| out-width: "90%"
-#| fig-align: center
-
-insert_static_figure(
-"map_delta_longfinsmelt.png"
-)
-```
-
-```{=latex}
-\clearpage
-```
-
-
-::: notes
-**Note:** No DSM2 nodes are west of the West Suisun Bay subregion, so the furthest west node in the DSM2 domain is used to represent particle entrainment for all subregions west of West Suisun Bay.
-:::
-
-```{r}
-#| label: fig-longfin-regions
-#| eval: !expr has_lfs_results
-#| fig-cap: "Map of Delta Showing Longfin Smelt Regions and DSM2 Nodes"
-#| out-width: "90%"
-#| fig-align: center
-
-insert_static_figure(
-"map_delta_longfinsmelt_region.png"
-)
-```
-
-```{=latex}
-\clearpage
-```
-
-
-
-
-```{=latex}
-\clearpage
-\begin{landscape}
-```
-
-```{r}
-#| label: tbl-sls-processing
-#| eval: !expr has_lfs_results
-#| tbl-cap: "Percent of Smelt Larva Survey Sample Results Processed"
-
-create_static_csv_table(
-"static_sls_processing.csv"
-)
-```
-
-```{=latex}
-\end{landscape}
-\clearpage
-```
-
-
-
-::: key
-*Key: SLS = Smelt Larva Survey*
-:::
-
-The DSM2 node used as an injection point, EDSM subregion, and LFS Region for reporting are shown in the following table.
-
-```{r}
-#| label: tbl-longfin-nodes
-#| eval: !expr has_lfs_results
-#| tbl-cap: "DSM2 Injection Node, EDSM Subregion, and LFS Region"
-
-create_static_csv_table(
-"static_longfin_nodes.csv"
-)
-```
-
-
-
-```{=latex}
-\clearpage
-\begin{landscape}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"
-               w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-```{r}
-#| label: tbl-lfs-week1
-#| eval: !expr has_lfs_results
-#| tbl-cap: !expr cap_lfsentr_week1
-
-create_lfs_entrainment_table(
-run_paths$lfs,
-1,
-results_date,
-run_paths$dataexternal
-)
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"
-               w:header="360" w:footer="360" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-
-```{=latex}
-\normalsize
-\end{landscape}
-\clearpage
-```
-
-
-
-::: notes
-**Notes:** Values between 0.0 and 0.1 are indicated with \<0.1.
-
-The PTM entrained (%) value reflects the total entrained particles from all subregions within an LFS Region divided by the estimated LFS Region abundance.
-:::
-
-::: key
-*Key: cfs = cubic feet per second, LFS = Longfin Smelt, OMR = Old and Middle River*
-:::
-
-
-
-```{=latex}
-\clearpage
-\begin{landscape}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"
-               w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-```{r}
-#| label: tbl-lfs-week2
-#| eval: !expr has_lfs_results
-#| tbl-cap: !expr cap_lfsentr_week2
-
-create_lfs_entrainment_table(
-run_paths$lfs,
-2,
-results_date,
-run_paths$dataexternal
-)
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"
-               w:header="360" w:footer="360" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-
-```{=latex}
-\normalsize
-\end{landscape}
-\clearpage
-```
-
-
-
-::: notes
-**Notes:** Values between 0.0 and 0.1 are indicated with \<0.1.
-
-The PTM entrained (%) value reflects the total entrained particles from all subregions within an LFS Region divided by the estimated LFS Region abundance.
-:::
-
-::: key
-*Key: cfs = cubic feet per second, LFS = Longfin Smelt, OMR = Old and Middle River*
-:::
-
-
-
-```{=latex}
-\clearpage
-\begin{landscape}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"
-               w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-```{r}
-#| label: tbl-lfs-week3
-#| eval: !expr has_lfs_results
-#| tbl-cap: !expr cap_lfsentr_week3
-
-create_lfs_entrainment_table(
-run_paths$lfs,
-3,
-results_date,
-run_paths$dataexternal
-)
-```
-
-
-```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:sectPr>
-      <w:type w:val="nextPage"/>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"
-               w:header="360" w:footer="360" w:gutter="0"/>
-      <w:cols w:space="720"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
-```
-
-
-```{=latex}
-\normalsize
-\end{landscape}
-\clearpage
-```
-
-
-
-::: notes
-**Notes:** Values between 0.0 and 0.1 are indicated with \<0.1.
-
-The PTM entrained (%) value reflects the total entrained particles from all subregions within an LFS Region divided by the estimated LFS Region abundance.
-:::
-
-::: key
-*Key: cfs = cubic feet per second, LFS = Longfin Smelt, OMR = Old and Middle River*
-:::
-
-```{r}
-#| label: render-lfs-html-figures
-#| eval: !expr has_lfs_results
-#| results: asis
-
-insert_lfs_html_figures(
-results_folder = run_paths$lfs,
-forecast_start_date = forecast_start_date,
-height = 700
-)
-```
-
-```{r}
-#| label: render-date-entrainment-html-figures
-#| eval: !expr has_lfs_results
-#| results: asis
-
-insert_date_entrainment_html_figures(
-results_folder = run_paths$figures,
-content_width = 1400,
-content_height = 900
+cat(
+  knitr::knit_child(
+    lfs_child_file,
+    quiet = TRUE,
+    envir = knitr::knit_global()
+  ),
+  sep = "\n"
 )
 ```
