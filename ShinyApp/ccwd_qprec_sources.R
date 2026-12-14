@@ -229,26 +229,83 @@ ccwd_sckc1_retry_missing <- function(daily, max_daily_retries=45L) {
 # the user's Windows host with SCKC1's daily CSV (2026-06-01..2026-06-14).
 # It does NOT disable TLS peer or host verification (-k is never used).
 ccwd_download_sckc1 <- function(url) {
+  # The IEM site can be unreachable from some networks, even when the
+  # observation archive is available through an alternate IEM host.
+  # All candidates use the SAME SCKC1 endpoint, station and parameters;
+  # rainfall from another station or an assumed zero is never substituted.
   if (!grepl('^https://mesonet\\.agron\\.iastate\\.edu/', url))
     stop('Refusing SCKC1 downloader for an unexpected host')
+  urls <- c(url,
+            sub('^https://mesonet\\.agron\\.iastate\\.edu/',
+                'https://www.mesonet.agron.iastate.edu/', url),
+            sub('^https://mesonet\\.agron\\.iastate\\.edu/',
+                'https://iem.weather.im/', url))
+
+  # Reuse a previously downloaded response for precisely this date range
+  # if the external IEM service is temporarily unavailable.  Parsing and
+  # all existing missing-day checks still occur in ccwd_sckc1_daily().
+  cache_dir <- file.path(path.expand('~'), '.ccwd_sckc1_cache')
+  key_file <- tempfile()
+  on.exit(unlink(key_file), add=TRUE)
+  writeLines(url, key_file, useBytes=TRUE)
+  key <- unname(tools::md5sum(key_file))
+  cache_file <- file.path(cache_dir, paste0(key, '.csv'))
+
   curl_win <- if (.Platform$OS.type == 'windows') Sys.which('curl.exe') else ''
-  if (nzchar(curl_win)) {
-    target <- tempfile(fileext='.csv')
-    on.exit(unlink(target), add=TRUE)
-    args <- c('--ssl-revoke-best-effort', '--fail', '--location',
-              '--silent', '--show-error', '--max-time', '60',
-              '--output', shQuote(target), shQuote(url))
-    result <- tryCatch(suppressWarnings(system2(curl_win,args=args,
-                                      stdout=TRUE,stderr=TRUE)),error=function(e)e)
-    status <- if (inherits(result,'error')) 1L else attr(result,'status')
-    if (is.null(status)) status <- 0L
-    if (status == 0L && file.exists(target) && file.info(target)$size > 0)
-      return(readLines(target,warn=FALSE))
-    # If Windows curl fails, report that attempt AND try R's TLS stack once.
-    message('SCKC1 curl.exe retrieval unsuccessful: ',
-      if (inherits(result,'error')) conditionMessage(result) else paste(result,collapse=' '))
+  failures <- character()
+  for (candidate in urls) {
+    if (nzchar(curl_win)) {
+      target <- tempfile(fileext='.csv')
+      args <- c('--ssl-revoke-best-effort', '--fail', '--location',
+                '--silent', '--show-error', '--connect-timeout', '6',
+                '--max-time', '20', '--output', shQuote(target),
+                shQuote(candidate))
+      result <- tryCatch(suppressWarnings(system2(curl_win,args=args,
+                                stdout=TRUE,stderr=TRUE)),error=function(e)e)
+      status <- if (inherits(result,'error')) 1L else attr(result,'status')
+      if (is.null(status)) status <- 0L
+      if (status == 0L && file.exists(target) &&
+          isTRUE(file.info(target)$size > 0)) {
+        lines <- readLines(target, warn=FALSE)
+        unlink(target)
+        if (length(lines) && !grepl('^\\s*<(!DOCTYPE|html)',
+                                   paste(head(lines,2L),collapse=''),
+                                   ignore.case=TRUE)) {
+          try({dir.create(cache_dir,recursive=TRUE,showWarnings=FALSE)
+               writeLines(lines,cache_file,useBytes=TRUE)},silent=TRUE)
+          return(lines)
+        }
+      } else {
+        failures <- c(failures, paste(candidate,
+          if (inherits(result,'error')) conditionMessage(result) else
+          paste(result,collapse=' ')))
+      }
+      unlink(target)
+    }
+    # R's libcurl backend can work even when Windows curl/Schannel cannot.
+    response <- tryCatch(download_observed_source_file(
+      candidate,fileext='.csv',attempts=1L),error=function(e)e)
+    if (!inherits(response,'error') && length(response) &&
+        !grepl('^\\s*<(!DOCTYPE|html)',paste(head(response,2L),collapse=''),
+               ignore.case=TRUE)) {
+      try({dir.create(cache_dir,recursive=TRUE,showWarnings=FALSE)
+           writeLines(response,cache_file,useBytes=TRUE)},silent=TRUE)
+      return(response)
+    }
+    if (inherits(response,'error'))
+      failures <- c(failures,paste(candidate,conditionMessage(response)))
   }
-  download_observed_source_file(url,fileext='.csv',attempts=1L)
+  if (file.exists(cache_file)) {
+    cached <- tryCatch(readLines(cache_file,warn=FALSE),error=function(e)e)
+    if (!inherits(cached,'error') && length(cached)) {
+      message('SCKC1: IEM hosts unavailable; using a cached response for the exact requested dates (',
+              url, ').')
+      return(cached)
+    }
+  }
+  stop('SCKC1 IEM download unavailable across primary and alternate hosts; ',
+       'no cached SCKC1 response for this date range. ',
+       paste(unique(failures),collapse='; '),call.=FALSE)
 }
 
 ccwd_sckc1_daily <- function(first_day,last_day) {

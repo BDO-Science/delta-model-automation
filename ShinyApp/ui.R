@@ -569,7 +569,7 @@ run_page <- function(prefix, title, theme_class) {
                         weekly_value_card(
                           "DCC: Flow (cfs):",
                           "forecast_ptm_dcc_flow_value",
-                          tagList("Closed gates: 0 cfs. Open measured dates: observed CDEC DLC flow when available; missing days use 0.1846 × measured Freeport SAC + 306.52 cfs. Open forecast dates: regression with forecast SAC.", tags$hr(), uiOutput("forecast_ptm_dcc_source_note"))
+                          tagList("For archive weeks from December 1, 2026 onward, DCC Flow is read directly from the selected CSV when available (including recorded nonzero flows on days marked closed). For earlier archives or missing flow values, the existing gate/CDEC/SAC-regression fallback is used.", tags$hr(), uiOutput("forecast_ptm_dcc_source_note"))
                         ),
                         weekly_value_card(
                           "DCC Gate Status:",
@@ -1324,6 +1324,11 @@ ui <- dashboardPage(
   dashboardBody(
     tags$head(
       tags$style(HTML("
+
+        /* Neutral basemap tiles only; colored Delta layers and contour overlays remain unchanged. */
+        .leaflet-tile-pane img.leaflet-tile {
+          filter: grayscale(100%) brightness(1.12) contrast(0.80);
+        }
 
         /* Data Access: supplementary hydrologic methodology, matching existing teal design. */
         .ccwd-data-methodology {padding:8px 12px 18px; font-size:14px; line-height:1.6; color:#36474f;}
