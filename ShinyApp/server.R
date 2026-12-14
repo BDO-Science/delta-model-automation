@@ -1845,6 +1845,33 @@ server <- function(input, output, session) {
     )
   )
   
+  exploration_current_data_summary <- reactive({
+    state <- observed_flow_state()
+    if (!identical(state$status, "ready")) {
+      return(tags$span("Current data retrieval is in progress or unavailable; displayed defaults may not reflect a recent observation."))
+    }
+    inputs <- c("EXP", "VER", "SAC", "EAST", "YOL", "MOK")
+    valid <- lapply(inputs, function(key) {
+      item <- state[[key]]
+      if (is.null(item) || !isTRUE(item$ok)) return(NULL)
+      dt <- if (!is.null(item$latest_date)) item$latest_date else item$end_date
+      if (is.null(dt) || !length(dt) || is.na(as.Date(dt[1]))) return(NULL)
+      as.Date(dt[1])
+    })
+    dates <- as.Date(do.call(c, Filter(Negate(is.null), valid)), origin="1970-01-01")
+    if (!length(dates)) return(tags$span("The latest observation dates are currently unavailable."))
+    tags$span(
+      "Existing flow inputs use the latest available trailing 7-day average of daily observed flows ",
+      "from CDEC, USGS, and local sources where applicable (latest observation dates: ",
+      format(min(dates), "%m/%d/%Y"), "–", format(max(dates), "%m/%d/%Y"), "; ",
+      "retrieved ", format(state$updated_at, "%m/%d/%Y %I:%M %p"), "). ",
+      "Dates and sources vary by input; individual input information icons show details."
+    )
+  })
+
+  output$exploration_current_data_summary_ptm <- renderUI(exploration_current_data_summary())
+  output$exploration_current_data_summary_eco <- renderUI(exploration_current_data_summary())
+
   observed_note <- function(
     label,
     source_items = NULL,
@@ -2473,13 +2500,9 @@ server <- function(input, output, session) {
   
   add_osm_basemap <- function(map) {
     map %>%
-      leaflet::addTiles(
-        urlTemplate = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        attribution = "&copy; OpenStreetMap contributors",
-        group = "OpenStreetMap",
-        options = leaflet::tileOptions(
-          maxZoom = 19
-        )
+      leaflet::addProviderTiles(
+        leaflet::providers$OpenStreetMap.Mapnik,
+        group = "Grayscale OpenStreetMap"
       )
   }
   
@@ -4991,10 +5014,10 @@ server <- function(input, output, session) {
     dcc_col <- find_archive_column(
       archive_data,
       c(
-        "DCC",
-        "Delta Cross Channel",
         "DCC Status",
         "DCC Gate Status",
+        "DCC",
+        "Delta Cross Channel",
         "DCC Open",
         "DCC_open",
         "DCCGate"
@@ -5013,7 +5036,7 @@ server <- function(input, output, session) {
         raw_values <- raw_values[!is.na(raw_values) & nzchar(raw_values)]
         if (length(raw_values) < 5L) return(FALSE)
         numeric_values <- suppressWarnings(as.numeric(raw_values))
-        matches <- raw_values %in% c("OPEN", "OPENED", "CLOSED", "CLOSE") |
+        matches <- raw_values %in% c("O", "C", "OPEN", "OPENED", "CLOSED", "CLOSE") |
           (is.finite(numeric_values) & numeric_values %in% c(0, 1))
         sum(matches) >= 5L && mean(matches) >= 0.9
       }
@@ -5028,6 +5051,15 @@ server <- function(input, output, session) {
       }
     }
     
+    # December 2026 and later archive folders provide a measured/forecast
+    # DCC FLOW (cfs) column in addition to the independent DCC STATUS flag.
+    # Earlier archives retain their existing CDEC/regression handling.
+    archive_folder <- basename(dirname(if (!is.na(source_url)) source_url else file_path))
+    archive_day <- suppressWarnings(as.Date(archive_folder, format="%Y%m%d"))
+    dcc_flow_col <- if (!is.na(archive_day) && archive_day >= as.Date("2026-12-01")) {
+      find_archive_column(archive_data, c("DCC FLOW", "DCC Flow (cfs)"), required=FALSE)
+    } else NULL
+
     xgeo_col <- find_archive_column(
       archive_data,
       c(
@@ -5239,12 +5271,13 @@ server <- function(input, output, session) {
       } else {
         raw_dcc <- trimws(toupper(as.character(archive_data[[dcc_col]])))
         numeric_dcc <- suppressWarnings(as.numeric(gsub(",", "", raw_dcc, fixed=TRUE)))
-        numeric_dcc[raw_dcc %in% c("OPEN", "OPENED")] <- 1
-        numeric_dcc[raw_dcc %in% c("CLOSED", "CLOSE")] <- 0
+        numeric_dcc[raw_dcc %in% c("O", "OPEN", "OPENED")] <- 1
+        numeric_dcc[raw_dcc %in% c("C", "CLOSED", "CLOSE")] <- 0
         numeric_dcc[!is.finite(numeric_dcc) | !numeric_dcc %in% c(0, 1)] <- NA_real_
         numeric_dcc
       },
       DCC_STATUS_AVAILABLE = !is.null(dcc_col),
+      DCC_FLOW = to_numeric(dcc_flow_col),
       
       XGEO = xgeo_values
     ) %>%
@@ -5763,7 +5796,6 @@ server <- function(input, output, session) {
   # the measured SAC value on those dates from the selected archive CSV.
   # Forecast windows always use regression with the forecast SAC series.
   weekly_dcc_flow <- function(archive_data, dates, gate, forecast=FALSE) {
-    if (gate == 0) return(0)
     dates <- as.Date(dates)
     validate(need(length(dates)>0L && all(!is.na(dates)),
                   'DCC flow dates are unavailable.'))
@@ -5772,35 +5804,47 @@ server <- function(input, output, session) {
                            archive_data$DATE %in% dates,,drop=FALSE]
     rows <- rows[order(rows$DATE),,drop=FALSE]
     idx <- match(dates, rows$DATE)
-    validate(need(all(!is.na(idx)) && all(is.finite(rows$SAC[idx])),
+    validate(need(all(!is.na(idx)),
+                  paste0('Missing ',kind,' DCC flow dates in the selected archive.')))
+
+    # Archive DCC FLOW is a separate measured/modelled flow series and may
+    # legitimately be nonzero even on a day whose gate-status flag is C.
+    # Prefer the provided flow rather than silently replacing it with zero.
+    archived <- if ('DCC_FLOW' %in% names(rows)) as.numeric(rows$DCC_FLOW[idx]) else
+      rep(NA_real_,length(dates))
+    if (all(is.finite(archived))) {
+      out <- mean(archived)
+      attr(out,'dcc_source') <- paste0('Selected ',kind,' archive CSV DCC FLOW (cfs)')
+      return(out)
+    }
+
+    # Preserve the existing rule for older archive files lacking DCC FLOW.
+    if (gate == 0 && all(!is.finite(archived))) return(0)
+    validate(need(all(is.finite(rows$SAC[idx[!is.finite(archived)]])),
                   paste0('Cannot estimate DCC: ',kind,' Freeport SAC flow is missing for the selected dates.')))
     sac_daily <- as.numeric(rows$SAC[idx])
     estimate <- 0.1846*sac_daily + 306.52
-    if (forecast) {
-      out <- mean(estimate)
-      attr(out,'dcc_source') <- 'Forecast regression (forecast SAC at Freeport)'
-      return(out)
-    }
-    observed <- tryCatch(read_historical_dcc_daily(max(dates),
-                                                   lookback_days=max(14L,as.integer(max(dates)-min(dates))+1L)),
-                         error=function(e)e)
     flow <- estimate
-    covered <- rep(FALSE,length(dates))
-    if (!inherits(observed,'error') && nrow(observed)) {
-      ix <- match(dates, observed$Date)
-      covered <- !is.na(ix)
-      covered[covered] <- is.finite(observed$Value[ix[covered]]) &
-        observed$Hours[ix[covered]] >= 1L
-      flow[covered] <- observed$Value[ix[covered]]
+    source_kind <- if (forecast) 'forecast SAC regression' else 'CDEC and measured SAC fallback'
+    if (!forecast) {
+      observed <- tryCatch(read_historical_dcc_daily(max(dates),
+                         lookback_days=max(14L,as.integer(max(dates)-min(dates))+1L)),
+                         error=function(e)e)
+      if (!inherits(observed,'error') && nrow(observed)) {
+        ix <- match(dates, observed$Date)
+        covered <- !is.na(ix)
+        covered[covered] <- is.finite(observed$Value[ix[covered]]) & observed$Hours[ix[covered]] >= 1L
+        flow[covered] <- observed$Value[ix[covered]]
+      }
     }
-    if (any(!covered)) message('CCWD DCC: CDEC observations unavailable for ',
-                               paste(as.character(dates[!covered]),collapse=', '),
-                               '; using measured SAC regression for ',sum(!covered),' date(s).')
+    has_archive <- is.finite(archived)
+    flow[has_archive] <- archived[has_archive]
     out <- mean(flow)
-    attr(out,'dcc_source') <- if (all(covered)) 'Measured CDEC DLC daily means' else
-      if (any(covered)) 'CDEC measured with missing dates estimated from measured archive SAC' else
-        'Estimated from measured archive SAC; CDEC DLC unavailable'
-    attr(out,'dcc_missing_dates') <- dates[!covered]
+    attr(out,'dcc_source') <- if (any(has_archive))
+      paste0('Archive CSV DCC FLOW plus ',source_kind,' for missing dates') else
+      if (forecast) 'Forecast regression (forecast SAC at Freeport)' else
+        'CDEC observed flow where available; otherwise measured SAC regression'
+    attr(out,'dcc_missing_dates') <- dates[!has_archive]
     out
   }
   
@@ -8547,7 +8591,7 @@ server <- function(input, output, session) {
   # Saved-run/OMRI request errors are handled by each output renderer below.
   ccwd_minimal_map <- function(label) {
     leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>%
-      leaflet::addTiles() %>%
+      leaflet::addProviderTiles(leaflet::providers$OpenStreetMap.Mapnik) %>%
       leaflet::setView(lng=-121.84,lat=38.05,zoom=9) %>%
       leaflet::addControl(html=paste0('<div style="background:white;padding:10px;border:1px solid #ccc;border-radius:5px;">',label,'</div>'),position='topright')
   }
@@ -8563,7 +8607,7 @@ server <- function(input, output, session) {
     }
     if (!'Scenario_Name' %in% names(df)) df$Scenario_Name <- as.character(df$Saved_Run_ID)
     if (!'Prediction_Final' %in% names(df)) return(ccwd_minimal_map('Predictions are missing from the comparison data.'))
-    map <- leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>% leaflet::addTiles() %>%
+    map <- leaflet::leaflet(options=leaflet::leafletOptions(preferCanvas=TRUE)) %>% leaflet::addProviderTiles(leaflet::providers$OpenStreetMap.Mapnik) %>%
       leaflet::setView(lng=-121.84,lat=38.05,zoom=9)
     # Optional geographic layers must never prevent the prediction markers from loading.
     map <- tryCatch({
@@ -10302,17 +10346,17 @@ server <- function(input, output, session) {
     if (is.null(source)) source <- if (identical(as.numeric(weekly_reference_gate()),0))
       'Gate closed: forced 0 cfs' else 'Observed CDEC flow'
     tags$span('DCC source: ',source,'. ',
-              'When gates are open and CDEC observations are missing, ',
-              'the gap is estimated using 0.1846 × measured SAC + 306.52 cfs.')
+              'Missing archived flow values use the existing CDEC or ',
+              'Freeport SAC regression fallback (0.1846 x SAC + 306.52 cfs).')
   })
   output$forecast_ptm_dcc_status_value <- renderText({
     gate <- weekly_reference_gate()
-    if (inherits(gate,"error")) return("Missing in archive — select status above")
+    if (inherits(gate,"error")) return("Missing in archive - select status above")
     label <- if (gate == 1) "Open (1)" else "Closed (0)"
     if (identical(attr(gate,"gate_source"),
                   "USER_ASSUMPTION_MISSING_ARCHIVE_DCC")) {
-      paste0(label," — assumed")
-    } else paste0(label," — archive")
+      paste0(label," - assumed")
+    } else paste0(label," - archive")
   })
   output$forecast_ptm_qprec_source_note <- renderUI({
     x <- weekly_reference_qprec()
@@ -10335,12 +10379,12 @@ server <- function(input, output, session) {
   output$forecast_eco_moke_value <- renderText({ format_weekly_flow(weekly_selected_inputs()$MOKE) })
   output$forecast_eco_dcc_value <- renderText({
     gate <- weekly_reference_gate()
-    if (inherits(gate,"error")) return("Missing in archive — select status above")
+    if (inherits(gate,"error")) return("Missing in archive - select status above")
     label <- if (gate == 1) "Open (1)" else "Closed (0)"
     if (identical(attr(gate,"gate_source"),
                   "USER_ASSUMPTION_MISSING_ARCHIVE_DCC")) {
-      paste0(label," — assumed")
-    } else paste0(label," — archive")
+      paste0(label," - assumed")
+    } else paste0(label," - archive")
   })
   
   
@@ -11745,7 +11789,7 @@ server <- function(input, output, session) {
   # Spatial interpolation is intentionally opt-in; plots/tables must not wait for it.
   comparison_map_request <- eventReactive(input$generate_library_map, {
     list(data=comparison_data(), model=isolate(input$comparison_model),
-         threshold=isolate(input$comparison_map_threshold))
+         threshold=25)
   }, ignoreInit=TRUE)
   output$comparison_spatial_map <- renderLeaflet({
     ccwd_safe_map_request(function() {
@@ -11939,7 +11983,7 @@ server <- function(input, output, session) {
       )
     }
     
-    comparison_table_data
+    comparison_table_data[, setdiff(names(comparison_table_data), "Prediction_Raw"), drop = FALSE]
   })
   
   
@@ -12297,7 +12341,10 @@ server <- function(input, output, session) {
   output$compare_two_readiness <- renderUI({ NULL })
   
   compare_two_data <- reactive({req(compare_s1_result(),compare_s2_result(),input$compare_two_model); bind_rows(compare_s1_result(),compare_s2_result()) %>% filter(Model==input$compare_two_model)})
-  output$compare_two_table <- renderTable({format_comparison_table(compare_two_data())})
+  output$compare_two_table <- renderTable({
+    data <- format_comparison_table(compare_two_data())
+    data[, setdiff(names(data), "Prediction_Raw"), drop = FALSE]
+  })
   compare_two_map_request <- eventReactive(input$generate_compare_two_map, {
     list(data=compare_two_data(), model=isolate(input$compare_two_model),
          threshold=isolate(input$compare_two_map_threshold))
@@ -12884,7 +12931,6 @@ server <- function(input, output, session) {
         "Laura Manuel",
         "Roja Kaveh Garna",
         "Ching-Fu Chang",
-        "Deanna Sereno",
         "Josh Israel"
       ),
       Role = c(
@@ -12892,7 +12938,6 @@ server <- function(input, output, session) {
         "App Developer",
         "App Developer",
         "Model Developer",
-        "Senior Advisor",
         "Reclamation Activity Lead"
       ),
       Email = c(
@@ -12900,7 +12945,6 @@ server <- function(input, output, session) {
         "Laura.Manuel@stantec.com",
         "Roja.KavehGarna@stantec.com",
         "CChang@ccwater.com",
-        "dsereno@ccwater.com",
         "jaisrael@usbr.gov"
       )
     )
@@ -12908,11 +12952,11 @@ server <- function(input, output, session) {
     about_info_table |>
       tab_row_group(
         label = html("<strong><em>Bureau of Reclamation,</strong><br>Bay-Delta Office</em>"), 
-        rows = 6:6
+        rows = 5:5
       )|>
       tab_row_group(
         label = html("<strong><em>Contra Costa Water District</strong></em>"), 
-        rows = 4:5
+        rows = 4:4
       )|>
       tab_row_group(
         label = html("<strong><em>Stantec</strong></em>"), 
@@ -13578,9 +13622,9 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        `7-day` ~ gt::px(180),
-        `30-day` ~ gt::px(180)
+        Names ~ gt::pct(44),
+        `7-day` ~ gt::pct(28),
+        `30-day` ~ gt::pct(28)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13594,11 +13638,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
@@ -13679,9 +13723,9 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        Survival ~ gt::px(180),
-        `Interior Routing` ~ gt::px(180)
+        Names ~ gt::pct(44),
+        Survival ~ gt::pct(28),
+        `Interior Routing` ~ gt::pct(28)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13695,11 +13739,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
@@ -13787,8 +13831,8 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::cols_width(
-        Names ~ gt::px(280),
-        Parameters ~ gt::px(360)
+        Names ~ gt::pct(44),
+        Parameters ~ gt::pct(56)
       ) |>
       gt::tab_source_note(
         source_note = gt::md(
@@ -13803,11 +13847,11 @@ server <- function(input, output, session) {
         )
       ) |>
       gt::tab_options(
-        table.width = gt::px(640),
+        table.width = gt::pct(100),
         table.font.names = "Segoe UI",
-        table.font.size = gt::px(14),
-        data_row.padding = gt::px(8),
-        row_group.padding = gt::px(8),
+        table.font.size = gt::px(12),
+        data_row.padding = gt::px(4),
+        row_group.padding = gt::px(4),
         source_notes.font.size = gt::px(12)
       )
   })
