@@ -18,6 +18,7 @@ format:
     toc: true
     toc-depth: 4
     number-sections: false
+    reference-doc: custom-reference-doc.docx
   pdf:
     toc: true
     toc-depth: 4
