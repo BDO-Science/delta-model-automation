@@ -26,6 +26,15 @@ format:
     include-in-header:
       text: |
         \usepackage{pdflscape}
+        % Keep landscape page numbers at the physical bottom of the displayed page.
+        % Uses only built-in LaTeX shipout hooks; no additional package is required.
+        \newif\iflandscapepagenumber
+        \landscapepagenumberfalse
+        \AddToHook{shipout/foreground}{%
+          \iflandscapepagenumber
+            \put(\dimexpr\paperwidth-18pt\relax,-.5\paperheight){\rotatebox{90}{\thepage}}%
+          \fi
+        }
 editor: visual
 ---
 
@@ -242,6 +251,10 @@ figure_type = "standard"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
+```{=latex}
+\clearpage
+```
+
 ```{r}
 #| label: render-zoi-week2
 #| results: asis
@@ -256,10 +269,6 @@ figure_type = "standard"
 )
 ```
 
-```{=latex}
-\clearpage
-```
-
 ::: notes
 **Notes:** Contours indicate the proportional overlap of hourly average velocity Gaussian KDEs for a one-week period from DSM2 hydro simulations with and without Delta exports active. DSM2 nodes that were sufficiently different from neighboring nodes to create isolated contours at several OMR flows were removed.
 :::
@@ -267,6 +276,10 @@ figure_type = "standard"
 ::: key
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
+
+```{=latex}
+\clearpage
+```
 
 ```{r}
 #| label: render-zoi-week3
@@ -292,6 +305,8 @@ figure_type = "standard"
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 ```
 
@@ -317,6 +332,14 @@ run_paths$zoi
 )
 ```
 
+::: notes
+**Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
+:::
+
+::: key
+*Key: HA = hydrologic alteration, OMR = Old and Middle River*
+:::
+
 ```{=openxml}
 <w:p>
   <w:pPr>
@@ -332,16 +355,10 @@ run_paths$zoi
 ```
 ```{=latex}
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
-
-::: notes
-**Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
-:::
-
-::: key
-*Key: HA = hydrologic alteration, OMR = Old and Middle River*
-:::
 
 ```{r}
 #| label: render-channel-length-week1

@@ -20,6 +20,8 @@
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 ```
 
@@ -34,6 +36,8 @@ create_static_csv_table(
 
 ```{=latex}
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
 
