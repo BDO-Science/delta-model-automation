@@ -380,7 +380,7 @@ MODEL_MAP_COLUMNS <- list(
 
 
 MODEL_MAP_STYLE <- list(
-  provider = leaflet::providers$Esri.WorldImagery,
+  provider = leaflet::providers$OpenStreetMap.Mapnik,
   node_group = "DSM2 Nodes",
   station_group = "Model Input Stations",
   node_icon = "map-marker",
@@ -715,7 +715,7 @@ create_model_map <- function(
   map <- leaflet::leaflet() |>
     leaflet::addProviderTiles(
       MODEL_MAP_STYLE$provider,
-      group = "Esri World Imagery"
+      group = "Grayscale OpenStreetMap"
     ) |>
     add_delta_background_layers()
   

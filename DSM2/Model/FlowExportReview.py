@@ -517,10 +517,8 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     # Define weekly windows
     week1_start = start_date
     week1_end   = start_date + timedelta(days=6)
-
     week2_start = start_date + timedelta(days=7)
     week2_end   = start_date + timedelta(days=13)
-
     week3_start = start_date + timedelta(days=14)
     week3_end   = start_date + timedelta(days=20)
 
@@ -533,6 +531,7 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     rows = []
 
     for scenario, df in flow_csvs.items():
+
         # Skip measured data
         if "measured" in scenario.lower():
             continue
@@ -540,13 +539,28 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
         df = df.copy()
         df["DATE"] = pd.to_datetime(df["DATE"]).dt.date
 
+        # Make sure OMRI is numeric (Measured/Forecasted label column is ignored)
+        if "OMRI" in df.columns:
+            df["OMRI"] = pd.to_numeric(df["OMRI"], errors="coerce")
+        else:
+            print(f"⚠ Scenario {scenario}: no 'OMRI' column found — Average OMRI will be blank.")
+
         for week_name, start, end in week_ranges:
             mask = (df["DATE"] >= start) & (df["DATE"] <= end)
             subset = df.loc[mask]
 
             # print the raw daily values for this week
             #print(f"\n--- {scenario} | {week_name} ---")
-            #print(subset[["DATE", "TPP", "CCF"]])
+            #print(subset[["DATE", "TPP", "CCF", "OMRI"]])
+
+            # Average OMRI (cfs) for the 7-day window — no 1.98 conversion
+            if "OMRI" in subset:
+                omri_vals = subset["OMRI"].dropna()
+                if len(omri_vals) != 7:
+                    print(f"⚠ Scenario {scenario} | {week_name}: {len(omri_vals)} days of OMRI data (expected 7)")
+                omri_avg = round(omri_vals.mean()) if not omri_vals.empty else None
+            else:
+                omri_avg = None
 
             # Rounded averages, converted to cfs
             tpp_avg = round(subset["TPP"].mean()/1.98) if "TPP" in subset and not subset["TPP"].empty else None
@@ -575,6 +589,7 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
             rows.append({
                 "Week": week_name,
                 "OMR Bins": scenario,
+                "Average OMRI (cfs)": omri_avg,
                 "CVP Exports (cfs)": tpp_avg,
                 "SWP Exports (cfs)": ccf_avg,
                 "Total Exports (cfs)": total_exports,
@@ -585,18 +600,19 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     # Build DataFrame
     summary_df = pd.DataFrame(rows)
 
-    # Sort: Week1 → Week2 → Week3, scenarios descending
+    # Sort: Week1 → Week2 → Week3, scenarios ascending
     summary_df["_omr_sort"] = summary_df["OMR Bins"].astype(int)
     summary_df = summary_df.sort_values(
         by=["Week", "_omr_sort"],
         ascending=[True, True]       # most negative OMR first (e.g. -6,500, -5,000, ...)
     ).drop(columns="_omr_sort")
 
-    # Reorder columns
+    # Reorder columns — Average OMRI is now column C
     summary_df = summary_df[
         [
             "Week",
             "OMR Bins",
+            "Average OMRI (cfs)",
             "CVP Exports (cfs)",
             "SWP Exports (cfs)",
             "Total Exports (cfs)",
@@ -606,9 +622,9 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     ]
 
     # Format numeric columns with commas
-    for col in ["CVP Exports (cfs)", "SWP Exports (cfs)", "Total Exports (cfs)"]:
+    for col in ["Average OMRI (cfs)", "CVP Exports (cfs)", "SWP Exports (cfs)", "Total Exports (cfs)"]:
         summary_df[col] = summary_df[col].map(
-            lambda x: f"{x:,}" if pd.notnull(x) else x
+            lambda x: f"{int(x):,}" if pd.notnull(x) else x
         )
 
     # Format OMR Bins with commas
@@ -619,8 +635,8 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     # Format percent columns with a % symbol
     for col in ["CVP Exports (%)", "SWP Exports (%)"]:
         summary_df[col] = summary_df[col].map(
-            lambda x: f"{x}%" if pd.notnull(x) else x
-    )
+            lambda x: f"{int(x)}%" if pd.notnull(x) else x
+        )
 
     # Export CSV to the week folder
     csv_path = output_folder / "average_exports_by_week.csv"
@@ -628,7 +644,67 @@ def average_exports_by_week(flow_csvs: dict, start_date: datetime.date, output_f
     print(f"Saved formatted CSV to: {csv_path}")
 
     return summary_df
+def average_omri_by_week(flow_csvs: dict, start_date: datetime.date, output_folder: Path):
+    """
+    Average forecast OMRI (Column N, 'OMRI') for the 3 forecast weeks, per scenario.
+    Week 1 starts on the forecast date passed to the script (start_date) and
+    covers 7 days; Weeks 2 and 3 are the following 7-day blocks.
+    The Measured/Forecasted label column is intentionally ignored.
+    """
+    # Weekly windows (3 weeks), same convention as average_exports_by_week
+    week_ranges = []
+    for i in range(3):
+        start = start_date + timedelta(days=7 * i)
+        end = start + timedelta(days=6)
+        week_label = f"Week {i+1} ({start.strftime('%m/%d/%Y')} - {end.strftime('%m/%d/%Y')})"
+        week_ranges.append((i + 1, week_label, start, end))
 
+    rows = []
+    for scenario, df in flow_csvs.items():
+        if "OMRI" not in df.columns:
+            print(f"⚠ Scenario {scenario}: no 'OMRI' column found — skipping.")
+            continue
+
+        df = df.copy()
+        df["DATE"] = pd.to_datetime(df["DATE"]).dt.date
+        df["OMRI"] = pd.to_numeric(df["OMRI"], errors="coerce")
+
+        for week_num, week_label, start, end in week_ranges:
+            mask = (df["DATE"] >= start) & (df["DATE"] <= end)
+            subset = df.loc[mask, "OMRI"].dropna()
+
+            # Warn if a week does not have a full 7 days of data
+            if len(subset) != 7:
+                print(f"⚠ Scenario {scenario} | {week_label}: {len(subset)} days of OMRI data (expected 7)")
+
+            avg_omri = round(subset.mean()) if not subset.empty else None
+
+            rows.append({
+                "_week_num": week_num,
+                "Forecast Week": week_label,
+                "OMR Scenario": int(scenario),
+                "Average OMRI (cfs)": avg_omri,
+            })
+
+    summary_df = pd.DataFrame(rows)
+
+    # Sort: Week 1 -> 2 -> 3, scenarios from most negative (-6,500) to -2,000
+    summary_df = summary_df.sort_values(
+        by=["_week_num", "OMR Scenario"],
+        ascending=[True, True]
+    ).drop(columns="_week_num")
+
+    # Format with commas for the CSV
+    summary_df["OMR Scenario"] = summary_df["OMR Scenario"].map(lambda x: f"{x:,}")
+    summary_df["Average OMRI (cfs)"] = summary_df["Average OMRI (cfs)"].map(
+        lambda x: f"{x:,}" if pd.notnull(x) else x
+    )
+
+    csv_path = output_folder / "average_omri_by_week.csv"
+    summary_df.to_csv(csv_path, index=False)
+    print(f"Saved formatted CSV to: {csv_path}")
+
+    return summary_df
 def build_zoi_bins_df(flow_csvs: dict, start_date: datetime.date, output_folder: Path):
     """
     Weekly-averaged dataframe for FPT and VNS only.

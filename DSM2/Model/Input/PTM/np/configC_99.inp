@@ -3,11 +3,11 @@
 # 202208
 ENVVAR
 NAME                     VALUE
-WEEK					 20261201
+WEEK					 20261208
 DSM2MODIFIER             ${WEEK}-21C                #Study name used for DSM2 output
 INSERT_NODE				99							#Chipps Island
-PTM_START_DATE           01Nov2026
-END_DATE                 22Dec2026
+PTM_START_DATE           16Nov2026
+END_DATE                 29Dec2026
 END_TIME                 0000
 TEMPDIR                  N/A
 #Input envvars

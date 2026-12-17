@@ -748,11 +748,12 @@ create_average_exports_table <- function(results_folder) {
     )
   }
   
-  exports <- exports[, 1:7]
+  exports <- exports[, 1:8]
   
   names(exports) <- c(
     "Week",
     "OMR Bin",
+    "Average OMR",
     "CVP Exports",
     "SWP Exports",
     "Total Exports",
@@ -764,6 +765,7 @@ create_average_exports_table <- function(results_folder) {
     dplyr::mutate(
       `OMR Bin` =
         format_cfs(`OMR Bin`),
+      `Average OMR` = format_cfs(`Average OMR`),
       
       `CVP Exports` =
         format_cfs(`CVP Exports`),
@@ -810,6 +812,7 @@ create_average_exports_table <- function(results_folder) {
   table_col_names <- c(
     "Forecast Week",
     "OMR Bin<br>(cfs)",
+    "Average OMR<br>(cfs)",
     "CVP Exports<br>(cfs)",
     "SWP Exports<br>(cfs)",
     "Total Exports<br>(cfs)",
@@ -2902,10 +2905,25 @@ create_static_csv_table <- function(file_name) {
     )
   )
   
+  # Remove only rows that contain no actual data. This keeps the
+  # displayed row count fully dynamic: one populated CSV row shows
+  # as one table row, and additional populated rows are included
+  # automatically as they are added in future surveys.
+  populated_row <- apply(
+    table_data,
+    1,
+    function(row_values) {
+      cleaned <- trimws(as.character(row_values))
+      any(!is.na(row_values) & cleaned != "" & toupper(cleaned) != "NA")
+    }
+  )
+  
+  table_data <- table_data[populated_row, , drop = FALSE]
+  
   if (nrow(table_data) == 0) {
     stop(
       paste(
-        "Static CSV file contains no rows:",
+        "Static CSV file contains no populated rows:",
         file_name
       )
     )
