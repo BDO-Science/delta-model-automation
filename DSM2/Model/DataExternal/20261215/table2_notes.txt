@@ -1,0 +1,3 @@
+**Notes:**
+
+¹OMR forecast scenarios are named based on discrete levels. Actual average OMRI values for the forecast period are shown in the table

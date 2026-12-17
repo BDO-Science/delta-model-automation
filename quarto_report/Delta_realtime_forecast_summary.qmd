@@ -258,7 +258,6 @@ figure_type = "standard"
 ```{=latex}
 \clearpage
 ```
-
 ::: notes
 **Notes:** Contours indicate the proportional overlap of hourly average velocity Gaussian KDEs for a one-week period from DSM2 hydro simulations with and without Delta exports active. DSM2 nodes that were sufficiently different from neighboring nodes to create isolated contours at several OMR flows were removed.
 :::
@@ -293,7 +292,6 @@ figure_type = "standard"
 \clearpage
 \begin{landscape}
 ```
-
 ```{=openxml}
 <w:p>
   <w:pPr>
@@ -333,7 +331,6 @@ run_paths$zoi
 \end{landscape}
 \clearpage
 ```
-
 ::: notes
 **Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
 :::
@@ -419,7 +416,6 @@ insert_static_figure(
 ```{=latex}
 \clearpage
 ```
-
 ### Neutrally Buoyant Particles (NP)
 
 ```{r}

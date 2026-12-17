@@ -1,0 +1,7 @@
+@echo off
+set "SCEN_COUNT=2"
+set "SCEN_LIST=A B"
+set "SCEN_A_OMRI=-3500"
+set "SCEN_A_FILE=12-14-OMRI -3500.csv"
+set "SCEN_B_OMRI=-2000"
+set "SCEN_B_FILE=12-14-OMRI -2000.csv"
