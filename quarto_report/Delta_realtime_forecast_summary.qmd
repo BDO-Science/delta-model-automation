@@ -223,9 +223,18 @@ figure_type = "standard"
 )
 ```
 
-::: key
-*Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP = State Water Project*
-:::
+```{r}
+#| results: asis
+# Keep the standalone Key for HTML/Word. In PDF the Key is rendered
+# inside Figure 1 itself so LaTeX cannot separate it from the figure.
+if (!knitr::is_latex_output()) {
+  cat("::: key\n*Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP = State Water Project*\n:::\n")
+}
+```
+
+```{=latex}
+\clearpage
+```
 
 ## Delta Export Zone of Influence
 
@@ -402,6 +411,10 @@ figure_type = "proportional"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
+```{=latex}
+\clearpage
+```
+
 ## PTM (Particle Tracking Model) Results
 
 ```{r}
@@ -422,7 +435,7 @@ if (!has_ptm_results) {
 #| label: fig-ptm-injection-flux-locations
 #| eval: !expr has_ptm_results
 #| fig-cap: "Map of PTM Injection and Flux Locations"
-#| out-width: "85%"
+#| out-width: "65%"
 #| fig-align: center
 
 insert_static_figure(
