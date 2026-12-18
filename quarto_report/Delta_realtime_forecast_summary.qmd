@@ -254,7 +254,6 @@ figure_type = "standard"
 ```{=latex}
 \clearpage
 ```
-
 ```{r}
 #| label: render-zoi-week2
 #| results: asis
@@ -280,7 +279,6 @@ figure_type = "standard"
 ```{=latex}
 \clearpage
 ```
-
 ```{r}
 #| label: render-zoi-week3
 #| results: asis
@@ -309,7 +307,6 @@ figure_type = "standard"
 \pagestyle{empty}
 \begin{landscape}
 ```
-
 ```{=openxml}
 <w:p>
   <w:pPr>
@@ -359,7 +356,6 @@ run_paths$zoi
 \pagestyle{plain}
 \clearpage
 ```
-
 ```{r}
 #| label: render-channel-length-week1
 #| results: asis
@@ -437,7 +433,6 @@ insert_static_figure(
 ```{=latex}
 \clearpage
 ```
-
 ### Neutrally Buoyant Particles (NP)
 
 ```{r}

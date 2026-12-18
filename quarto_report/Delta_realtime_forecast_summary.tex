@@ -1,0 +1,1535 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{pdflscape}
+% Keep landscape page numbers at the physical bottom of the displayed page.
+% Uses only built-in LaTeX shipout hooks; no additional package is required.
+\newif\iflandscapepagenumber
+\landscapepagenumberfalse
+\AddToHook{shipout/foreground}{%
+  \iflandscapepagenumber
+    \put(\dimexpr\paperwidth-18pt\relax,-.5\paperheight){\rotatebox{90}{\thepage}}%
+  \fi
+}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{4}
+\tableofcontents
+}
+\section{Delta Real-Time Forecast
+Summary}\label{delta-real-time-forecast-summary}
+
+Date Published: \emph{December 18, 2026}
+
+Forecast Period: 12/15/2026 -- 01/04/2027
+
+Forecast Week 1: 12/15/2026 -- 12/21/2026
+
+Forecast Week 2: 12/22/2026 -- 12/28/2026
+
+Forecast Week 3: 12/29/2026 -- 01/04/2027
+
+\subsection{Common Assumptions}\label{common-assumptions}
+
+The model run results cover the period December 15, 2026 through January
+04, 2027 and are based on the following assumptions established by DWR:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  CCFB Gates are operating to Priority 1.
+\item
+  The Delta Cross Channel gates are closed.
+\item
+  Suisun Marsh Salinity Control flashboards are in. All three gates are
+  in the open position.
+\item
+  San Joaquin River flow at Vernalis is at 1128 cfs at the beginning of
+  the forecast period and is estimated to decrease to 1000 cfs by the
+  end of the forecast period.
+\item
+  San Joaquin River EC at Vernalis is at 842 umhos/cm at the beginning
+  of the forecast period and is estimated to increase to 896 umhos/cm at
+  the end of the forecast period.
+\item
+  Sacramento River flow at Freeport is at 8454 cfs at the beginning of
+  the forecast period and is expected to increase to 11050 cfs by the
+  end of the forecast period.
+\item
+  CCFB inflow is at 996 cfs at the beginning of the forecast period and
+  is expected to increase to 2200 cfs by the end of the forecast period.
+\item
+  Export at Jones Pumping Plant is at 2714 cfs at the beginning of the
+  forecast period and is expected to increase to 3600 cfs to the end the
+  forecast period.
+\item
+  The Middle River gates, Old River near Tracy barrier, and Grant Line
+  Canal barrier are breached.
+\end{enumerate}
+
+\subsection{Reclamation Forecast Flow and Export
+Data}\label{reclamation-forecast-flow-and-export-data}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2222}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2353}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0915}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2418}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0915}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1176}}@{}}
+
+\caption{\label{tbl-zoi}Weekly Averaged Forecasted Flow Data and Flow
+Bins}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sacramento River at Freeport (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sac Flow Bin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+San Joaquin River at Vernalis (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SJR Flow Bin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Delta Inflow Bin
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1 (12/15/2026 - 12/21/2026) & 8,600 & lo & 1,100 & lo & lolo \\
+Week 2 (12/22/2026 - 12/28/2026) & 8,600 & lo & 1,100 & lo & lolo \\
+Week 3 (12/29/2026 - 01/04/2027) & 8,600 & lo & 1,100 & lo & lolo \\
+
+\end{longtable}
+
+\emph{Key: cfs = cubic feet per second, Sac = Sacramento River, SJR =
+San Joaquin River}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1854}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0843}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1067}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1067}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1067}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1180}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1461}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1461}}@{}}
+
+\caption{\label{tbl-average-exports}Weekly Averaged CVP and SWP Exports
+by OMR Bin}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Average OMR (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Exports (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Exports (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Total Exports (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Exports (\% of total)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Exports (\% of total)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & -2,434 & 1,932 & 744 & 2,676
+& 72\% & 28\% \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & -2,070 & 1,159 & 1,116 &
+2,275 & 51\% & 49\% \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & -2,426 & 1,803 & 902 & 2,705
+& 67\% & 33\% \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & -1,958 & 902 & 1,288 & 2,190
+& 41\% & 59\% \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & -2,685 & 2,189 & 873 & 3,062
+& 71\% & 29\% \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & -1,956 & 902 & 1,360 & 2,262
+& 40\% & 60\% \\
+
+\end{longtable}
+
+\textbf{Notes:}
+
+¹OMR forecast scenarios are named based on discrete levels. Actual
+average OMRI values for the forecast period are shown in the table
+
+\emph{Key: cfs = cubic feet per second, CVP = Central Valley Project,
+OMR = Old and Middle River, SWP = State Water Project}
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/DataExternal/20261215/FlowExportReviewPlots.png}
+
+}
+
+\caption{\label{fig-flow-export}Daily Average Flow for Measured and
+Forecasted Delta Inflow, CVP Exports, and SWP Exports}
+
+\end{figure}%
+
+\clearpage
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\subsection{Delta Export Zone of
+Influence}\label{delta-export-zone-of-influence}
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.72\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_0.75Contour_week1.png}
+
+}
+
+\caption{\label{fig-zoi-week1}Delta Zone of Influence for Week 1}
+
+\end{figure}%
+
+\textbf{Notes:} Contours indicate the proportional overlap of hourly
+average velocity Gaussian KDEs for a one-week period from DSM2 hydro
+simulations with and without Delta exports active. DSM2 nodes that were
+sufficiently different from neighboring nodes to create isolated
+contours at several OMR flows were removed.
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.72\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_0.75Contour_week2.png}
+
+}
+
+\caption{\label{fig-zoi-week2}Delta Zone of Influence for Week 2}
+
+\end{figure}%
+
+\textbf{Notes:} Contours indicate the proportional overlap of hourly
+average velocity Gaussian KDEs for a one-week period from DSM2 hydro
+simulations with and without Delta exports active. DSM2 nodes that were
+sufficiently different from neighboring nodes to create isolated
+contours at several OMR flows were removed.
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.72\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_0.75Contour_week3.png}
+
+}
+
+\caption{\label{fig-zoi-week3}Delta Zone of Influence for Week 3}
+
+\end{figure}%
+
+\textbf{Notes:} Contours indicate the proportional overlap of hourly
+average velocity Gaussian KDEs for a one-week period from DSM2 hydro
+simulations with and without Delta exports active. DSM2 nodes that were
+sufficiently different from neighboring nodes to create isolated
+contours at several OMR flows were removed.
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
+\begin{landscape}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1213}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0551}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1176}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1581}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1287}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1507}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1213}}@{}}
+
+\caption{\label{tbl-channel-length}Proportion of DSM2 Channel Length
+with Hydrologic Alteration from Pumping}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Weekly Model Run
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sum Channel Length with Low HA (miles)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Channel Length with Low HA (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sum Channel Length with Medium HA (miles)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Channel Length with Medium HA (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sum Channel Length with High HA (miles)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Channel Length with High HA (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 - 12/21/2026 & -3,500 & 671.25 & 99.6\% & 1.55 &
+0.2\% & 0.85 & 0.1\% \\
+Week 1: 12/15/2026 - 12/21/2026 & -2,000 & 671.25 & 99.6\% & 1.55 &
+0.2\% & 0.85 & 0.1\% \\
+Week 2: 12/22/2026 - 12/28/2026 & -3,500 & 671.25 & 99.6\% & 1.55 &
+0.2\% & 0.85 & 0.1\% \\
+Week 2: 12/22/2026 - 12/28/2026 & -2,000 & 672.80 & 99.9\% & 0.00 & 0\%
+& 0.85 & 0.1\% \\
+Week 3: 12/29/2026 - 01/04/2027 & -3,500 & 670.45 & 99.5\% & 2.35 &
+0.3\% & 0.85 & 0.1\% \\
+Week 3: 12/29/2026 - 01/04/2027 & -2,000 & 672.80 & 99.9\% & 0.00 & 0\%
+& 0.85 & 0.1\% \\
+
+\end{longtable}
+
+\textbf{Notes:} Sum channel length includes the length of channels
+within the Delta that have a calculated hydrologic alteration level
+falling within each category.
+
+\emph{Key: HA = hydrologic alteration, OMR = Old and Middle River}
+
+\end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.95\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_Proportional_ChannelLength_week1.png}
+
+}
+
+\caption{\label{fig-channel-length-week1}Proportional Channel Length for
+Week 1}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.95\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_Proportional_ChannelLength_week2.png}
+
+}
+
+\caption{\label{fig-channel-length-week2}Proportional Channel Length for
+Week 2}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.95\textwidth,height=\textheight]{../DSM2/ZOI/20261215/ZOI_Proportional_ChannelLength_week3.png}
+
+}
+
+\caption{\label{fig-channel-length-week3}Proportional Channel Length for
+Week 3}
+
+\end{figure}%
+
+\clearpage
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\subsection{PTM (Particle Tracking Model)
+Results}\label{ptm-particle-tracking-model-results}
+
+\textbf{PTM Flux Evaluation Period:} 12/15/2026 -- 01/04/2027
+
+\textbf{Particles Injected:} 12/15/2026
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.85\textwidth,height=\textheight]{ptm_injection_flux_locations.png}
+
+}
+
+\caption{\label{fig-ptm-injection-flux-locations}Map of PTM Injection
+and Flux Locations}
+
+\end{figure}%
+
+\clearpage
+
+\subsubsection{Neutrally Buoyant Particles
+(NP)}\label{neutrally-buoyant-particles-np}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-np-chipps}Neutral Particle Fate (percent flux across
+boundary) for Particles Injected at Chipps (DSM2 Node 465)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 78.8 & 0.1 & 21.2 & -0.0 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 80.3 & 0.0 & 19.7 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 78.4 & 1.1 & 21.6 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 79.3 & 0.7 & 20.7 & -0.0 &
+0.0 & 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 89.3 & 1.6 & 10.8 & 0.1 &
+0.0 & 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 90.7 & 1.4 & 9.3 & -0.0 &
+0.0 & 0.0 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-np-cache-slough}Neutral Particle Fate (percent flux
+across boundary) for Particles Injected at Cache Slough (DSM2 Node 350)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 6.6 & 56.0 & 93.4 & -0.0 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 6.9 & 57.0 & 93.1 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 24.2 & 56.4 & 76.9 & 1.1 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 24.6 & 57.8 & 75.8 & 0.4 &
+0.0 & 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 48.2 & 62.0 & 54.2 & 1.8 &
+0.5 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 52.9 & 65.0 & 48.0 & 0.9 &
+0.0 & 0.0 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-np-jersey-point}Neutral Particle Fate (percent flux
+across boundary) for Particles Injected at Jersey Point (DSM2 Node 469)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 5.2 & 21.3 & 95.0 & 0.2 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 4.6 & 22.7 & 95.4 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 21.9 & 27.0 & 79.9 & 1.7 &
+0.1 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 24.1 & 25.9 & 77.5 & 1.4 &
+0.1 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 44.7 & 31.8 & 58.2 & 2.2 &
+0.6 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 50.2 & 30.4 & 52.1 & 1.9 &
+0.3 & 0.1 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-np-old-river}Neutral Particle Fate (percent flux
+across boundary) for Particles Injected at Old River (DSM2 Node 99)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 0.1 & 1.2 & 43.9 & 52.4 &
+3.5 & 0.1 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 0.0 & 1.1 & 54.9 & 44.9 &
+0.1 & 0.1 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 1.7 & 2.9 & 31.1 & 41.5 &
+21.8 & 3.9 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 1.8 & 3.4 & 39.2 & 47.4 &
+5.6 & 6.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 6.4 & 5.7 & 24.1 & 31.3 &
+28.5 & 9.7 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 8.3 & 5.9 & 31.2 & 34.6 &
+9.1 & 16.8 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node465_ScenarioA.png}
+
+}
+
+\caption{\label{fig-np-465-a}PTM Results for Neutral Particles. OMR
+Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 465
+(Chipps)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node465_ScenarioB.png}
+
+}
+
+\caption{\label{fig-np-465-b}PTM Results for Neutral Particles. OMR
+Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 465
+(Chipps)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node350_ScenarioA.png}
+
+}
+
+\caption{\label{fig-np-350-a}PTM Results for Neutral Particles. OMR
+Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 350
+(Cache Slough)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node350_ScenarioB.png}
+
+}
+
+\caption{\label{fig-np-350-b}PTM Results for Neutral Particles. OMR
+Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 350
+(Cache Slough)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node469_ScenarioA.png}
+
+}
+
+\caption{\label{fig-np-469-a}PTM Results for Neutral Particles. OMR
+Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 469
+(Jersey Point)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node469_ScenarioB.png}
+
+}
+
+\caption{\label{fig-np-469-b}PTM Results for Neutral Particles. OMR
+Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 469
+(Jersey Point)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node99_ScenarioA.png}
+
+}
+
+\caption{\label{fig-np-99-a}PTM Results for Neutral Particles. OMR
+Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 99 (Old
+River)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/NP/PTM_NP_Node99_ScenarioB.png}
+
+}
+
+\caption{\label{fig-np-99-b}PTM Results for Neutral Particles. OMR
+Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 99 (Old
+River)}
+
+\end{figure}%
+
+\clearpage
+
+\subsubsection{Surface Oriented Particles
+(PP)}\label{surface-oriented-particles-pp}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-pp-chipps}Surface Oriented Particle Fate (percent
+flux across boundary) for Particles Injected at Chipps (DSM2 Node 465)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 83.6 & 0.0 & 16.4 & -0.0 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 85.6 & 0.3 & 14.4 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 88.1 & 0.0 & 11.9 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 87.8 & 1.0 & 12.2 & -0.0 &
+0.0 & 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 93.8 & 0.1 & 6.3 & 0.1 & 0.0
+& 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 94.7 & 1.4 & 5.3 & -0.0 &
+0.0 & 0.0 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-pp-cache-slough}Surface Oriented Particle Fate
+(percent flux across boundary) for Particles Injected at Cache Slough
+(DSM2 Node 350)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 14.8 & 50.4 & 85.3 & 0.1 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 15.0 & 52.3 & 85.0 & -0.0 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 35.7 & 53.9 & 66.2 & 1.9 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 40.0 & 55.9 & 61.3 & 1.3 &
+0.0 & 0.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 59.5 & 59.9 & 44.1 & 2.6 &
+0.9 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 63.9 & 60.3 & 38.5 & 2.0 &
+0.3 & 0.1 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-pp-jersey-point}Surface Oriented Particle Fate
+(percent flux across boundary) for Particles Injected at Jersey Point
+(DSM2 Node 469)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 16.5 & 23.6 & 83.7 & 0.2 &
+0.0 & 0.0 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 16.2 & 23.5 & 84.2 & 0.4 &
+0.0 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 40.6 & 26.0 & 62.8 & 3.0 &
+0.4 & 0.0 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 40.5 & 26.6 & 62.3 & 2.6 &
+0.1 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 63.8 & 30.2 & 40.7 & 2.4 &
+2.0 & 0.1 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 65.5 & 30.6 & 37.8 & 2.4 &
+0.2 & 0.7 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1864}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1130}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1638}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1582}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}
+  >{\centering\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0960}}@{}}
+
+\caption{\label{tbl-pp-old-river}Surface Oriented Particle Fate (percent
+flux across boundary) for Particles Injected at Old River (DSM2 Node
+99)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Forecast Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Past Chipps
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upstream of Decker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in Central Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Unresolved in OMR corridor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+CVP Entrainment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SWP Entrainment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Week 1: 12/15/2026 -- 12/21/2026 & -3,500 & 0.5 & 1.6 & 40.6 & 48.8 &
+9.9 & 0.2 \\
+Week 1: 12/15/2026 -- 12/21/2026 & -2,000 & 0.5 & 1.6 & 48.9 & 49.3 &
+0.8 & 0.5 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -3,500 & 4.1 & 4.2 & 27.4 & 37.8 &
+26.8 & 3.9 \\
+Week 2: 12/22/2026 -- 12/28/2026 & -2,000 & 4.9 & 4.4 & 33.5 & 44.7 &
+8.2 & 8.7 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -3,500 & 10.4 & 6.0 & 19.4 & 29.1 &
+32.1 & 9.0 \\
+Week 3: 12/29/2026 -- 01/04/2027 & -2,000 & 12.8 & 6.7 & 23.9 & 32.8 &
+10.7 & 19.8 \\
+
+\end{longtable}
+
+\textbf{Note:} Values between 0.0 and 0.1 are indicated with
+\textless0.1.
+
+\emph{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP
+= State Water Project}
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node465_ScenarioA.png}
+
+}
+
+\caption{\label{fig-pp-465-a}PTM Results for Surface Oriented Particles.
+OMR Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 465
+(Chipps)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node465_ScenarioB.png}
+
+}
+
+\caption{\label{fig-pp-465-b}PTM Results for Surface Oriented Particles.
+OMR Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 465
+(Chipps)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node350_ScenarioA.png}
+
+}
+
+\caption{\label{fig-pp-350-a}PTM Results for Surface Oriented Particles.
+OMR Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 350
+(Cache Slough)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node350_ScenarioB.png}
+
+}
+
+\caption{\label{fig-pp-350-b}PTM Results for Surface Oriented Particles.
+OMR Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 350
+(Cache Slough)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node469_ScenarioA.png}
+
+}
+
+\caption{\label{fig-pp-469-a}PTM Results for Surface Oriented Particles.
+OMR Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 469
+(Jersey Point)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node469_ScenarioB.png}
+
+}
+
+\caption{\label{fig-pp-469-b}PTM Results for Surface Oriented Particles.
+OMR Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 469
+(Jersey Point)}
+
+\end{figure}%
+
+\clearpage
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node99_ScenarioA.png}
+
+}
+
+\caption{\label{fig-pp-99-a}PTM Results for Surface Oriented Particles.
+OMR Scenario -5,000 cfs. Particles Injected 12/15/2026 at DSM2 Node 99
+(Old River)}
+
+\end{figure}%
+
+\begin{figure}[!htbp]
+
+\centering{
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../DSM2/Model/Figures/20261215/PP/PTM_PP_Node99_ScenarioB.png}
+
+}
+
+\caption{\label{fig-pp-99-b}PTM Results for Surface Oriented Particles.
+OMR Scenario -3,500 cfs. Particles Injected 12/15/2026 at DSM2 Node 99
+(Old River)}
+
+\end{figure}%
+
+\clearpage
+
+\subsection{ECO-PTM (Ecological Particle Tracking
+Model)}\label{eco-ptm-ecological-particle-tracking-model}
+
+\textbf{ECO-PTM Results Evaluation Period:} 12/15/2026 -- 01/04/2027
+
+\textbf{Particles Injected:} 12/15/2026
+
+\textbf{Injection Location:} Sacramento River at Freeport
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1351}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1419}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1622}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1959}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2027}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1622}}@{}}
+
+\caption{\label{tbl-eco-route-ratio}Salmon Particle Route Ratio After 3
+Weeks Ending 01/04/2027}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sutter Slough Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Steamboat Slough Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sacramento River (SS) Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sacramento River (GEO) Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Georgiana Slough Route
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+-5,000 & 0.10 & 0.08 & 0.82 & 0.75 & 0.25 \\
+-3,500 & 0.10 & 0.08 & 0.82 & 0.76 & 0.24 \\
+
+\end{longtable}
+
+\textbf{Note:} Salmon particle route ratio for the Sacramento River (SS)
+Route reflects particles inserted at Freeport that are not routed
+through either Sutter Slough or Steamboat Slough. Salmon particle route
+ratio for the Sacramento River (GEO) Route reflects particles inserted
+at Freeport that are not routed through either Sutter Slough, Steamboat
+Slough, Georgiana Slough, or the Delta Cross Channel when operational.
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1493}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1567}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1791}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1791}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1791}}
+  >{\centering\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1567}}@{}}
+
+\caption{\label{tbl-eco-survival}Salmon Particle Route-Specific Survival
+After 3 Weeks Ending 01/04/2027}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+OMR Flow Bin (cfs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sutter Slough Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Steamboat Slough Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sacramento River Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Georgiana Slough Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+All Routes Combined
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+-5,000 & 35\% & 49\% & 42\% & 23\% & 38\% \\
+-3,500 & 33\% & 51\% & 43\% & 25\% & 39\% \\
+
+\end{longtable}
+
+\emph{Key: cfs = cubic feet per second, OMR = Old and Middle River}
+
+\subsection{Longfin Smelt Larval Population and PTM
+Analysis}\label{longfin-smelt-larval-population-and-ptm-analysis}
+
+\textbf{PTM Results Evaluation Period:} 12/15/2026 -- 01/04/2027
+
+\textbf{Particles Injected:} N/A. As of December 15, 2026, SLS Survey 12
+is complete and has recorded no catch or larvae-juvenile LFS (see
+Table~\ref{tbl-sls-processing-noresults}). Therefore, LFS Entrainment
+Estimates are not provided for this week's forecast summary.
+
+\textbf{PTM Injection Location:} Node(s) within each Delta Region
+identified in the maps below.
+
+\textbf{PTM Analysis Method:} LFS larva abundance is estimated in each
+Enhanced Delta Smelt Monitoring (EDSM) program subregion. Cumulative
+particle flux into CVP and SWP facilities is represented in PTM by one
+injection location per subregion. LFS larva entrainment is estimated by
+multiplying the LFS subregion abundance by cumulative particle flux into
+CVP and SWP facilities from the corresponding subregion injection point.
+LFS entrainment from each subregion is added together and reported at
+the LFS Region scale identified on the map below.
+
+\textbf{Notes:}
+
+\begin{itemize}
+\item
+  LFS regions and their corresponding DSM2 injection nodes are shown in
+  Figure~\ref{fig-longfin-regions-noresults}, while EDSM subregions and
+  their corresponding DSM2 injection nodes are shown in
+  Figure~\ref{fig-longfin-subregions-noresults}.
+\item
+  No DSM2 nodes are west of the West Suisun Bay subregion, so the
+  furthest west node in the DSM2 domain is used to represent particle
+  entrainment for all subregions west of West Suisun Bay.
+\item
+  The DSM2 node used as an injection point, EDSM subregion, and LFS
+  Region for reporting are shown in
+  Table~\ref{tbl-longfin-nodes-noresults}.
+\item
+  Regional and Delta-wide longfin smelt (LFS) larval population is
+  estimated using SLS survey data and volumetric expansion methods
+  developed by the Six-Agency Monitoring Survey Design Team.
+\end{itemize}
+
+\clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
+\begin{landscape}
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1310}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0897}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1034}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1241}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1310}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1724}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0897}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0552}}
+  >{\centering\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1034}}@{}}
+
+\caption{\label{tbl-sls-processing-noresults}Percent of Smelt Larva
+Survey Catch Results Processed as of 12/15/2026}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+SLS Survey Number
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Survey Date
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Eastern Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower Sacramento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower San Joaquin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Sacramento/ North Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+South Delta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Suisun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Western Delta
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12 & 12/1/2026 & 100\% & 100\% & 100\% & 100\% & 100\% & 100\% &
+100\% \\
+
+\end{longtable}
+
+\end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
+\clearpage
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.9\textwidth,height=\textheight]{map_delta_longfinsmelt_region.png}
+
+}
+
+\caption{\label{fig-longfin-regions-noresults}LFS Regions in the
+Sacramento-San Joaquin Delta}
+
+\end{figure}%
+
+The DSM2 node used as an injection point, EDSM subregion, and LFS Region
+for reporting are shown in the following table.
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2471}}
+  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4588}}
+  >{\centering\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2941}}@{}}
+
+\caption{\label{tbl-longfin-nodes-noresults}DSM2 Injection Node,
+Corresponding EDSM subregion, and LFS Region}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+DSM2 Injection Node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+EDSM Subregion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+LFS Region
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+329 & East Suisun Bay & Suisun \\
+365 & Grizzly Bay & Suisun \\
+227 & Honker Bay & Suisun \\
+420 & Montezuma Slough & Suisun \\
+359 & West Suisun Bay & Suisun \\
+359 & Carquinez Strait & Western Delta \\
+359 & Upper Napa River & Western Delta \\
+359 & Lower Napa River & Western Delta \\
+359 & East San Pablo Bay & Western Delta \\
+359 & West San Pablo Bay & Western Delta \\
+359 & Mid San Pablo Bay & Western Delta \\
+353 & Lower Sacramento River & Lower Sacramento \\
+351 & Sacramento River near Rio Vista & Lower Sacramento \\
+350 & Lower Sacramento River Ship Channel & Sacramento/ North Delta \\
+293 & Sacramento River near Ryde & Sacramento/ North Delta \\
+323 & Cache Slough and Liberty Island & Sacramento/ North Delta \\
+304 & Upper Sacramento River & Sacramento/ North Delta \\
+249 & North and South Forks Mokelumne River & East \\
+46 & Lower San Joaquin River & Lower San Joaquin \\
+41 & San Joaquin River at Twitchell Island & Lower San Joaquin \\
+34 & San Joaquin River at Prisoners Point & Lower San Joaquin \\
+225 & Franks Tract & South Delta \\
+99 & Holland Cut & South Delta \\
+86 & Old River & South Delta \\
+29 & San Joaquin River near Stockton & South Delta \\
+145 & Middle River & South Delta \\
+75 & Victoria Canal & South Delta \\
+
+\end{longtable}
+
+\clearpage
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.9\textwidth,height=\textheight]{map_delta_longfinsmelt.png}
+
+}
+
+\caption{\label{fig-longfin-subregions-noresults}EDSM Subregions and
+DSM2 Node Locations in the Sacramento-San Joaquin Delta}
+
+\end{figure}%
+
+
+
+\end{document}
