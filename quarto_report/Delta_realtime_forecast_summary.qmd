@@ -235,7 +235,6 @@ if (!knitr::is_latex_output()) {
 ```{=latex}
 \clearpage
 ```
-
 ## Delta Export Zone of Influence
 
 ```{r}
@@ -414,7 +413,6 @@ figure_type = "proportional"
 ```{=latex}
 \clearpage
 ```
-
 ## PTM (Particle Tracking Model) Results
 
 ```{r}

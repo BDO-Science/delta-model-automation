@@ -3,7 +3,7 @@
 # 2025
 
 CONFIGURATION
-Input\PTM\pp\configC_113.inp
+Input\PTM\pp\configC_25.inp
 END
 
 SCALAR
@@ -134,5 +134,5 @@ END
 
 PARTICLE_INSERTION
 NODE     NPARTS       DELAY     DURATION
-113	1000	14day	1day
+25	1000	14day	1day
 END

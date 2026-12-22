@@ -1,6 +1,6 @@
 **PTM Results Evaluation Period:** `r fmt_date(forecast_start_date)` – `r fmt_date(forecast_end_date)`
 
-**Particles Injected:** N/A. As of `r paste0(format(forecast_start_date, "%B "), as.integer(format(forecast_start_date, "%d")), ", ", format(forecast_start_date, "%Y"))`, SLS Survey 12 is complete and has recorded no catch or larvae-juvenile LFS (see @tbl-sls-processing-noresults). Therefore, LFS Entrainment Estimates are not provided for this week’s forecast summary.
+**Particles Injected:** N/A. As of `r paste0(format(forecast_start_date, "%B "), as.integer(format(forecast_start_date+6, "%d")), ", ", format(forecast_start_date, "%Y"))`, SLS Survey 13 is complete and has recorded no catch or larvae-juvenile LFS (see @tbl-sls-processing-noresults). Therefore, LFS Entrainment Estimates are not provided for this week’s forecast summary.
 
 **PTM Injection Location:** Node(s) within each Delta Region identified in the maps below.
 
@@ -27,7 +27,7 @@
 
 ```{r}
 #| label: tbl-sls-processing-noresults
-#| tbl-cap: !expr paste0("Percent of Smelt Larva Survey Catch Results Processed as of ", fmt_date(forecast_start_date))
+#| tbl-cap: !expr paste0("Percent of Smelt Larva Survey Catch Results Processed as of ", fmt_date(forecast_start_date+3))
 
 create_static_csv_table(
   "static_sls_processing.csv"

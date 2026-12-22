@@ -2,4 +2,4 @@
 
 ¹The OMR bin for all three weeks generally reflects the average OMRI for Week 1. However, daily OMRI during and after Week 1 generally fluctuate and do not necessarily match the value in the OMR bin. The OMR bin naming convention is maintained for all tables and figures throughout this report. 
 
-The -5,000 and the -6,500 OMR scenarios were not modeled this week. The OMR –3500 scenario is the largest export considered. Sacramento River flows at Freeport are low enough that pumping is constrained to continue meeting outflow and water quality requirements, which reflects current operations.
+2 The -5,000 and the -6,500 OMR scenarios were not modeled this week. The OMR –3500 scenario is the largest export considered. Sacramento River flows at Freeport are low enough that pumping is constrained to continue meeting outflow and water quality requirements, which reflects current operations.
