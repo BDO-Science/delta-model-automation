@@ -1,0 +1,5 @@
+**Notes:**
+
+¹OMR forecast scenarios are named based on discrete levels. actual average OMRI values for the forecast period are shown in the table. The OMR bin for all three weeks generally reflects the average OMRI for Week 1. However, daily OMRI during and after Week 1 generally fluctuate and do not necessarily match the value in the OMR bin. The OMR bin naming convention is maintained for all tables and figures throughout this report. 
+
+The -5,000 and the -6,500 OMR scenarios for this week are the same, as the OMR -5,000 scenario is the maximum export needed. Freeport flows are low enough that pumping is constrained to continue meeting outflow and water quality requirements which reflects current operations.

@@ -54,6 +54,8 @@ insert_static_figure(
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 ```
 
@@ -69,6 +71,8 @@ create_static_csv_table(
 
 ```{=latex}
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
 
@@ -90,6 +94,8 @@ create_static_csv_table(
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -137,6 +143,8 @@ run_paths$dataexternal
 ```{=latex}
 \normalsize
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
 
@@ -152,6 +160,8 @@ The PTM entrained (%) value reflects the total entrained particles from all subr
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -199,6 +209,8 @@ run_paths$dataexternal
 ```{=latex}
 \normalsize
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
 
@@ -214,6 +226,8 @@ The PTM entrained (%) value reflects the total entrained particles from all subr
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -261,6 +275,8 @@ run_paths$dataexternal
 ```{=latex}
 \normalsize
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
 

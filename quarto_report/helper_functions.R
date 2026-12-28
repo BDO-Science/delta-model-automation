@@ -289,6 +289,21 @@ format_cfs <- function(x) {
 
 
 ############################################################
+# Function: get_omr_scenario_lookup
+#
+# Shared DSM2 scenario-letter to OMR-bin mapping.
+# A = -2,000 cfs
+# B = -3,500 cfs
+# C = -5,000 cfs
+# D = -6,500 cfs
+############################################################
+
+get_omr_scenario_lookup <- function() {
+  c(A = -2000, B = -3500, C = -5000, D = -6500)
+}
+
+
+############################################################
 # Function: format_percent_auto
 #
 # Description:
@@ -487,42 +502,55 @@ insert_html_snapshot_figure <- function(
     } else if (
       identical(html_name, "FlowExportReviewPlots.html")
     ) {
-      "92%"
+      "88%"
     } else {
       "88%"
     }
 
-    cat(
-      paste0(
-        "\n![", caption_text, "](",
-        static_file_md,
-        "){#",
-        figure_id,
-        " width=",
-        figure_width,
-        " fig-align=\"center\" fig-pos=\"!htbp\"}\n\n"
-      )
-    )
+    figure_pos <- if (
+      identical(html_name, "FlowExportReviewPlots.html") ||
+      grepl("^ZOI_Proportional_ChannelLength_week3\\.html$", html_name, ignore.case = TRUE)
+    ) {
+      "!ht"
+    } else {
+      "!htbp"
+    }
 
-    # Figure 1 belongs to the Reclamation section.
-    # Force LaTeX to place it before the following ZOI section.
+    # For Figure 1 in PDF, keep the Key inside the same LaTeX figure
+    # environment so it cannot be separated or dropped by float placement.
     if (
       knitr::is_latex_output() &&
       identical(html_name, "FlowExportReviewPlots.html")
     ) {
-      cat("\n\\clearpage\n")
-    }
-
-    # Figures 5-7 and their key must remain together before PTM begins.
-    if (
-      knitr::is_latex_output() &&
-      grepl(
-        "^ZOI_Proportional_ChannelLength_week3\\.html$",
-        html_name,
-        ignore.case = TRUE
+      latex_file <- static_file_md
+      cat(
+        paste0(
+          "\n\\begin{figure}[!ht]\n",
+          "\\centering\n",
+          "\\includegraphics[width=0.88\\linewidth]{", latex_file, "}\n",
+          "\\caption{", figure_title, "}\n",
+          "\\label{", figure_id, "}\n",
+          "\\vspace{2mm}\n",
+          "\\begin{minipage}{0.88\\linewidth}\n",
+          "\\small\\textit{Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP = State Water Project}\n",
+          "\\end{minipage}\n",
+          "\\end{figure}\n\n"
+        )
       )
-    ) {
-      cat("\n\\clearpage\n")
+    } else {
+      cat(
+        paste0(
+          "\n![", caption_text, "](",
+          static_file_md,
+          "){#",
+          figure_id,
+          " width=",
+          figure_width,
+          " fig-align=\"center\" fig-pos=\"",
+          figure_pos,
+          "\"}\n\n"
+        )
+      )
     }
 
   } else {
@@ -2021,9 +2049,16 @@ insert_static_figure <- function(file_name) {
   }
   
   if (knitr::is_latex_output()) {
+    static_name <- basename(file_name)
+    pdf_width <- if (identical(static_name, "ptm_injection_flux_locations.png")) {
+      "65%"
+    } else {
+      "85%"
+    }
+
     knitr::opts_current$set(
-      fig.pos = "!htbp",
-      out.width = "85%"
+      fig.pos = if (identical(static_name, "ptm_injection_flux_locations.png")) "!ht" else "!htbp",
+      out.width = pdf_width
     )
   }
 
@@ -2352,9 +2387,9 @@ create_ptm_fate_table <- function(results_folder, file_name) {
 #
 # Scenario captions:
 # Optional fourth scenario = -6,500 cfs
-# Scenario A = -5,000 cfs
+# Scenario A = -2,000 cfs
 # Scenario B = -3,500 cfs
-# Scenario C = -2,000 cfs
+# Scenario C = -5,000 cfs
 #
 # Inputs:
 # results_folder - selected weekly results folder
@@ -2425,22 +2460,17 @@ insert_ptm_html_figures <- function(
   }
   
   # Add the standard A, B, and C scenarios.
-  standard_scenarios <- list(
-    list(
-      scenario_code = "a",
-      scenario_letter = "A",
-      omr_value = "-5,000"
-    ),
-    list(
-      scenario_code = "b",
-      scenario_letter = "B",
-      omr_value = "-3,500"
-    ),
-    list(
-      scenario_code = "c",
-      scenario_letter = "C",
-      omr_value = "-2,000"
-    )
+  scenario_lookup <- get_omr_scenario_lookup()
+
+  standard_scenarios <- lapply(
+    c("A", "B", "C"),
+    function(scenario_letter) {
+      list(
+        scenario_code = tolower(scenario_letter),
+        scenario_letter = scenario_letter,
+        omr_value = format_cfs(unname(scenario_lookup[scenario_letter]))
+      )
+    }
   )
   
   for (scenario in standard_scenarios) {
@@ -2535,9 +2565,9 @@ insert_ptm_html_figures <- function(
 # of source rows.
 #
 # Model-run mapping:
-# A = -5,000 cfs
+# A = -2,000 cfs
 # B = -3,500 cfs
-# C = -2,000 cfs
+# C = -5,000 cfs
 # D = -6,500 cfs, when available
 #
 # If Model_Run D exists, it is displayed first, followed by
@@ -2640,18 +2670,14 @@ create_eco_ptm_table <- function(
   # Model-run to OMR mapping
   ##########################################################
   
-  model_run_lookup <- c(
-    D = -6500,
-    A = -5000,
-    B = -3500,
-    C = -2000
-  )
-  
+  model_run_lookup <- get_omr_scenario_lookup()
+
+  # Display only available scenarios, ordered by OMR flow bin.
   model_run_order <- c(
     "D",
-    "A",
+    "C",
     "B",
-    "C"
+    "A"
   )
   
   # Retain only recognized model runs.
@@ -3612,9 +3638,9 @@ create_lfs_entrainment_table <- function(
 #
 # Scenario mapping:
 # Optional/D = -6,500 cfs
-# A = -5,000 cfs
+# A = -2,000 cfs
 # B = -3,500 cfs
-# C = -2,000 cfs
+# C = -5,000 cfs
 ############################################################
 
 insert_lfs_html_figures <- function(
@@ -3660,22 +3686,17 @@ insert_lfs_html_figures <- function(
   # Standard scenarios A–C
   ##########################################################
   
-  standard_scenarios <- list(
-    list(
-      letter = "A",
-      code = "a",
-      omr = "-5,000"
-    ),
-    list(
-      letter = "B",
-      code = "b",
-      omr = "-3,500"
-    ),
-    list(
-      letter = "C",
-      code = "c",
-      omr = "-2,000"
-    )
+  scenario_lookup <- get_omr_scenario_lookup()
+
+  standard_scenarios <- lapply(
+    c("A", "B", "C"),
+    function(scenario_letter) {
+      list(
+        letter = scenario_letter,
+        code = tolower(scenario_letter),
+        omr = format_cfs(unname(scenario_lookup[scenario_letter]))
+      )
+    }
   )
   
   for (scenario in standard_scenarios) {

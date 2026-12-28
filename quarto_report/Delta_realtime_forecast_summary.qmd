@@ -18,6 +18,7 @@ format:
     toc: true
     toc-depth: 4
     number-sections: false
+    reference-doc: custom-reference-doc.docx
   pdf:
     toc: true
     toc-depth: 4
@@ -25,6 +26,15 @@ format:
     include-in-header:
       text: |
         \usepackage{pdflscape}
+        % Keep landscape page numbers at the physical bottom of the displayed page.
+        % Uses only built-in LaTeX shipout hooks; no additional package is required.
+        \newif\iflandscapepagenumber
+        \landscapepagenumberfalse
+        \AddToHook{shipout/foreground}{%
+          \iflandscapepagenumber
+            \put(\dimexpr\paperwidth-18pt\relax,-.5\paperheight){\rotatebox{90}{\thepage}}%
+          \fi
+        }
 editor: visual
 ---
 
@@ -213,10 +223,18 @@ figure_type = "standard"
 )
 ```
 
-::: key
-*Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP = State Water Project*
-:::
+```{r}
+#| results: asis
+# Keep the standalone Key for HTML/Word. In PDF the Key is rendered
+# inside Figure 1 itself so LaTeX cannot separate it from the figure.
+if (!knitr::is_latex_output()) {
+  cat("::: key\n*Key: CVP = Central Valley Project, OMR = Old and Middle River, SWP = State Water Project*\n:::\n")
+}
+```
 
+```{=latex}
+\clearpage
+```
 ## Delta Export Zone of Influence
 
 ```{r}
@@ -241,6 +259,9 @@ figure_type = "standard"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
+```{=latex}
+\clearpage
+```
 ```{r}
 #| label: render-zoi-week2
 #| results: asis
@@ -255,10 +276,6 @@ figure_type = "standard"
 )
 ```
 
-```{=latex}
-\clearpage
-```
-
 ::: notes
 **Notes:** Contours indicate the proportional overlap of hourly average velocity Gaussian KDEs for a one-week period from DSM2 hydro simulations with and without Delta exports active. DSM2 nodes that were sufficiently different from neighboring nodes to create isolated contours at several OMR flows were removed.
 :::
@@ -267,6 +284,9 @@ figure_type = "standard"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
+```{=latex}
+\clearpage
+```
 ```{r}
 #| label: render-zoi-week3
 #| results: asis
@@ -291,9 +311,10 @@ figure_type = "standard"
 
 ```{=latex}
 \clearpage
+\landscapepagenumbertrue
+\pagestyle{empty}
 \begin{landscape}
 ```
-
 ```{=openxml}
 <w:p>
   <w:pPr>
@@ -316,6 +337,14 @@ run_paths$zoi
 )
 ```
 
+::: notes
+**Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
+:::
+
+::: key
+*Key: HA = hydrologic alteration, OMR = Old and Middle River*
+:::
+
 ```{=openxml}
 <w:p>
   <w:pPr>
@@ -331,17 +360,10 @@ run_paths$zoi
 ```
 ```{=latex}
 \end{landscape}
+\landscapepagenumberfalse
+\pagestyle{plain}
 \clearpage
 ```
-
-::: notes
-**Notes:** Sum channel length includes the length of channels within the Delta that have a calculated hydrologic alteration level falling within each category.
-:::
-
-::: key
-*Key: HA = hydrologic alteration, OMR = Old and Middle River*
-:::
-
 ```{r}
 #| label: render-channel-length-week1
 #| results: asis
@@ -388,6 +410,9 @@ figure_type = "proportional"
 *Key: cfs = cubic feet per second, OMR = Old and Middle River*
 :::
 
+```{=latex}
+\clearpage
+```
 ## PTM (Particle Tracking Model) Results
 
 ```{r}
@@ -408,7 +433,7 @@ if (!has_ptm_results) {
 #| label: fig-ptm-injection-flux-locations
 #| eval: !expr has_ptm_results
 #| fig-cap: "Map of PTM Injection and Flux Locations"
-#| out-width: "85%"
+#| out-width: "65%"
 #| fig-align: center
 
 insert_static_figure(
@@ -419,7 +444,6 @@ insert_static_figure(
 ```{=latex}
 \clearpage
 ```
-
 ### Neutrally Buoyant Particles (NP)
 
 ```{r}

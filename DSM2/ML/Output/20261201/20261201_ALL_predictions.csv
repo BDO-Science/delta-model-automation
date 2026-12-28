@@ -1,0 +1,229 @@
+Run_Date,OMRI_Scenario,Model,DSM2_Node,Prediction_Raw,Prediction_Final,Output_Unit,Location,Region,X,Y,Risk_Level_Percent
+20261201,-2000,PTM Emulator 7-Day Entrainment,1,42.97660976,42.97660976,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,7,48.84961462,48.84961462,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,21,0.363472549,0.363472549,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,25,-0.683858559,0,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,34,0.219396111,0.219396111,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,39,-0.107352942,0,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,41,0.062008365,0.062008365,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,75,99.64091294,99.64091294,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,86,83.53601716,83.53601716,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,99,15.08177388,15.08177388,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,113,94.0741411,94.0741411,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,145,35.97110173,35.97110173,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,174,99.81343876,99.81343876,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,232,0.730137293,0.730137293,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-2000,PTM Emulator 7-Day Entrainment,469,0.031532683,0.031532683,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,1,72.10011178,72.10011178,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,7,71.0341345,71.0341345,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,21,17.84722998,17.84722998,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,25,54.37052999,54.37052999,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,34,31.91059633,31.91059633,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,39,15.68128725,15.68128725,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,41,10.84254939,10.84254939,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,75,99.86928174,99.86928174,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,86,94.64629387,94.64629387,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,99,58.20181483,58.20181483,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,113,95.69340869,95.69340869,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,145,95.16521927,95.16521927,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,174,100.1095209,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,232,29.6062494,29.6062494,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,240,5.107360222,5.107360222,Percent,Three-mile Slough,Sac,-121.683639,38.11441941,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,249,22.32791572,22.32791572,Percent,Little Potato Slough,Mok,-121.492883,38.10559324,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,258,4.863737154,4.863737154,Percent,Mokelumne River d/s of Cosumnes confluence,Mok,-121.4762834,38.25668377,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,261,5.442860739,5.442860739,Percent,South Fork Mokelumne,Mok,-121.4933165,38.21153833,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,272,15.19661842,15.19661842,Percent,Mokelumne River d/s of Georgiana confluence,Mok,-121.5812112,38.11096043,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,281,7.638785772,7.638785772,Percent,North Fork Mokelumne,Mok,-121.5048428,38.2112847,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,291,15.89747369,15.89747369,Percent,Georgiana Slough,Mok,-121.55174,38.19313248,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,307,1.862124694,1.862124694,Percent,Miner Slough,Sac,-121.6457799,38.28896591,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,314,0.182751688,0.182751688,Percent,Sacramento Deep Water Ship Channel,Yolo,-121.6468093,38.33767772,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,321,0.394669349,0.394669349,Percent,Cache Slough at Shag Slough,Yolo,-121.6928585,38.25788614,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,322,1.429315622,1.429315622,Percent,Lindsey slough at Barker Slough,Yolo,-121.6886709,38.24462338,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,323,1.450466038,1.450466038,Percent,Cache Slough at Liberty Island,Yolo,-121.6841469,38.23817874,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,330,5.471628592,5.471628592,Percent,Sacramento River at Sacramento,Sac,-121.5084425,38.59571922,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,339,5.437799136,5.437799136,Percent,Sacramento River at Sutter Slough,Sac,-121.5752031,38.32734912,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,344,2.455062122,2.455062122,Percent,Sacramento River at Ryde,Sac,-121.5567901,38.23873627,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,350,2.538965362,2.538965362,Percent,Sacramento River near Cache Slough confluence,Sac,-121.6647036,38.18064731,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,351,3.061734035,3.061734035,Percent,Sacramento River at Rio Vista,Sac,-121.6894152,38.14332283,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,353,0.899087114,0.899087114,Percent,Sacramento River d/s of Decker Island,Sac,-121.7408809,38.08730728,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,354,0.818255793,0.818255793,Percent,Sacramento River at Sherman Lake,West,-121.8009922,38.05853789,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,359,0.281740623,0.281740623,Percent,Sacramento River at Port Chicago,West,-122.0728419,38.057572,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,420,0.299201621,0.299201621,Percent,Montezuma Slough at National Steel,Suisun,-121.9089364,38.14034921,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,428,0.456507374,0.456507374,Percent,Montezuma Slough at Suisun Slough,Suisun,-122.0522122,38.15538619,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,461,1.46260936,1.46260936,Percent,San Joaquin River d/s of Dutch Slough,West,-121.7635554,38.02845441,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,465,0.218342405,0.218342405,Percent,Sacramento River at Pittsburg,West,-121.8700027,38.05697306,NA
+20261201,-2000,PTM Emulator 30-Day Entrainment,469,4.742022462,4.742022462,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,1,55.29716217,55.29716217,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,7,58.27082965,58.27082965,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,21,-0.069659687,0,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,25,-0.745018426,0,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,34,-0.102781161,0,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,39,-0.174188425,0,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,41,-0.232281025,0,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,75,100.388173,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,86,92.34936379,92.34936379,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,99,44.53895291,44.53895291,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,113,96.08503461,96.08503461,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,145,81.49897023,81.49897023,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,174,99.89725878,99.89725878,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,232,9.570321036,9.570321036,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-3500,PTM Emulator 7-Day Entrainment,469,-0.113595729,0,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,1,79.57559759,79.57559759,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,7,76.26609757,76.26609757,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,21,30.63221607,30.63221607,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,25,76.86333293,76.86333293,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,34,54.68869846,54.68869846,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,39,28.08688755,28.08688755,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,41,22.19067663,22.19067663,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,75,100.4237015,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,86,97.0220471,97.0220471,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,99,74.202704,74.202704,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,113,96.20552548,96.20552548,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,145,98.02375927,98.02375927,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,174,100.2436191,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,232,47.45006737,47.45006737,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,240,9.22891665,9.22891665,Percent,Three-mile Slough,Sac,-121.683639,38.11441941,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,249,44.18351348,44.18351348,Percent,Little Potato Slough,Mok,-121.492883,38.10559324,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,258,14.5843562,14.5843562,Percent,Mokelumne River d/s of Cosumnes confluence,Mok,-121.4762834,38.25668377,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,261,14.0631205,14.0631205,Percent,South Fork Mokelumne,Mok,-121.4933165,38.21153833,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,272,27.28875066,27.28875066,Percent,Mokelumne River d/s of Georgiana confluence,Mok,-121.5812112,38.11096043,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,281,18.84176165,18.84176165,Percent,North Fork Mokelumne,Mok,-121.5048428,38.2112847,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,291,28.39494159,28.39494159,Percent,Georgiana Slough,Mok,-121.55174,38.19313248,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,307,3.760770708,3.760770708,Percent,Miner Slough,Sac,-121.6457799,38.28896591,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,314,0.064389708,0.064389708,Percent,Sacramento Deep Water Ship Channel,Yolo,-121.6468093,38.33767772,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,321,0.970943433,0.970943433,Percent,Cache Slough at Shag Slough,Yolo,-121.6928585,38.25788614,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,322,3.12590195,3.12590195,Percent,Lindsey slough at Barker Slough,Yolo,-121.6886709,38.24462338,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,323,3.514996414,3.514996414,Percent,Cache Slough at Liberty Island,Yolo,-121.6841469,38.23817874,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,330,10.22708411,10.22708411,Percent,Sacramento River at Sacramento,Sac,-121.5084425,38.59571922,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,339,9.986075504,9.986075504,Percent,Sacramento River at Sutter Slough,Sac,-121.5752031,38.32734912,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,344,4.876161845,4.876161845,Percent,Sacramento River at Ryde,Sac,-121.5567901,38.23873627,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,350,6.010277849,6.010277849,Percent,Sacramento River near Cache Slough confluence,Sac,-121.6647036,38.18064731,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,351,5.516148866,5.516148866,Percent,Sacramento River at Rio Vista,Sac,-121.6894152,38.14332283,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,353,1.515381496,1.515381496,Percent,Sacramento River d/s of Decker Island,Sac,-121.7408809,38.08730728,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,354,0.887571096,0.887571096,Percent,Sacramento River at Sherman Lake,West,-121.8009922,38.05853789,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,359,0.190090955,0.190090955,Percent,Sacramento River at Port Chicago,West,-122.0728419,38.057572,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,420,0.315028346,0.315028346,Percent,Montezuma Slough at National Steel,Suisun,-121.9089364,38.14034921,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,428,0.441934129,0.441934129,Percent,Montezuma Slough at Suisun Slough,Suisun,-122.0522122,38.15538619,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,461,4.249473795,4.249473795,Percent,San Joaquin River d/s of Dutch Slough,West,-121.7635554,38.02845441,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,465,0.322773261,0.322773261,Percent,Sacramento River at Pittsburg,West,-121.8700027,38.05697306,NA
+20261201,-3500,PTM Emulator 30-Day Entrainment,469,8.542380849,8.542380849,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,1,69.3004917,69.3004917,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,7,73.79622653,73.79622653,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,21,0.18932258,0.18932258,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,25,6.139164954,6.139164954,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,34,1.167489505,1.167489505,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,39,2.138502146,2.138502146,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,41,0.200801689,0.200801689,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,75,100.2301017,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,86,93.68298512,93.68298512,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,99,70.21930647,70.21930647,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,113,94.81937714,94.81937714,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,145,94.67262404,94.67262404,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,174,100.1419847,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,232,28.94469984,28.94469984,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-5000,PTM Emulator 7-Day Entrainment,469,0.642833452,0.642833452,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,1,85.91302491,85.91302491,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,7,82.79382292,82.79382292,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,21,21.33315205,21.33315205,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,25,87.77473338,87.77473338,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,34,80.91069196,80.91069196,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,39,51.57876459,51.57876459,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,41,41.71746745,41.71746745,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,75,100.4012103,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,86,98.31932831,98.31932831,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,99,87.35482281,87.35482281,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,113,95.48814929,95.48814929,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,145,98.84674066,98.84674066,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,174,100.609865,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,232,63.7929479,63.7929479,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,240,19.06663007,19.06663007,Percent,Three-mile Slough,Sac,-121.683639,38.11441941,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,249,70.36774908,70.36774908,Percent,Little Potato Slough,Mok,-121.492883,38.10559324,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,258,27.33854657,27.33854657,Percent,Mokelumne River d/s of Cosumnes confluence,Mok,-121.4762834,38.25668377,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,261,26.91307119,26.91307119,Percent,South Fork Mokelumne,Mok,-121.4933165,38.21153833,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,272,51.77605297,51.77605297,Percent,Mokelumne River d/s of Georgiana confluence,Mok,-121.5812112,38.11096043,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,281,34.9416787,34.9416787,Percent,North Fork Mokelumne,Mok,-121.5048428,38.2112847,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,291,54.30791704,54.30791704,Percent,Georgiana Slough,Mok,-121.55174,38.19313248,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,307,8.035211131,8.035211131,Percent,Miner Slough,Sac,-121.6457799,38.28896591,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,314,0.415881614,0.415881614,Percent,Sacramento Deep Water Ship Channel,Yolo,-121.6468093,38.33767772,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,321,2.555172698,2.555172698,Percent,Cache Slough at Shag Slough,Yolo,-121.6928585,38.25788614,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,322,7.465433699,7.465433699,Percent,Lindsey slough at Barker Slough,Yolo,-121.6886709,38.24462338,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,323,7.856506706,7.856506706,Percent,Cache Slough at Liberty Island,Yolo,-121.6841469,38.23817874,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,330,18.64508685,18.64508685,Percent,Sacramento River at Sacramento,Sac,-121.5084425,38.59571922,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,339,18.28414308,18.28414308,Percent,Sacramento River at Sutter Slough,Sac,-121.5752031,38.32734912,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,344,11.48317682,11.48317682,Percent,Sacramento River at Ryde,Sac,-121.5567901,38.23873627,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,350,13.06565786,13.06565786,Percent,Sacramento River near Cache Slough confluence,Sac,-121.6647036,38.18064731,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,351,11.53497703,11.53497703,Percent,Sacramento River at Rio Vista,Sac,-121.6894152,38.14332283,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,353,4.557641,4.557641,Percent,Sacramento River d/s of Decker Island,Sac,-121.7408809,38.08730728,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,354,2.336438882,2.336438882,Percent,Sacramento River at Sherman Lake,West,-121.8009922,38.05853789,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,359,0.299620219,0.299620219,Percent,Sacramento River at Port Chicago,West,-122.0728419,38.057572,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,420,0.383435539,0.383435539,Percent,Montezuma Slough at National Steel,Suisun,-121.9089364,38.14034921,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,428,0.538307923,0.538307923,Percent,Montezuma Slough at Suisun Slough,Suisun,-122.0522122,38.15538619,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,461,9.885315325,9.885315325,Percent,San Joaquin River d/s of Dutch Slough,West,-121.7635554,38.02845441,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,465,0.900254327,0.900254327,Percent,Sacramento River at Pittsburg,West,-121.8700027,38.05697306,NA
+20261201,-5000,PTM Emulator 30-Day Entrainment,469,17.20252275,17.20252275,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,1,69.91840978,69.91840978,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,7,73.68864537,73.68864537,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,21,0.153921152,0.153921152,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,25,7.73862337,7.73862337,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,34,1.554091923,1.554091923,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,39,2.714484422,2.714484422,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,41,0.790654242,0.790654242,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,75,100.2071507,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,86,95.23308545,95.23308545,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,99,72.46593859,72.46593859,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,113,95.43004857,95.43004857,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,145,97.16061737,97.16061737,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,174,100.3609783,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,232,32.88951498,32.88951498,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-6500,PTM Emulator 7-Day Entrainment,469,1.011450138,1.011450138,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,1,86.36846347,86.36846347,Percent,San Joaquin River at Vernalis,SJR,-121.2728097,37.68676133,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,7,83.20510595,83.20510595,Percent,San Joaquin River at Mossdale,SJR,-121.3140367,37.79287874,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,21,23.08457559,23.08457559,Percent,San Joaquin River D/S of Rough and Ready Island,SJR,-121.3693762,37.9667953,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,25,87.99085644,87.99085644,Percent,San Joaquin River at Buckley Cove,SJR,-121.4336717,37.99347532,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,34,82.43327421,82.43327421,Percent,San Joaquin River near Medford Island,Central,-121.5177805,38.05396908,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,39,58.20127462,58.20127462,Percent,San Joaquin River at Potato Slough,Central,-121.5734309,38.08437521,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,41,48.57814588,48.57814588,Percent,San Joaquin River at Twitchell Island,Central,-121.6145508,38.10376116,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,75,100.3619608,100,Percent,Old River near Victoria Canal,OMR,-121.5637125,37.85504821,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,86,98.73455006,98.73455006,Percent,Old River at Railroad Cut,OMR,-121.560774,37.9402106,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,99,88.47514918,88.47514918,Percent,Old River near Quimby Island,OMR,-121.5798686,38.00608346,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,113,95.43584352,95.43584352,Percent,Middle River at Victoria Canal,OMR,-121.4894464,37.88898741,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,145,99.04204251,99.04204251,Percent,Middle River u/s of Mildred Island,OMR,-121.5235692,37.97166638,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,174,100.7775337,100,Percent,GLC Middle,South,-121.4735109,37.81965726,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,232,67.56227491,67.56227491,Percent,Frank's Tract East,OMR,-121.5828015,38.04570489,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,240,23.293993,23.293993,Percent,Three-mile Slough,Sac,-121.683639,38.11441941,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,249,73.98048417,73.98048417,Percent,Little Potato Slough,Mok,-121.492883,38.10559324,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,258,25.56853392,25.56853392,Percent,Mokelumne River d/s of Cosumnes confluence,Mok,-121.4762834,38.25668377,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,261,23.50886812,23.50886812,Percent,South Fork Mokelumne,Mok,-121.4933165,38.21153833,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,272,59.71034742,59.71034742,Percent,Mokelumne River d/s of Georgiana confluence,Mok,-121.5812112,38.11096043,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,281,38.70167746,38.70167746,Percent,North Fork Mokelumne,Mok,-121.5048428,38.2112847,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,291,61.2143446,61.2143446,Percent,Georgiana Slough,Mok,-121.55174,38.19313248,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,307,9.895171903,9.895171903,Percent,Miner Slough,Sac,-121.6457799,38.28896591,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,314,0.600877876,0.600877876,Percent,Sacramento Deep Water Ship Channel,Yolo,-121.6468093,38.33767772,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,321,3.438469762,3.438469762,Percent,Cache Slough at Shag Slough,Yolo,-121.6928585,38.25788614,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,322,8.905265161,8.905265161,Percent,Lindsey slough at Barker Slough,Yolo,-121.6886709,38.24462338,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,323,9.77368847,9.77368847,Percent,Cache Slough at Liberty Island,Yolo,-121.6841469,38.23817874,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,330,21.75377973,21.75377973,Percent,Sacramento River at Sacramento,Sac,-121.5084425,38.59571922,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,339,21.09081217,21.09081217,Percent,Sacramento River at Sutter Slough,Sac,-121.5752031,38.32734912,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,344,12.87162524,12.87162524,Percent,Sacramento River at Ryde,Sac,-121.5567901,38.23873627,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,350,14.54582594,14.54582594,Percent,Sacramento River near Cache Slough confluence,Sac,-121.6647036,38.18064731,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,351,13.07022412,13.07022412,Percent,Sacramento River at Rio Vista,Sac,-121.6894152,38.14332283,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,353,5.951149465,5.951149465,Percent,Sacramento River d/s of Decker Island,Sac,-121.7408809,38.08730728,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,354,3.171338769,3.171338769,Percent,Sacramento River at Sherman Lake,West,-121.8009922,38.05853789,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,359,0.546048169,0.546048169,Percent,Sacramento River at Port Chicago,West,-122.0728419,38.057572,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,420,0.512067541,0.512067541,Percent,Montezuma Slough at National Steel,Suisun,-121.9089364,38.14034921,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,428,0.767881505,0.767881505,Percent,Montezuma Slough at Suisun Slough,Suisun,-122.0522122,38.15538619,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,461,12.38748946,12.38748946,Percent,San Joaquin River d/s of Dutch Slough,West,-121.7635554,38.02845441,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,465,1.28564446,1.28564446,Percent,Sacramento River at Pittsburg,West,-121.8700027,38.05697306,NA
+20261201,-6500,PTM Emulator 30-Day Entrainment,469,21.10438604,21.10438604,Percent,San Joaquin River near Jersey Point,Central,-121.6931169,38.04851531,NA
+20261201,-2000,ECO-PTM Emulator Survival,NA,36.44330034,36.44330034,Percent,NA,NA,NA,NA,NA
+20261201,-2000,ECO-PTM Emulator Interior Routing,NA,20.9040034,20.9040034,Percent,NA,NA,NA,NA,NA
+20261201,-3500,ECO-PTM Emulator Survival,NA,36.44330034,36.44330034,Percent,NA,NA,NA,NA,NA
+20261201,-3500,ECO-PTM Emulator Interior Routing,NA,20.9040034,20.9040034,Percent,NA,NA,NA,NA,NA
+20261201,-5000,ECO-PTM Emulator Survival,NA,36.44330034,36.44330034,Percent,NA,NA,NA,NA,NA
+20261201,-5000,ECO-PTM Emulator Interior Routing,NA,20.9040034,20.9040034,Percent,NA,NA,NA,NA,NA
+20261201,-6500,ECO-PTM Emulator Survival,NA,36.44330034,36.44330034,Percent,NA,NA,NA,NA,NA
+20261201,-6500,ECO-PTM Emulator Interior Routing,NA,20.9040034,20.9040034,Percent,NA,NA,NA,NA,NA
+20261201,-2000,Event Horizon,NA,14.21360116,14.21360116,River miles,NA,NA,NA,NA,25
+20261201,-3500,Event Horizon,NA,16.86078363,16.86078363,River miles,NA,NA,NA,NA,25
+20261201,-5000,Event Horizon,NA,18.46965824,18.46965824,River miles,NA,NA,NA,NA,25
+20261201,-6500,Event Horizon,NA,18.75497272,18.75497272,River miles,NA,NA,NA,NA,25

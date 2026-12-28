@@ -1,0 +1,2305 @@
+Hydro Version v8.4.1          
+The following data corresponds to   04JAN2027 2400
+
+
+         521 /Channels
+           1 /Channel
+           4 /Locations
+           0.000       10.5391133         1119.450 /Distance, WSElev, Q
+        6500.000        9.4379638         1125.680 /Distance, WSElev, Q
+       13000.000        8.5150248         1141.375 /Distance, WSElev, Q
+       19500.000        7.9129527         1171.247 /Distance, WSElev, Q
+           2 /Channel
+           3 /Locations
+           0.000        7.9129527         1171.247 /Distance, WSElev, Q
+        7000.000        7.2355921         1213.844 /Distance, WSElev, Q
+       14000.000        7.0835244         1268.864 /Distance, WSElev, Q
+           3 /Channel
+           3 /Locations
+           0.000        7.0835244         1272.204 /Distance, WSElev, Q
+        6500.000        6.6081355         1338.390 /Distance, WSElev, Q
+       13000.000        5.6720504         1428.846 /Distance, WSElev, Q
+           4 /Channel
+           3 /Locations
+           0.000        5.6720504         1478.846 /Distance, WSElev, Q
+        7025.000        5.3885268         1626.068 /Distance, WSElev, Q
+       14050.000        5.2228922         1776.321 /Distance, WSElev, Q
+           5 /Channel
+           3 /Locations
+           0.000        5.2228922         1777.401 /Distance, WSElev, Q
+        6175.000        5.1370293         1940.180 /Distance, WSElev, Q
+       12350.000        4.9797832         2116.976 /Distance, WSElev, Q
+           6 /Channel
+           2 /Locations
+           0.000        4.9797832         2127.486 /Distance, WSElev, Q
+        9878.000        4.6269852         2405.516 /Distance, WSElev, Q
+           7 /Channel
+           2 /Locations
+           0.000        4.6269852         2404.296 /Distance, WSElev, Q
+        8796.000        4.5157520         2648.857 /Distance, WSElev, Q
+           8 /Channel
+           3 /Locations
+           0.000        4.5157520         1566.018 /Distance, WSElev, Q
+        5812.500        4.3320336         1685.244 /Distance, WSElev, Q
+       11625.000        4.0919864         1791.626 /Distance, WSElev, Q
+           9 /Channel
+           3 /Locations
+           0.000        4.0919864         1789.916 /Distance, WSElev, Q
+        5248.500        3.8690604         1882.128 /Distance, WSElev, Q
+       10497.000        3.6659464         1972.335 /Distance, WSElev, Q
+          10 /Channel
+           2 /Locations
+           0.000        3.6659464         1972.215 /Distance, WSElev, Q
+        9400.000        3.3929116         2115.105 /Distance, WSElev, Q
+          11 /Channel
+           3 /Locations
+           0.000        3.3929116         2113.195 /Distance, WSElev, Q
+        6374.000        3.1749359         2190.038 /Distance, WSElev, Q
+       12748.000        2.9869740         2225.363 /Distance, WSElev, Q
+          12 /Channel
+           2 /Locations
+           0.000        2.9869740         2229.453 /Distance, WSElev, Q
+        8214.000        2.8228404         2215.190 /Distance, WSElev, Q
+          13 /Channel
+           2 /Locations
+           0.000        2.8228404         2216.130 /Distance, WSElev, Q
+        7706.000        2.7477038         2110.427 /Distance, WSElev, Q
+          14 /Channel
+           2 /Locations
+           0.000        2.7477038         2110.767 /Distance, WSElev, Q
+        5339.000        2.7279618         1974.041 /Distance, WSElev, Q
+          15 /Channel
+           2 /Locations
+           0.000        2.7279618         2024.701 /Distance, WSElev, Q
+        5388.000        2.7218778         1830.482 /Distance, WSElev, Q
+          16 /Channel
+           2 /Locations
+           0.000        2.7218778         1573.561 /Distance, WSElev, Q
+        5384.000        2.7539412         1368.213 /Distance, WSElev, Q
+          17 /Channel
+           3 /Locations
+           0.000       11.5541427         1100.000 /Distance, WSElev, Q
+        6575.000       10.9527688         1101.572 /Distance, WSElev, Q
+       13150.000       10.5391133         1103.970 /Distance, WSElev, Q
+          18 /Channel
+           2 /Locations
+           0.000        2.7539412          546.594 /Distance, WSElev, Q
+        3765.000        2.7656254          170.171 /Distance, WSElev, Q
+          19 /Channel
+           2 /Locations
+           0.000        2.7656254          171.201 /Distance, WSElev, Q
+        3666.000        2.7769528         -273.681 /Distance, WSElev, Q
+          20 /Channel
+           2 /Locations
+           0.000        2.7769528         -272.881 /Distance, WSElev, Q
+        4107.000        2.7913230         -782.705 /Distance, WSElev, Q
+          21 /Channel
+           2 /Locations
+           0.000        2.7913230        -1076.481 /Distance, WSElev, Q
+        5947.000        2.8237080        -1752.804 /Distance, WSElev, Q
+          22 /Channel
+           2 /Locations
+           0.000        2.8237080        -1756.534 /Distance, WSElev, Q
+        6803.000        2.8694508        -2437.803 /Distance, WSElev, Q
+          23 /Channel
+           2 /Locations
+           0.000        2.8694508        -2419.653 /Distance, WSElev, Q
+        3425.000        2.8938260        -2782.625 /Distance, WSElev, Q
+          24 /Channel
+           2 /Locations
+           0.000        2.8938260        -3769.181 /Distance, WSElev, Q
+        7742.000        2.9443702        -5094.789 /Distance, WSElev, Q
+          25 /Channel
+           2 /Locations
+           0.000        2.9443702        -5088.089 /Distance, WSElev, Q
+        3317.000        2.9696707        -5589.338 /Distance, WSElev, Q
+          26 /Channel
+           2 /Locations
+           0.000        2.9696707         -755.459 /Distance, WSElev, Q
+        4000.000        2.9974209         -923.606 /Distance, WSElev, Q
+          27 /Channel
+           2 /Locations
+           0.000        2.9991237         1663.142 /Distance, WSElev, Q
+        4700.000        2.9696707         1341.208 /Distance, WSElev, Q
+          28 /Channel
+           2 /Locations
+           0.000        2.9974209         -923.606 /Distance, WSElev, Q
+        5000.000        3.0208431        -1255.773 /Distance, WSElev, Q
+          29 /Channel
+           2 /Locations
+           0.000        3.0208431         2099.913 /Distance, WSElev, Q
+        3800.000        2.9991237         1663.142 /Distance, WSElev, Q
+          30 /Channel
+           2 /Locations
+           0.000        2.9696707        -3693.316 /Distance, WSElev, Q
+        7358.000        3.0208431        -4708.772 /Distance, WSElev, Q
+          31 /Channel
+           2 /Locations
+           0.000        3.0208431        -8065.977 /Distance, WSElev, Q
+        6525.000        3.0873785        -9040.634 /Distance, WSElev, Q
+          32 /Channel
+           2 /Locations
+           0.000        3.0873785        -3636.255 /Distance, WSElev, Q
+        6098.000        3.1332387        -4195.261 /Distance, WSElev, Q
+          33 /Channel
+           2 /Locations
+           0.000        3.1332387         2432.900 /Distance, WSElev, Q
+        2397.000        3.1307279         1870.505 /Distance, WSElev, Q
+          34 /Channel
+           2 /Locations
+           0.000        3.0873785        -5234.329 /Distance, WSElev, Q
+        5988.000        3.1307279        -6022.620 /Distance, WSElev, Q
+          35 /Channel
+           2 /Locations
+           0.000        3.1332387        -3858.010 /Distance, WSElev, Q
+        7239.000        3.1900837        -4799.768 /Distance, WSElev, Q
+          36 /Channel
+           2 /Locations
+           0.000        3.1307279       -10985.133 /Distance, WSElev, Q
+        5532.000        3.1900837       -11721.059 /Distance, WSElev, Q
+          37 /Channel
+           2 /Locations
+           0.000        3.1900837       -13901.077 /Distance, WSElev, Q
+        5291.000        3.2513935       -14706.568 /Distance, WSElev, Q
+          38 /Channel
+           2 /Locations
+           0.000        3.2513935       -12167.761 /Distance, WSElev, Q
+        4791.000        3.3178886       -12679.435 /Distance, WSElev, Q
+          39 /Channel
+           2 /Locations
+           0.000        3.3178886       -13787.927 /Distance, WSElev, Q
+        4316.000        3.3407838       -14819.608 /Distance, WSElev, Q
+          40 /Channel
+           2 /Locations
+           0.000        3.3407838       -14819.608 /Distance, WSElev, Q
+        5753.000        3.3755123       -16107.915 /Distance, WSElev, Q
+          41 /Channel
+           2 /Locations
+           0.000        3.3178886       -17699.665 /Distance, WSElev, Q
+        6359.000        3.3755123       -18434.336 /Distance, WSElev, Q
+          42 /Channel
+           2 /Locations
+           0.000        3.3755123       -34542.251 /Distance, WSElev, Q
+        8762.000        3.4496527       -37170.931 /Distance, WSElev, Q
+          43 /Channel
+           2 /Locations
+           0.000        3.4496527       -39766.625 /Distance, WSElev, Q
+        2492.000        3.4701389       -40768.323 /Distance, WSElev, Q
+          44 /Channel
+           2 /Locations
+           0.000        3.4701389       -52787.889 /Distance, WSElev, Q
+        3619.000        3.5039473       -53978.599 /Distance, WSElev, Q
+          45 /Channel
+           3 /Locations
+           0.000        3.5039473       -65023.938 /Distance, WSElev, Q
+        6210.500        3.5829454       -67442.777 /Distance, WSElev, Q
+       12421.000        3.6591173       -69493.705 /Distance, WSElev, Q
+          46 /Channel
+           3 /Locations
+           0.000        3.6591173       -69482.465 /Distance, WSElev, Q
+        5890.000        3.7250823       -71311.015 /Distance, WSElev, Q
+       11780.000        3.7806683       -72976.769 /Distance, WSElev, Q
+          47 /Channel
+           3 /Locations
+           0.000        3.7806683       -71054.364 /Distance, WSElev, Q
+        7124.000        3.8515652       -73015.358 /Distance, WSElev, Q
+       14248.000        3.9383147       -74550.256 /Distance, WSElev, Q
+          48 /Channel
+           2 /Locations
+           0.000        3.9383147       -55765.713 /Distance, WSElev, Q
+        9015.000        4.0729368       -58141.114 /Distance, WSElev, Q
+          49 /Channel
+           3 /Locations
+           0.000        4.1761457      -104680.819 /Distance, WSElev, Q
+        6474.000        4.2642282      -107730.814 /Distance, WSElev, Q
+       12948.000        4.3778165      -110648.558 /Distance, WSElev, Q
+          50 /Channel
+           2 /Locations
+           0.000        4.3778165      -129528.479 /Distance, WSElev, Q
+        9721.000        4.5080427      -134734.102 /Distance, WSElev, Q
+          51 /Channel
+           3 /Locations
+           0.000        4.5080427       -68200.164 /Distance, WSElev, Q
+        5769.500        4.5792114       -70290.203 /Distance, WSElev, Q
+       11539.000        4.6441290       -71971.235 /Distance, WSElev, Q
+          52 /Channel
+           2 /Locations
+           0.000        4.6441290      -127886.780 /Distance, WSElev, Q
+        8783.000        4.7403305      -130720.062 /Distance, WSElev, Q
+          53 /Channel
+           3 /Locations
+           0.000        4.7403305       -55504.911 /Distance, WSElev, Q
+        5638.000        4.8001671       -57401.182 /Distance, WSElev, Q
+       11276.000        4.8604900       -59558.041 /Distance, WSElev, Q
+          54 /Channel
+           2 /Locations
+           0.000        4.5157520         1082.780 /Distance, WSElev, Q
+        3787.000        4.4414058         1156.982 /Distance, WSElev, Q
+          55 /Channel
+           2 /Locations
+           0.000        4.4414058         1163.942 /Distance, WSElev, Q
+        4762.000        4.3372268         1248.744 /Distance, WSElev, Q
+          56 /Channel
+           2 /Locations
+           0.000        4.3372268         1247.674 /Distance, WSElev, Q
+        4214.000        4.2494554         1332.215 /Distance, WSElev, Q
+          57 /Channel
+           2 /Locations
+           0.000        4.2494554         1330.815 /Distance, WSElev, Q
+        4378.000        4.1777531         1430.525 /Distance, WSElev, Q
+          58 /Channel
+           2 /Locations
+           0.000        4.1777531         1432.525 /Distance, WSElev, Q
+        4975.000        4.1032147         1538.763 /Distance, WSElev, Q
+          59 /Channel
+           2 /Locations
+           0.000        4.1032147         1486.302 /Distance, WSElev, Q
+        4762.000        4.0367330         1576.550 /Distance, WSElev, Q
+          60 /Channel
+           2 /Locations
+           0.000        4.0367330         1576.480 /Distance, WSElev, Q
+        5875.000        3.9607465         1690.621 /Distance, WSElev, Q
+          61 /Channel
+           2 /Locations
+           0.000        3.9607465         2177.586 /Distance, WSElev, Q
+        6003.000        3.8314423         2300.192 /Distance, WSElev, Q
+          62 /Channel
+           2 /Locations
+           0.000        3.8314423         2301.392 /Distance, WSElev, Q
+        4600.000        3.7206173         2430.469 /Distance, WSElev, Q
+          63 /Channel
+           2 /Locations
+           0.000        3.7206173         -164.449 /Distance, WSElev, Q
+        3010.000        3.7375873         -106.002 /Distance, WSElev, Q
+          65 /Channel
+           2 /Locations
+           0.000        3.7416394          227.191 /Distance, WSElev, Q
+        3161.000        3.7206173          264.911 /Distance, WSElev, Q
+          66 /Channel
+           2 /Locations
+           0.000        3.7416394          103.147 /Distance, WSElev, Q
+        2075.000        3.7375873          127.171 /Distance, WSElev, Q
+          67 /Channel
+           2 /Locations
+           0.000        3.7375873            2.728 /Distance, WSElev, Q
+        2887.000        3.7365741           54.029 /Distance, WSElev, Q
+          68 /Channel
+           2 /Locations
+           0.000        3.7365741          324.045 /Distance, WSElev, Q
+        3769.000        3.6972544          376.176 /Distance, WSElev, Q
+          69 /Channel
+           2 /Locations
+           0.000        3.7375873           18.441 /Distance, WSElev, Q
+        7403.000        3.6972544           89.765 /Distance, WSElev, Q
+          70 /Channel
+           2 /Locations
+           0.000        3.6972544          466.210 /Distance, WSElev, Q
+        3985.000        3.6811592          548.192 /Distance, WSElev, Q
+          71 /Channel
+           2 /Locations
+           0.000        3.6811592          551.392 /Distance, WSElev, Q
+        6019.000        3.6438091          685.014 /Distance, WSElev, Q
+          72 /Channel
+           2 /Locations
+           0.000        3.6438091          684.314 /Distance, WSElev, Q
+        4513.000        3.5768050          799.722 /Distance, WSElev, Q
+          73 /Channel
+           2 /Locations
+           0.000        3.5768050          799.222 /Distance, WSElev, Q
+        4142.000        3.5067629          905.197 /Distance, WSElev, Q
+          74 /Channel
+           2 /Locations
+           0.000        3.5067629          915.857 /Distance, WSElev, Q
+        3904.000        3.4600945         1017.996 /Distance, WSElev, Q
+          75 /Channel
+           2 /Locations
+           0.000        3.4600945         1018.026 /Distance, WSElev, Q
+        4282.000        3.3588776         1129.728 /Distance, WSElev, Q
+          76 /Channel
+           2 /Locations
+           0.000        3.3588776         1130.048 /Distance, WSElev, Q
+        4686.000        3.2796697         1264.369 /Distance, WSElev, Q
+          77 /Channel
+           2 /Locations
+           0.000        3.2796697         1269.069 /Distance, WSElev, Q
+        7316.000        3.1832029         1490.894 /Distance, WSElev, Q
+          78 /Channel
+           2 /Locations
+           0.000        3.1832029         1490.794 /Distance, WSElev, Q
+        3185.000        3.1105487         1563.756 /Distance, WSElev, Q
+          79 /Channel
+           2 /Locations
+           0.000        3.1105487         1565.016 /Distance, WSElev, Q
+        3457.000        3.0215479         1631.440 /Distance, WSElev, Q
+          80 /Channel
+           2 /Locations
+           0.000        3.0215479         1632.600 /Distance, WSElev, Q
+        5447.000        2.8209801         1735.785 /Distance, WSElev, Q
+          81 /Channel
+           2 /Locations
+           0.000        2.8209801         1030.690 /Distance, WSElev, Q
+        3857.000        2.8221622         1105.511 /Distance, WSElev, Q
+          82 /Channel
+           2 /Locations
+           0.000        2.8221622         5635.505 /Distance, WSElev, Q
+        2609.000        2.7921424         5686.579 /Distance, WSElev, Q
+          83 /Channel
+           2 /Locations
+           0.000        4.0729368      -103266.103 /Distance, WSElev, Q
+        5450.000        4.1761457      -104680.819 /Distance, WSElev, Q
+          84 /Channel
+           2 /Locations
+           0.000        2.7803337         4953.252 /Distance, WSElev, Q
+        3377.000        2.7680657         5004.670 /Distance, WSElev, Q
+          85 /Channel
+           2 /Locations
+           0.000        2.7680657         5004.580 /Distance, WSElev, Q
+        3377.000        2.7560481         5049.634 /Distance, WSElev, Q
+          86 /Channel
+           2 /Locations
+           0.000        2.7560481         3426.638 /Distance, WSElev, Q
+        5022.000        2.7531863         3495.621 /Distance, WSElev, Q
+          88 /Channel
+           2 /Locations
+           0.000        2.7531863         4763.286 /Distance, WSElev, Q
+        4754.000        2.7502218         4810.092 /Distance, WSElev, Q
+          89 /Channel
+           2 /Locations
+           0.000        2.7502218         4817.312 /Distance, WSElev, Q
+        4544.000        2.7493308         4834.795 /Distance, WSElev, Q
+          90 /Channel
+           2 /Locations
+           0.000        2.7493308         4845.105 /Distance, WSElev, Q
+        3722.000        2.7490296         4837.964 /Distance, WSElev, Q
+          91 /Channel
+           2 /Locations
+           0.000        2.7490296         4859.184 /Distance, WSElev, Q
+        4119.000        2.7554346         4830.227 /Distance, WSElev, Q
+          92 /Channel
+           2 /Locations
+           0.000        2.7554346         4829.047 /Distance, WSElev, Q
+        6169.000        2.7681396         4745.111 /Distance, WSElev, Q
+          94 /Channel
+           2 /Locations
+           0.000        2.7681396         4156.659 /Distance, WSElev, Q
+        4034.000        2.7984879         4009.602 /Distance, WSElev, Q
+          95 /Channel
+           2 /Locations
+           0.000        2.7984879         4009.192 /Distance, WSElev, Q
+        3850.000        2.8258212         3802.222 /Distance, WSElev, Q
+          96 /Channel
+           2 /Locations
+           0.000        2.8258212         3812.752 /Distance, WSElev, Q
+        3741.000        2.8551744         3566.410 /Distance, WSElev, Q
+          97 /Channel
+           2 /Locations
+           0.000        2.8551744         2687.974 /Distance, WSElev, Q
+        3249.000        2.8923777         2516.572 /Distance, WSElev, Q
+         101 /Channel
+           2 /Locations
+           0.000        2.8923777         2516.572 /Distance, WSElev, Q
+        3950.000        2.9414662         2293.787 /Distance, WSElev, Q
+         102 /Channel
+           2 /Locations
+           0.000        2.9414662         2292.157 /Distance, WSElev, Q
+        3927.000        2.9872328         2014.567 /Distance, WSElev, Q
+         104 /Channel
+           2 /Locations
+           0.000        2.9872328         2014.567 /Distance, WSElev, Q
+        3645.000        3.0225448         1679.934 /Distance, WSElev, Q
+         105 /Channel
+           2 /Locations
+           0.000        3.0225448         1680.084 /Distance, WSElev, Q
+        2947.000        3.0463547         1336.355 /Distance, WSElev, Q
+         106 /Channel
+           2 /Locations
+           0.000        3.0463547         1334.745 /Distance, WSElev, Q
+        3819.000        3.0769870          876.713 /Distance, WSElev, Q
+         107 /Channel
+           2 /Locations
+           0.000        3.0769870        -1414.914 /Distance, WSElev, Q
+        4183.000        3.1400093        -1558.534 /Distance, WSElev, Q
+         108 /Channel
+           2 /Locations
+           0.000        3.0769870          197.311 /Distance, WSElev, Q
+        7064.000        3.1400093         -487.665 /Distance, WSElev, Q
+         111 /Channel
+           2 /Locations
+           0.000        3.1400093        -2046.199 /Distance, WSElev, Q
+        4050.000        3.1770668        -2775.473 /Distance, WSElev, Q
+         114 /Channel
+           2 /Locations
+           0.000        3.2029977         -182.482 /Distance, WSElev, Q
+        3991.000        3.1770668         -554.277 /Distance, WSElev, Q
+         115 /Channel
+           2 /Locations
+           0.000        3.1770668        -3329.750 /Distance, WSElev, Q
+        3340.000        3.2186998        -3534.382 /Distance, WSElev, Q
+         116 /Channel
+           2 /Locations
+           0.000        3.2029977        -2838.617 /Distance, WSElev, Q
+        3298.000        3.2186998        -3084.720 /Distance, WSElev, Q
+         117 /Channel
+           2 /Locations
+           0.000        3.2186998        -8540.548 /Distance, WSElev, Q
+        8901.000        3.3395648        -9397.821 /Distance, WSElev, Q
+         118 /Channel
+           3 /Locations
+           0.000        3.2330148        -1042.789 /Distance, WSElev, Q
+        6015.000        3.2261529        -1487.760 /Distance, WSElev, Q
+       12030.000        3.2186998        -1921.446 /Distance, WSElev, Q
+         119 /Channel
+           3 /Locations
+           0.000        3.2330148        -5430.367 /Distance, WSElev, Q
+        6392.500        3.2764655        -6260.406 /Distance, WSElev, Q
+       12785.000        3.3241741        -7019.386 /Distance, WSElev, Q
+         120 /Channel
+           2 /Locations
+           0.000        3.3241741         -889.776 /Distance, WSElev, Q
+        5677.000        3.3395648        -1265.656 /Distance, WSElev, Q
+         121 /Channel
+           2 /Locations
+           0.000        3.3395648        -6389.361 /Distance, WSElev, Q
+        4792.000        3.3822335        -7004.600 /Distance, WSElev, Q
+         122 /Channel
+           2 /Locations
+           0.000        3.3822335        -4543.971 /Distance, WSElev, Q
+        6142.000        3.4293071        -5641.083 /Distance, WSElev, Q
+         123 /Channel
+           2 /Locations
+           0.000        3.3241741        -6129.610 /Distance, WSElev, Q
+        7396.000        3.4293071        -6484.058 /Distance, WSElev, Q
+         124 /Channel
+           2 /Locations
+           0.000        3.4293071        -1157.491 /Distance, WSElev, Q
+        7062.000        3.4496527        -2607.784 /Distance, WSElev, Q
+         125 /Channel
+           2 /Locations
+           0.000        4.1032147           50.822 /Distance, WSElev, Q
+        4937.000        4.0603772           82.409 /Distance, WSElev, Q
+         126 /Channel
+           2 /Locations
+           0.000        4.0603772           81.219 /Distance, WSElev, Q
+        8246.000        3.9246285          132.260 /Distance, WSElev, Q
+         127 /Channel
+           2 /Locations
+           0.000        3.9246285          130.220 /Distance, WSElev, Q
+        5267.000        3.7919624          166.280 /Distance, WSElev, Q
+         128 /Channel
+           2 /Locations
+           0.000        3.7919624          168.960 /Distance, WSElev, Q
+        8409.000        3.4882781          244.105 /Distance, WSElev, Q
+         129 /Channel
+           2 /Locations
+           0.000        3.4882781          232.585 /Distance, WSElev, Q
+        5691.000        3.2446651          290.032 /Distance, WSElev, Q
+         130 /Channel
+           2 /Locations
+           0.000        3.2446651          288.292 /Distance, WSElev, Q
+        7026.000        3.1453390          376.875 /Distance, WSElev, Q
+         131 /Channel
+           2 /Locations
+           0.000        3.1453390          375.435 /Distance, WSElev, Q
+        5640.000        2.9981855          452.041 /Distance, WSElev, Q
+         132 /Channel
+           2 /Locations
+           0.000        2.9981855          450.081 /Distance, WSElev, Q
+        5447.000        2.8427765          525.363 /Distance, WSElev, Q
+         133 /Channel
+           2 /Locations
+           0.000        2.8427765          534.243 /Distance, WSElev, Q
+        6823.000        2.7969254          658.454 /Distance, WSElev, Q
+         134 /Channel
+           2 /Locations
+           0.000        2.7969254          659.194 /Distance, WSElev, Q
+        7627.000        2.7619149          727.641 /Distance, WSElev, Q
+         135 /Channel
+           2 /Locations
+           0.000        2.7619149         2779.630 /Distance, WSElev, Q
+        4427.000        2.7575032         2792.405 /Distance, WSElev, Q
+         136 /Channel
+           2 /Locations
+           0.000        2.7575032         2791.275 /Distance, WSElev, Q
+        2266.000        2.7558133         2776.456 /Distance, WSElev, Q
+         137 /Channel
+           2 /Locations
+           0.000        2.7558133         2779.276 /Distance, WSElev, Q
+        3983.000        2.7618288         2714.646 /Distance, WSElev, Q
+         138 /Channel
+           2 /Locations
+           0.000        2.7618288         2712.926 /Distance, WSElev, Q
+        7131.000        2.7826426         2471.968 /Distance, WSElev, Q
+         139 /Channel
+           2 /Locations
+           0.000        2.7826426         2806.453 /Distance, WSElev, Q
+        2294.000        2.7943789         2663.664 /Distance, WSElev, Q
+         140 /Channel
+           2 /Locations
+           0.000        2.7943789         1580.232 /Distance, WSElev, Q
+        6283.000        2.8448216         1407.770 /Distance, WSElev, Q
+         141 /Channel
+           2 /Locations
+           0.000        2.7943789         1080.332 /Distance, WSElev, Q
+        3789.000        2.8117449          903.184 /Distance, WSElev, Q
+         142 /Channel
+           2 /Locations
+           0.000        2.8117449          902.624 /Distance, WSElev, Q
+        5345.000        2.8448216          670.837 /Distance, WSElev, Q
+         143 /Channel
+           2 /Locations
+           0.000        2.8448216         2078.607 /Distance, WSElev, Q
+        3379.000        2.8676260         1704.263 /Distance, WSElev, Q
+         144 /Channel
+           2 /Locations
+           0.000        2.8676260          846.806 /Distance, WSElev, Q
+        2708.000        2.8880399          731.989 /Distance, WSElev, Q
+         145 /Channel
+           2 /Locations
+           0.000        2.8835231        -1020.596 /Distance, WSElev, Q
+        2818.000        2.8676260        -1286.313 /Distance, WSElev, Q
+         146 /Channel
+           2 /Locations
+           0.000        2.8880399           66.191 /Distance, WSElev, Q
+        3053.000        2.8835231          -57.590 /Distance, WSElev, Q
+         147 /Channel
+           2 /Locations
+           0.000        2.8835231          963.006 /Distance, WSElev, Q
+        3804.000        2.9164121          821.564 /Distance, WSElev, Q
+         148 /Channel
+           2 /Locations
+           0.000        2.8880399          664.788 /Distance, WSElev, Q
+        4423.000        2.9164121          220.122 /Distance, WSElev, Q
+         149 /Channel
+           2 /Locations
+           0.000        2.9164121         -293.256 /Distance, WSElev, Q
+        4373.000        2.9474262         -797.683 /Distance, WSElev, Q
+         150 /Channel
+           2 /Locations
+           0.000        2.9474262        -1038.303 /Distance, WSElev, Q
+        4354.000        2.9791712        -1422.067 /Distance, WSElev, Q
+         151 /Channel
+           2 /Locations
+           0.000        2.9791712        -1423.097 /Distance, WSElev, Q
+        4217.000        3.0087175        -1864.228 /Distance, WSElev, Q
+         152 /Channel
+           2 /Locations
+           0.000        3.0087175        -1678.346 /Distance, WSElev, Q
+        3731.000        3.0462919        -2032.867 /Distance, WSElev, Q
+         153 /Channel
+           2 /Locations
+           0.000        3.0462919        -2034.127 /Distance, WSElev, Q
+        3312.000        3.0770374        -2398.784 /Distance, WSElev, Q
+         154 /Channel
+           2 /Locations
+           0.000        3.0770374         2004.069 /Distance, WSElev, Q
+        3980.000        3.0864113         1519.010 /Distance, WSElev, Q
+         155 /Channel
+           2 /Locations
+           0.000        3.0864113         -843.901 /Distance, WSElev, Q
+        2616.000        3.0999881         -949.662 /Distance, WSElev, Q
+         156 /Channel
+           2 /Locations
+           0.000        3.0864113        -6233.051 /Distance, WSElev, Q
+        2593.000        3.1044015        -6558.038 /Distance, WSElev, Q
+         157 /Channel
+           2 /Locations
+           0.000        3.0999881         -622.032 /Distance, WSElev, Q
+        2775.000        3.1044015         -932.253 /Distance, WSElev, Q
+         158 /Channel
+           2 /Locations
+           0.000        3.0999881         -327.630 /Distance, WSElev, Q
+        2088.000        3.1044015         -559.807 /Distance, WSElev, Q
+         159 /Channel
+           2 /Locations
+           0.000        3.1044015        -8050.097 /Distance, WSElev, Q
+        4306.000        3.1499538        -8789.765 /Distance, WSElev, Q
+         160 /Channel
+           2 /Locations
+           0.000        3.1499538         3671.343 /Distance, WSElev, Q
+        6956.000        3.1332387         2770.150 /Distance, WSElev, Q
+         161 /Channel
+           3 /Locations
+           0.000        3.1499538       -12464.228 /Distance, WSElev, Q
+        5404.000        3.1999303       -13342.153 /Distance, WSElev, Q
+       10808.000        3.2662111       -14483.790 /Distance, WSElev, Q
+         162 /Channel
+           2 /Locations
+           0.000        3.2662111         3333.885 /Distance, WSElev, Q
+        4261.000        3.2513935         2538.806 /Distance, WSElev, Q
+         163 /Channel
+           2 /Locations
+           0.000        3.2662111       -17817.675 /Distance, WSElev, Q
+        5058.000        3.3178886       -18819.566 /Distance, WSElev, Q
+         164 /Channel
+           2 /Locations
+           0.000        2.9722326        -2281.284 /Distance, WSElev, Q
+        3332.000        2.9950881        -2702.602 /Distance, WSElev, Q
+         165 /Channel
+           2 /Locations
+           0.000        2.9950881        -2698.582 /Distance, WSElev, Q
+        3743.000        3.0217340        -3117.754 /Distance, WSElev, Q
+         166 /Channel
+           2 /Locations
+           0.000        3.0217340        -2601.976 /Distance, WSElev, Q
+        3265.000        3.0522549        -2819.085 /Distance, WSElev, Q
+         167 /Channel
+           2 /Locations
+           0.000        3.0522549        -2815.695 /Distance, WSElev, Q
+        3407.000        3.0864113        -3023.260 /Distance, WSElev, Q
+         168 /Channel
+           2 /Locations
+           0.000        3.0217340        -1877.567 /Distance, WSElev, Q
+        6624.000        3.0864113        -2240.083 /Distance, WSElev, Q
+         169 /Channel
+           2 /Locations
+           0.000        2.7218778          253.801 /Distance, WSElev, Q
+        8000.000        2.7230232           82.738 /Distance, WSElev, Q
+         170 /Channel
+           2 /Locations
+           0.000        2.7230232          125.388 /Distance, WSElev, Q
+        6800.000        2.7445894         -159.260 /Distance, WSElev, Q
+         171 /Channel
+           2 /Locations
+           0.000        2.7445894         -162.230 /Distance, WSElev, Q
+        5300.000        2.7913230         -328.066 /Distance, WSElev, Q
+         172 /Channel
+           2 /Locations
+           0.000        2.9507542          263.148 /Distance, WSElev, Q
+        4805.000        2.9696707         -199.296 /Distance, WSElev, Q
+         173 /Channel
+           2 /Locations
+           0.000        2.9314678          751.896 /Distance, WSElev, Q
+        5701.000        2.9507542          254.018 /Distance, WSElev, Q
+         174 /Channel
+           2 /Locations
+           0.000        2.9226435         1097.860 /Distance, WSElev, Q
+        4494.000        2.9314678          754.556 /Distance, WSElev, Q
+         175 /Channel
+           2 /Locations
+           0.000        2.9439971         2696.935 /Distance, WSElev, Q
+        4956.000        2.9226435         2333.871 /Distance, WSElev, Q
+         176 /Channel
+           2 /Locations
+           0.000        2.9722326         2960.924 /Distance, WSElev, Q
+        4247.000        2.9439971         2682.105 /Distance, WSElev, Q
+         177 /Channel
+           2 /Locations
+           0.000        2.9464688          962.978 /Distance, WSElev, Q
+        4363.000        2.9722326          681.299 /Distance, WSElev, Q
+         178 /Channel
+           2 /Locations
+           0.000        2.9164121         1333.163 /Distance, WSElev, Q
+        5621.000        2.9464688         1034.348 /Distance, WSElev, Q
+         179 /Channel
+           2 /Locations
+           0.000        2.9474262          239.790 /Distance, WSElev, Q
+        3066.000        2.9464688          -70.340 /Distance, WSElev, Q
+         180 /Channel
+           2 /Locations
+           0.000        2.8698202           -2.370 /Distance, WSElev, Q
+        9770.000        2.8855861         -448.963 /Distance, WSElev, Q
+         181 /Channel
+           2 /Locations
+           0.000        2.8855861         -451.303 /Distance, WSElev, Q
+        7072.000        2.9038145         -922.059 /Distance, WSElev, Q
+         182 /Channel
+           2 /Locations
+           0.000        2.9038145         -896.449 /Distance, WSElev, Q
+        4286.000        2.9226435        -1233.481 /Distance, WSElev, Q
+         183 /Channel
+           2 /Locations
+           0.000        3.7400805          190.055 /Distance, WSElev, Q
+        4506.000        3.7365741          269.746 /Distance, WSElev, Q
+         184 /Channel
+           2 /Locations
+           0.000        3.7412167            9.750 /Distance, WSElev, Q
+        8869.000        3.7400805          188.725 /Distance, WSElev, Q
+         185 /Channel
+           2 /Locations
+           0.000        7.3638287           -1.020 /Distance, WSElev, Q
+        4600.000        7.3638232           -0.343 /Distance, WSElev, Q
+         186 /Channel
+           2 /Locations
+           0.000        7.3638232           -0.383 /Distance, WSElev, Q
+        4600.000        7.3638058            0.107 /Distance, WSElev, Q
+         187 /Channel
+           2 /Locations
+           0.000        7.3638058           -0.813 /Distance, WSElev, Q
+        3200.000        7.3637922           -0.449 /Distance, WSElev, Q
+         188 /Channel
+           2 /Locations
+           0.000        7.3637922           -0.449 /Distance, WSElev, Q
+        2641.000        7.3637814           -0.079 /Distance, WSElev, Q
+         189 /Channel
+           2 /Locations
+           0.000        7.3637814            0.361 /Distance, WSElev, Q
+        2562.000        7.3637717            0.733 /Distance, WSElev, Q
+         190 /Channel
+           2 /Locations
+           0.000        7.3637717            0.243 /Distance, WSElev, Q
+        2315.000        7.3637629            0.538 /Distance, WSElev, Q
+         191 /Channel
+           2 /Locations
+           0.000        7.3637629            0.538 /Distance, WSElev, Q
+        3596.000        7.3637519            0.971 /Distance, WSElev, Q
+         192 /Channel
+           2 /Locations
+           0.000        7.3637519            0.461 /Distance, WSElev, Q
+        1709.000        7.3637474            0.622 /Distance, WSElev, Q
+         193 /Channel
+           2 /Locations
+           0.000        7.3637474           -0.378 /Distance, WSElev, Q
+        1508.000        7.3637450           -0.222 /Distance, WSElev, Q
+         194 /Channel
+           2 /Locations
+           0.000        7.3637450           -0.222 /Distance, WSElev, Q
+        1946.000        7.3637439            0.000 /Distance, WSElev, Q
+         195 /Channel
+           2 /Locations
+           0.000        4.0019839            0.000 /Distance, WSElev, Q
+        3045.000        4.0017347           40.039 /Distance, WSElev, Q
+         196 /Channel
+           2 /Locations
+           0.000        4.0017347           41.579 /Distance, WSElev, Q
+        8526.000        3.9908668          153.822 /Distance, WSElev, Q
+         197 /Channel
+           2 /Locations
+           0.000        3.9908668          154.862 /Distance, WSElev, Q
+        7205.000        3.9855058          282.593 /Distance, WSElev, Q
+         198 /Channel
+           2 /Locations
+           0.000        3.9855058          281.343 /Distance, WSElev, Q
+        7231.000        3.9692613          372.846 /Distance, WSElev, Q
+         199 /Channel
+           2 /Locations
+           0.000        3.9692613          380.686 /Distance, WSElev, Q
+        6662.000        3.9607465          487.225 /Distance, WSElev, Q
+         201 /Channel
+           2 /Locations
+           0.000        3.7670614            0.000 /Distance, WSElev, Q
+        7630.000        3.7611850           89.864 /Distance, WSElev, Q
+         202 /Channel
+           2 /Locations
+           0.000        3.7611850           89.874 /Distance, WSElev, Q
+        7019.000        3.7534924          200.172 /Distance, WSElev, Q
+         203 /Channel
+           2 /Locations
+           0.000        3.7534924          203.922 /Distance, WSElev, Q
+        6789.000        3.7416394          325.258 /Distance, WSElev, Q
+         204 /Channel
+           2 /Locations
+           0.000        3.6209959            6.490 /Distance, WSElev, Q
+        7297.000        3.6095245          159.144 /Distance, WSElev, Q
+         205 /Channel
+           2 /Locations
+           0.000        3.7206173         2860.798 /Distance, WSElev, Q
+        4630.000        3.6095245         3017.272 /Distance, WSElev, Q
+         206 /Channel
+           2 /Locations
+           0.000        3.6095245         3179.495 /Distance, WSElev, Q
+        5533.000        3.5237674         3328.386 /Distance, WSElev, Q
+         207 /Channel
+           2 /Locations
+           0.000        3.5237674         3327.476 /Distance, WSElev, Q
+        2534.000        3.4721082         3421.510 /Distance, WSElev, Q
+         208 /Channel
+           2 /Locations
+           0.000        3.4721082         3422.280 /Distance, WSElev, Q
+        4235.000        3.3813061         3584.689 /Distance, WSElev, Q
+         209 /Channel
+           2 /Locations
+           0.000        3.3813061         3586.289 /Distance, WSElev, Q
+        3553.000        3.3025865         3731.175 /Distance, WSElev, Q
+         210 /Channel
+           2 /Locations
+           0.000        3.3025865         3730.505 /Distance, WSElev, Q
+        3636.000        3.2001025         3891.595 /Distance, WSElev, Q
+         211 /Channel
+           2 /Locations
+           0.000        3.2001025         3894.965 /Distance, WSElev, Q
+        4032.000        3.1019160         4076.910 /Distance, WSElev, Q
+         212 /Channel
+           2 /Locations
+           0.000        3.1019160         4076.170 /Distance, WSElev, Q
+        6906.000        2.9324483         4358.841 /Distance, WSElev, Q
+         213 /Channel
+           2 /Locations
+           0.000        2.9324483         4360.831 /Distance, WSElev, Q
+        4893.000        2.8221622         4532.254 /Distance, WSElev, Q
+         214 /Channel
+           2 /Locations
+           0.000        2.8166673         -772.556 /Distance, WSElev, Q
+        4500.000        2.8209801         -707.245 /Distance, WSElev, Q
+         215 /Channel
+           3 /Locations
+           0.000        4.3446483        -6185.911 /Distance, WSElev, Q
+        6475.500        4.3547335        -9968.946 /Distance, WSElev, Q
+       12951.000        4.3698527       -14067.216 /Distance, WSElev, Q
+         216 /Channel
+           2 /Locations
+           0.000        2.8110642         -900.151 /Distance, WSElev, Q
+        8000.000        2.8166673         -770.876 /Distance, WSElev, Q
+         217 /Channel
+           2 /Locations
+           0.000        2.7921424          786.444 /Distance, WSElev, Q
+        4240.000        2.7774507          845.278 /Distance, WSElev, Q
+         218 /Channel
+           2 /Locations
+           0.000        2.7774507          844.648 /Distance, WSElev, Q
+        4301.000        2.7620250          901.828 /Distance, WSElev, Q
+         219 /Channel
+           2 /Locations
+           0.000        2.7620250          342.493 /Distance, WSElev, Q
+        2136.000        2.7592818          363.939 /Distance, WSElev, Q
+         220 /Channel
+           2 /Locations
+           0.000        2.7592818          363.939 /Distance, WSElev, Q
+        2926.000        2.7557780          392.434 /Distance, WSElev, Q
+         221 /Channel
+           2 /Locations
+           0.000        2.7620250          558.925 /Distance, WSElev, Q
+        2456.000        2.7557780          575.677 /Distance, WSElev, Q
+         222 /Channel
+           2 /Locations
+           0.000        2.7557780          378.508 /Distance, WSElev, Q
+        2745.000        2.7522866          404.255 /Distance, WSElev, Q
+         223 /Channel
+           2 /Locations
+           0.000        2.7522866          404.255 /Distance, WSElev, Q
+        2602.000        2.7491702          427.506 /Distance, WSElev, Q
+         224 /Channel
+           2 /Locations
+           0.000        2.7557780          589.603 /Distance, WSElev, Q
+        2793.000        2.7491702          607.213 /Distance, WSElev, Q
+         225 /Channel
+           2 /Locations
+           0.000        2.7491702         1033.679 /Distance, WSElev, Q
+        2722.000        2.7462604         1073.819 /Distance, WSElev, Q
+         226 /Channel
+           2 /Locations
+           0.000        2.7619149        -2040.119 /Distance, WSElev, Q
+        4153.000        2.7538642        -1993.448 /Distance, WSElev, Q
+         227 /Channel
+           2 /Locations
+           0.000        2.7538642        -1994.648 /Distance, WSElev, Q
+        4789.000        2.7484732        -1914.903 /Distance, WSElev, Q
+         228 /Channel
+           2 /Locations
+           0.000        2.7484732        -1914.473 /Distance, WSElev, Q
+        3218.000        2.7463724        -1849.794 /Distance, WSElev, Q
+         229 /Channel
+           2 /Locations
+           0.000        2.7463724        -1845.424 /Distance, WSElev, Q
+        3048.000        2.7455221        -1785.171 /Distance, WSElev, Q
+         230 /Channel
+           2 /Locations
+           0.000        2.7455221        -1821.090 /Distance, WSElev, Q
+        5712.000        2.7462604        -1714.628 /Distance, WSElev, Q
+         231 /Channel
+           2 /Locations
+           0.000        2.7462604         -639.029 /Distance, WSElev, Q
+        4313.000        2.7560481         -586.790 /Distance, WSElev, Q
+         232 /Channel
+           2 /Locations
+           0.000        2.7921424         4900.064 /Distance, WSElev, Q
+        3088.000        2.7803337         4953.342 /Distance, WSElev, Q
+         233 /Channel
+           2 /Locations
+           0.000        2.7826426         -335.975 /Distance, WSElev, Q
+        4028.000        2.7699880         -484.942 /Distance, WSElev, Q
+         234 /Channel
+           2 /Locations
+           0.000        2.7699880         -486.172 /Distance, WSElev, Q
+        4922.000        2.7648171         -629.793 /Distance, WSElev, Q
+         235 /Channel
+           2 /Locations
+           0.000        2.7648171         -623.293 /Distance, WSElev, Q
+        3920.000        2.7681396         -709.797 /Distance, WSElev, Q
+         236 /Channel
+           2 /Locations
+           0.000        2.7681396         -122.805 /Distance, WSElev, Q
+        3609.000        2.7363281         -176.890 /Distance, WSElev, Q
+         237 /Channel
+           2 /Locations
+           0.000        2.7363281         -177.330 /Distance, WSElev, Q
+        4263.000        2.7093017         -194.790 /Distance, WSElev, Q
+         238 /Channel
+           2 /Locations
+           0.000        2.7093017         -630.107 /Distance, WSElev, Q
+        5724.000        2.7055870         -640.302 /Distance, WSElev, Q
+         239 /Channel
+           2 /Locations
+           0.000        2.7055870         -321.137 /Distance, WSElev, Q
+        3820.000        2.7683676         -347.000 /Distance, WSElev, Q
+         240 /Channel
+           2 /Locations
+           0.000        2.7683676         -347.470 /Distance, WSElev, Q
+        3571.000        2.8493097         -394.101 /Distance, WSElev, Q
+         241 /Channel
+           2 /Locations
+           0.000        2.8493097         -389.351 /Distance, WSElev, Q
+        5416.000        2.9687257         -484.020 /Distance, WSElev, Q
+         242 /Channel
+           2 /Locations
+           0.000        2.9687257         -481.050 /Distance, WSElev, Q
+        4661.000        3.0065369         -693.438 /Distance, WSElev, Q
+         243 /Channel
+           2 /Locations
+           0.000        3.0065369         -693.688 /Distance, WSElev, Q
+        5093.000        3.0379612         -988.101 /Distance, WSElev, Q
+         244 /Channel
+           2 /Locations
+           0.000        3.0379612        -1784.378 /Distance, WSElev, Q
+        4803.000        3.0769870        -2113.087 /Distance, WSElev, Q
+         245 /Channel
+           2 /Locations
+           0.000        3.0337512         -530.874 /Distance, WSElev, Q
+        4331.000        3.0379612         -794.978 /Distance, WSElev, Q
+         246 /Channel
+           2 /Locations
+           0.000        3.0306825         -218.419 /Distance, WSElev, Q
+        4948.000        3.0337512         -536.964 /Distance, WSElev, Q
+         247 /Channel
+           2 /Locations
+           0.000        3.0260805          -84.141 /Distance, WSElev, Q
+        5009.000        3.0306825         -221.539 /Distance, WSElev, Q
+         248 /Channel
+           2 /Locations
+           0.000        3.0770374        -7543.650 /Distance, WSElev, Q
+        3449.000        3.1271632        -7804.412 /Distance, WSElev, Q
+         249 /Channel
+           2 /Locations
+           0.000        3.1271632        -7804.412 /Distance, WSElev, Q
+        6333.000        3.2123210        -8669.434 /Distance, WSElev, Q
+         250 /Channel
+           2 /Locations
+           0.000        3.2123210        -2393.870 /Distance, WSElev, Q
+        6303.000        3.2029977        -3024.329 /Distance, WSElev, Q
+         251 /Channel
+           2 /Locations
+           0.000        3.2123210        -6275.563 /Distance, WSElev, Q
+        2612.000        3.2330148        -6486.166 /Distance, WSElev, Q
+         252 /Channel
+           2 /Locations
+           0.000        2.7434260            0.460 /Distance, WSElev, Q
+        4298.000        2.7446506           47.494 /Distance, WSElev, Q
+         253 /Channel
+           2 /Locations
+           0.000        2.7446506           47.284 /Distance, WSElev, Q
+        4723.000        2.7476646          100.869 /Distance, WSElev, Q
+         254 /Channel
+           2 /Locations
+           0.000        2.7476646           99.559 /Distance, WSElev, Q
+        5177.000        2.7525983          159.294 /Distance, WSElev, Q
+         255 /Channel
+           2 /Locations
+           0.000        2.7525983        -1087.364 /Distance, WSElev, Q
+        3227.000        2.7560481        -1035.856 /Distance, WSElev, Q
+         257 /Channel
+           2 /Locations
+           0.000        2.7525983         1245.708 /Distance, WSElev, Q
+        2723.000        2.7531863         1268.825 /Distance, WSElev, Q
+         258 /Channel
+           2 /Locations
+           0.000        2.8676260         -396.587 /Distance, WSElev, Q
+        4295.000        2.8540805         -703.071 /Distance, WSElev, Q
+         259 /Channel
+           2 /Locations
+           0.000        2.8540805         -703.351 /Distance, WSElev, Q
+        3086.000        2.8551744         -888.006 /Distance, WSElev, Q
+         260 /Channel
+           2 /Locations
+           0.000        4.3698527       -14067.216 /Distance, WSElev, Q
+        2146.000        4.3778165       -15405.242 /Distance, WSElev, Q
+         261 /Channel
+           2 /Locations
+           0.000        3.6045035            0.000 /Distance, WSElev, Q
+        7394.000        3.6034546         -371.515 /Distance, WSElev, Q
+         262 /Channel
+           2 /Locations
+           0.000        3.6034546          706.055 /Distance, WSElev, Q
+        5717.000        3.5651744          507.769 /Distance, WSElev, Q
+         263 /Channel
+           2 /Locations
+           0.000        3.6034546        -1076.470 /Distance, WSElev, Q
+        4293.000        3.6240826        -1214.978 /Distance, WSElev, Q
+         264 /Channel
+           2 /Locations
+           0.000        3.3395648        -4274.116 /Distance, WSElev, Q
+        9400.000        3.4597349        -5009.934 /Distance, WSElev, Q
+         265 /Channel
+           2 /Locations
+           0.000        3.4597349        -6260.194 /Distance, WSElev, Q
+        4265.000        3.5651744        -6601.563 /Distance, WSElev, Q
+         266 /Channel
+           2 /Locations
+           0.000        3.5651744        -1495.851 /Distance, WSElev, Q
+        4850.000        3.6240826        -1727.002 /Distance, WSElev, Q
+         267 /Channel
+           2 /Locations
+           0.000        3.5651744        -4597.944 /Distance, WSElev, Q
+        4496.000        3.6240826        -4848.949 /Distance, WSElev, Q
+         268 /Channel
+           2 /Locations
+           0.000        3.4597349        -1667.859 /Distance, WSElev, Q
+        5552.000        3.5507658        -1902.101 /Distance, WSElev, Q
+         269 /Channel
+           4 /Locations
+           0.000        3.5507658        -6564.402 /Distance, WSElev, Q
+        5687.667        3.6663932        -6803.177 /Distance, WSElev, Q
+       11375.333        3.7591765        -7051.578 /Distance, WSElev, Q
+       17063.000        3.8254255        -7283.627 /Distance, WSElev, Q
+         270 /Channel
+           2 /Locations
+           0.000        3.8254255       -10750.545 /Distance, WSElev, Q
+        3908.000        3.8935149       -10901.767 /Distance, WSElev, Q
+         271 /Channel
+           3 /Locations
+           0.000        3.7396219         -176.235 /Distance, WSElev, Q
+        6487.500        3.7584371         -449.556 /Distance, WSElev, Q
+       12975.000        3.7704904         -731.312 /Distance, WSElev, Q
+         272 /Channel
+           3 /Locations
+           0.000        3.7704904         -731.312 /Distance, WSElev, Q
+        7001.000        3.7834641         -967.596 /Distance, WSElev, Q
+       14002.000        3.8254255        -1172.522 /Distance, WSElev, Q
+         273 /Channel
+           2 /Locations
+           0.000        3.6240826        -7790.929 /Distance, WSElev, Q
+        4983.000        3.7396219        -8010.858 /Distance, WSElev, Q
+         274 /Channel
+           3 /Locations
+           0.000        3.7396219        -7821.814 /Distance, WSElev, Q
+        6470.000        4.0364074        -8234.887 /Distance, WSElev, Q
+       12940.000        4.3446483        -8558.601 /Distance, WSElev, Q
+         275 /Channel
+           4 /Locations
+           0.000        4.3446483        -2359.120 /Distance, WSElev, Q
+        6136.333        4.3595989        -2657.722 /Distance, WSElev, Q
+       12272.667        4.3711434        -2995.665 /Distance, WSElev, Q
+       18409.000        4.3778165        -3497.649 /Distance, WSElev, Q
+         276 /Channel
+           2 /Locations
+           0.000        3.4293071       -14019.358 /Distance, WSElev, Q
+        6850.000        3.5460738       -14654.577 /Distance, WSElev, Q
+         277 /Channel
+           3 /Locations
+           0.000        3.5460738       -21530.180 /Distance, WSElev, Q
+        5052.500        3.6747276       -22126.475 /Distance, WSElev, Q
+       10105.000        3.7788448       -22701.598 /Distance, WSElev, Q
+         278 /Channel
+           2 /Locations
+           0.000        3.7788448       -30103.429 /Distance, WSElev, Q
+        5854.000        3.8935149       -30781.352 /Distance, WSElev, Q
+         279 /Channel
+           2 /Locations
+           0.000        3.8935149       -44169.445 /Distance, WSElev, Q
+        8937.000        4.0729368       -45131.959 /Distance, WSElev, Q
+         280 /Channel
+           3 /Locations
+           0.000        3.7806683        -1895.555 /Distance, WSElev, Q
+        5682.000        3.8351406        -2227.336 /Distance, WSElev, Q
+       11364.000        3.8935149        -2485.937 /Distance, WSElev, Q
+         281 /Channel
+           2 /Locations
+           0.000        4.6815617        15083.852 /Distance, WSElev, Q
+        3300.000        4.6689375        13957.584 /Distance, WSElev, Q
+         282 /Channel
+           2 /Locations
+           0.000        4.6689375        14047.743 /Distance, WSElev, Q
+        3300.000        4.6391982        12914.579 /Distance, WSElev, Q
+         283 /Channel
+           2 /Locations
+           0.000        4.6391982         6406.846 /Distance, WSElev, Q
+        7500.000        4.5080427         6069.719 /Distance, WSElev, Q
+         284 /Channel
+           2 /Locations
+           0.000        4.5080427       -60464.219 /Distance, WSElev, Q
+        6063.000        4.5852368       -61375.537 /Distance, WSElev, Q
+         285 /Channel
+           2 /Locations
+           0.000        4.7540472         4458.232 /Distance, WSElev, Q
+        4500.000        4.7403305         3541.532 /Distance, WSElev, Q
+         286 /Channel
+           2 /Locations
+           0.000        4.7745459        10556.228 /Distance, WSElev, Q
+        5374.000        4.7540472         9271.863 /Distance, WSElev, Q
+         287 /Channel
+           2 /Locations
+           0.000        4.7403305       -71673.138 /Distance, WSElev, Q
+        6123.000        4.7529605       -72848.089 /Distance, WSElev, Q
+         288 /Channel
+           3 /Locations
+           0.000        4.7529605       -58013.670 /Distance, WSElev, Q
+        5161.500        4.8368072       -58616.508 /Distance, WSElev, Q
+       10323.000        4.9369574       -59301.067 /Distance, WSElev, Q
+         289 /Channel
+           2 /Locations
+           0.000        4.7529605       -14834.419 /Distance, WSElev, Q
+        7760.000        4.8716780       -15391.979 /Distance, WSElev, Q
+         290 /Channel
+           2 /Locations
+           0.000        4.8604900      -225498.998 /Distance, WSElev, Q
+        6226.000        4.8955434      -228222.330 /Distance, WSElev, Q
+         291 /Channel
+           2 /Locations
+           0.000        4.8955434      -238415.429 /Distance, WSElev, Q
+        4657.000        4.9369574      -240729.360 /Distance, WSElev, Q
+         292 /Channel
+           2 /Locations
+           0.000        4.8716780         9286.961 /Distance, WSElev, Q
+        3912.000        4.8604900         8294.928 /Distance, WSElev, Q
+         293 /Channel
+           2 /Locations
+           0.000        4.8955434        10193.099 /Distance, WSElev, Q
+        2758.000        4.8716780         9856.942 /Distance, WSElev, Q
+         294 /Channel
+           2 /Locations
+           0.000        4.8716780       -14821.998 /Distance, WSElev, Q
+        4836.000        4.9369574       -15954.902 /Distance, WSElev, Q
+         295 /Channel
+           2 /Locations
+           0.000        4.6726832        -4785.791 /Distance, WSElev, Q
+        2300.000        4.7540472        -4813.630 /Distance, WSElev, Q
+         296 /Channel
+           2 /Locations
+           0.000        4.6694590        -1180.182 /Distance, WSElev, Q
+        3000.000        4.6726832        -1254.259 /Distance, WSElev, Q
+         297 /Channel
+           2 /Locations
+           0.000        4.6689375          -90.159 /Distance, WSElev, Q
+        5030.000        4.6694590        -3568.547 /Distance, WSElev, Q
+         299 /Channel
+           2 /Locations
+           0.000        4.6391982         6507.733 /Distance, WSElev, Q
+        5322.000        4.5852368         6243.273 /Distance, WSElev, Q
+         300 /Channel
+           2 /Locations
+           0.000        4.5852368       -55132.264 /Distance, WSElev, Q
+        4759.000        4.6441290       -55914.795 /Distance, WSElev, Q
+         301 /Channel
+           2 /Locations
+           0.000        4.6694590        -2388.364 /Distance, WSElev, Q
+        3000.000        4.6726832        -3531.531 /Distance, WSElev, Q
+         307 /Channel
+           3 /Locations
+           0.000        4.9123034          -84.110 /Distance, WSElev, Q
+        6750.000        4.9122157          -42.120 /Distance, WSElev, Q
+       13500.000        4.9121865            0.000 /Distance, WSElev, Q
+         308 /Channel
+           3 /Locations
+           0.000        4.9138051          -87.956 /Distance, WSElev, Q
+        6250.000        4.9130307          -86.155 /Distance, WSElev, Q
+       12500.000        4.9123034          -84.110 /Distance, WSElev, Q
+         309 /Channel
+           2 /Locations
+           0.000        4.1530762       -19343.118 /Distance, WSElev, Q
+        7593.000        4.3751930       -20124.775 /Distance, WSElev, Q
+         310 /Channel
+           2 /Locations
+           0.000        3.9383147       -18771.633 /Distance, WSElev, Q
+        8100.000        4.1530762       -19434.374 /Distance, WSElev, Q
+         311 /Channel
+           4 /Locations
+           0.000        2.8894568           27.338 /Distance, WSElev, Q
+        6212.667        2.9113936         -394.269 /Distance, WSElev, Q
+       12425.333        2.9475585         -925.698 /Distance, WSElev, Q
+       18638.000        2.9766303        -1642.347 /Distance, WSElev, Q
+         312 /Channel
+           3 /Locations
+           0.000        2.8894568          -12.118 /Distance, WSElev, Q
+        5692.500        2.8864747         -481.669 /Distance, WSElev, Q
+       11385.000        2.8938260         -988.146 /Distance, WSElev, Q
+         313 /Channel
+           4 /Locations
+           0.000        2.9766303        -2080.497 /Distance, WSElev, Q
+        5258.000        3.0037363        -2719.163 /Distance, WSElev, Q
+       10516.000        3.0352741        -3323.553 /Distance, WSElev, Q
+       15774.000        3.0631422        -4080.068 /Distance, WSElev, Q
+         314 /Channel
+           2 /Locations
+           0.000        3.0631422        -4147.432 /Distance, WSElev, Q
+        8130.000        3.1077378        -5514.894 /Distance, WSElev, Q
+         315 /Channel
+           2 /Locations
+           0.000        3.1077378         1021.742 /Distance, WSElev, Q
+        7400.000        3.0873785          171.480 /Distance, WSElev, Q
+         316 /Channel
+           2 /Locations
+           0.000        3.1077378        -6536.636 /Distance, WSElev, Q
+        2755.000        3.1307279        -6829.608 /Distance, WSElev, Q
+         317 /Channel
+           4 /Locations
+           0.000        3.0007629          745.073 /Distance, WSElev, Q
+        5140.667        2.9758839          360.345 /Distance, WSElev, Q
+       10281.333        2.9703212           -9.966 /Distance, WSElev, Q
+       15422.000        2.9766303         -446.850 /Distance, WSElev, Q
+         318 /Channel
+           2 /Locations
+           0.000        3.0616024          391.085 /Distance, WSElev, Q
+        5030.000        3.0631422          -93.754 /Distance, WSElev, Q
+         319 /Channel
+           3 /Locations
+           0.000        3.2443026         3811.661 /Distance, WSElev, Q
+        5562.000        3.2187876         3188.628 /Distance, WSElev, Q
+       11124.000        3.1900837         2619.750 /Distance, WSElev, Q
+         320 /Channel
+           4 /Locations
+           0.000        3.0007629         -744.113 /Distance, WSElev, Q
+        5265.667        3.0177437        -1400.265 /Distance, WSElev, Q
+       10531.333        3.0397101        -1950.863 /Distance, WSElev, Q
+       15797.000        3.0616024        -2426.429 /Distance, WSElev, Q
+         321 /Channel
+           2 /Locations
+           0.000        3.0932708         3633.097 /Distance, WSElev, Q
+        7625.000        3.0616024         2818.954 /Distance, WSElev, Q
+         322 /Channel
+           3 /Locations
+           0.000        3.1436582         4586.875 /Distance, WSElev, Q
+        5175.500        3.1171551         4151.398 /Distance, WSElev, Q
+       10351.000        3.0932708         3633.097 /Distance, WSElev, Q
+         323 /Channel
+           2 /Locations
+           0.000        3.0532009         1138.334 /Distance, WSElev, Q
+        6101.000        3.1037868          693.426 /Distance, WSElev, Q
+         324 /Channel
+           2 /Locations
+           0.000        3.1037868          693.426 /Distance, WSElev, Q
+        5416.000        3.1436582          262.251 /Distance, WSElev, Q
+         325 /Channel
+           2 /Locations
+           0.000        3.1436582        -4303.514 /Distance, WSElev, Q
+        9962.000        3.2443026        -5237.537 /Distance, WSElev, Q
+         326 /Channel
+           2 /Locations
+           0.000        3.2443026        -9032.729 /Distance, WSElev, Q
+        8225.000        3.3542977        -9667.730 /Distance, WSElev, Q
+         327 /Channel
+           3 /Locations
+           0.000        3.3542977        -9648.580 /Distance, WSElev, Q
+        5470.500        3.3959104       -10402.714 /Distance, WSElev, Q
+       10941.000        3.4281820       -11200.944 /Distance, WSElev, Q
+         328 /Channel
+           2 /Locations
+           0.000        3.4281820       -11200.944 /Distance, WSElev, Q
+        7158.000        3.4701389       -12028.897 /Distance, WSElev, Q
+         329 /Channel
+           2 /Locations
+           0.000        2.7556863          834.561 /Distance, WSElev, Q
+        4845.000        2.7379031          887.199 /Distance, WSElev, Q
+         330 /Channel
+           2 /Locations
+           0.000        2.7379031          887.199 /Distance, WSElev, Q
+        4591.000        2.7483537          849.052 /Distance, WSElev, Q
+         331 /Channel
+           2 /Locations
+           0.000        2.7483537          799.752 /Distance, WSElev, Q
+        2145.000        2.7588609          757.942 /Distance, WSElev, Q
+         332 /Channel
+           2 /Locations
+           0.000        2.7588609          455.332 /Distance, WSElev, Q
+        7103.000        2.8173931          294.128 /Distance, WSElev, Q
+         333 /Channel
+           2 /Locations
+           0.000        2.7588609          301.680 /Distance, WSElev, Q
+        3369.000        2.7543570          263.805 /Distance, WSElev, Q
+         334 /Channel
+           3 /Locations
+           0.000        2.7863326          404.457 /Distance, WSElev, Q
+        6148.000        2.7456152          425.177 /Distance, WSElev, Q
+       12296.000        2.7371161          434.840 /Distance, WSElev, Q
+         335 /Channel
+           2 /Locations
+           0.000        2.7371161          434.840 /Distance, WSElev, Q
+        7128.000        2.7399449          427.515 /Distance, WSElev, Q
+         336 /Channel
+           2 /Locations
+           0.000        2.7399449          427.515 /Distance, WSElev, Q
+        5953.000        2.7543570          398.113 /Distance, WSElev, Q
+         337 /Channel
+           2 /Locations
+           0.000        2.7543570          751.873 /Distance, WSElev, Q
+        7882.000        2.7057501          679.044 /Distance, WSElev, Q
+         338 /Channel
+           2 /Locations
+           0.000        2.7057501          679.044 /Distance, WSElev, Q
+        9962.000        2.7067619          549.003 /Distance, WSElev, Q
+         339 /Channel
+           2 /Locations
+           0.000        2.7067619          350.929 /Distance, WSElev, Q
+        5963.000        2.7599541          186.334 /Distance, WSElev, Q
+         340 /Channel
+           2 /Locations
+           0.000        2.7599541          186.334 /Distance, WSElev, Q
+        7356.000        2.8297417         -101.202 /Distance, WSElev, Q
+         341 /Channel
+           2 /Locations
+           0.000        2.8297417         -749.836 /Distance, WSElev, Q
+        7139.000        2.8775180        -1243.350 /Distance, WSElev, Q
+         342 /Channel
+           2 /Locations
+           0.000        2.8775180        -1243.350 /Distance, WSElev, Q
+        7380.000        2.9346851        -1761.149 /Distance, WSElev, Q
+         343 /Channel
+           2 /Locations
+           0.000        2.9346851        -2856.058 /Distance, WSElev, Q
+        4443.000        2.9878622        -3163.139 /Distance, WSElev, Q
+         344 /Channel
+           2 /Locations
+           0.000        2.9878622        -3163.139 /Distance, WSElev, Q
+        7088.000        3.0532009        -3766.766 /Distance, WSElev, Q
+         345 /Channel
+           2 /Locations
+           0.000        3.0532009        -4887.339 /Distance, WSElev, Q
+        8752.000        3.1404656        -5871.362 /Distance, WSElev, Q
+         346 /Channel
+           2 /Locations
+           0.000        3.1404656        -5831.782 /Distance, WSElev, Q
+        8189.000        3.2132279        -6894.716 /Distance, WSElev, Q
+         347 /Channel
+           3 /Locations
+           0.000        3.2132279        -6894.716 /Distance, WSElev, Q
+        5124.500        3.2529698        -7425.094 /Distance, WSElev, Q
+       10249.000        3.3168466        -7835.663 /Distance, WSElev, Q
+         348 /Channel
+           2 /Locations
+           0.000        3.3168466        -8481.227 /Distance, WSElev, Q
+        7902.000        3.4193380        -9778.788 /Distance, WSElev, Q
+         349 /Channel
+           2 /Locations
+           0.000        3.4193380        -9778.788 /Distance, WSElev, Q
+        9672.000        3.5039473       -11080.149 /Distance, WSElev, Q
+         350 /Channel
+           2 /Locations
+           0.000        2.6434984            0.600 /Distance, WSElev, Q
+        5905.000        2.6493537          -60.979 /Distance, WSElev, Q
+         351 /Channel
+           3 /Locations
+           0.000        2.6493537          -60.979 /Distance, WSElev, Q
+        5208.500        2.6662088         -127.395 /Distance, WSElev, Q
+       10417.000        2.7067619         -211.834 /Distance, WSElev, Q
+         352 /Channel
+           2 /Locations
+           0.000        2.8003017            0.840 /Distance, WSElev, Q
+        6066.000        2.8066025         -282.720 /Distance, WSElev, Q
+         353 /Channel
+           2 /Locations
+           0.000        2.8066025         -282.720 /Distance, WSElev, Q
+        8793.000        2.8297417         -658.854 /Distance, WSElev, Q
+         354 /Channel
+           3 /Locations
+           0.000        2.8757746           -8.150 /Distance, WSElev, Q
+        5195.000        2.8819062         -214.802 /Distance, WSElev, Q
+       10390.000        2.8944281         -420.863 /Distance, WSElev, Q
+         355 /Channel
+           3 /Locations
+           0.000        2.8944281         -420.863 /Distance, WSElev, Q
+        6828.000        2.9127279         -751.360 /Distance, WSElev, Q
+       13656.000        2.9346851        -1114.679 /Distance, WSElev, Q
+         356 /Channel
+           2 /Locations
+           0.000        2.7543570          -89.555 /Distance, WSElev, Q
+        4249.000        2.8173931         -121.631 /Distance, WSElev, Q
+         357 /Channel
+           2 /Locations
+           0.000        2.8173931          177.937 /Distance, WSElev, Q
+        5023.000        2.8725480           68.070 /Distance, WSElev, Q
+         358 /Channel
+           2 /Locations
+           0.000        2.8725480           68.070 /Distance, WSElev, Q
+        3621.000        2.9140029          -50.822 /Distance, WSElev, Q
+         359 /Channel
+           2 /Locations
+           0.000        2.9140029          -47.922 /Distance, WSElev, Q
+        3398.000        2.9542975         -179.563 /Distance, WSElev, Q
+         360 /Channel
+           2 /Locations
+           0.000        2.9542975         -179.563 /Distance, WSElev, Q
+        9416.000        3.0636357         -619.768 /Distance, WSElev, Q
+         361 /Channel
+           2 /Locations
+           0.000        3.0636357         -623.848 /Distance, WSElev, Q
+        5297.000        3.1232454         -890.821 /Distance, WSElev, Q
+         362 /Channel
+           3 /Locations
+           0.000        3.1232454         -890.821 /Distance, WSElev, Q
+        5366.500        3.1808823        -1221.846 /Distance, WSElev, Q
+       10733.000        3.2260536        -1549.906 /Distance, WSElev, Q
+         363 /Channel
+           2 /Locations
+           0.000        3.2260536        -1543.636 /Distance, WSElev, Q
+        6133.000        3.2710736        -1943.604 /Distance, WSElev, Q
+         364 /Channel
+           2 /Locations
+           0.000        3.2710736        -1943.604 /Distance, WSElev, Q
+        7126.000        3.3168466        -2522.342 /Distance, WSElev, Q
+         365 /Channel
+           2 /Locations
+           0.000        2.7468825            0.000 /Distance, WSElev, Q
+        3940.000        2.7483537          -49.289 /Distance, WSElev, Q
+         366 /Channel
+           2 /Locations
+           0.000        3.8761136         3625.693 /Distance, WSElev, Q
+        6324.000        3.7326315         3503.045 /Distance, WSElev, Q
+         367 /Channel
+           2 /Locations
+           0.000        3.7326315         3500.445 /Distance, WSElev, Q
+        4221.000        3.6486013         3417.685 /Distance, WSElev, Q
+         368 /Channel
+           2 /Locations
+           0.000        3.6486013         3417.685 /Distance, WSElev, Q
+        6610.000        3.5411941         3285.836 /Distance, WSElev, Q
+         369 /Channel
+           2 /Locations
+           0.000        3.5411941         3292.796 /Distance, WSElev, Q
+        8772.000        3.4262201         3097.854 /Distance, WSElev, Q
+         370 /Channel
+           2 /Locations
+           0.000        3.4262201         3097.854 /Distance, WSElev, Q
+        7738.000        3.3920055         2863.214 /Distance, WSElev, Q
+         371 /Channel
+           2 /Locations
+           0.000        3.3920055         2862.464 /Distance, WSElev, Q
+        7766.000        3.3627391         2636.949 /Distance, WSElev, Q
+         372 /Channel
+           2 /Locations
+           0.000        3.3627391         2636.949 /Distance, WSElev, Q
+        8624.000        3.3464178         2370.717 /Distance, WSElev, Q
+         373 /Channel
+           2 /Locations
+           0.000        3.3464178         2372.197 /Distance, WSElev, Q
+        9831.000        3.3272874         2045.926 /Distance, WSElev, Q
+         374 /Channel
+           2 /Locations
+           0.000        3.3272874         2045.926 /Distance, WSElev, Q
+        6080.000        3.3168466         1863.438 /Distance, WSElev, Q
+         375 /Channel
+           3 /Locations
+           0.000        4.1604509           -0.300 /Distance, WSElev, Q
+        7000.000        4.1611487           89.621 /Distance, WSElev, Q
+       14000.000        4.1624481          178.064 /Distance, WSElev, Q
+         376 /Channel
+           3 /Locations
+           0.000        4.1624481          177.014 /Distance, WSElev, Q
+        6000.000        4.1632506          250.229 /Distance, WSElev, Q
+       12000.000        4.1632608          319.312 /Distance, WSElev, Q
+         377 /Channel
+           3 /Locations
+           0.000        4.1632608          412.482 /Distance, WSElev, Q
+        5698.500        4.1570355          471.995 /Distance, WSElev, Q
+       11397.000        4.1495927          522.714 /Distance, WSElev, Q
+         378 /Channel
+           5 /Locations
+           0.000        4.1495927          522.294 /Distance, WSElev, Q
+        5000.000        4.1426705          557.084 /Distance, WSElev, Q
+       10000.000        4.1362085          580.251 /Distance, WSElev, Q
+       15000.000        4.1314060          589.392 /Distance, WSElev, Q
+       20000.000        4.1296500          582.260 /Distance, WSElev, Q
+         379 /Channel
+           2 /Locations
+           0.000        4.1449831         3144.705 /Distance, WSElev, Q
+        3300.000        4.1296500         3134.277 /Distance, WSElev, Q
+         380 /Channel
+           2 /Locations
+           0.000        4.1296500         3716.537 /Distance, WSElev, Q
+        9200.000        4.0357961         3653.127 /Distance, WSElev, Q
+         381 /Channel
+           3 /Locations
+           0.000        4.0357961         3653.327 /Distance, WSElev, Q
+        5227.000        3.9791290         3578.321 /Distance, WSElev, Q
+       10454.000        3.9637518         3465.154 /Distance, WSElev, Q
+         382 /Channel
+           3 /Locations
+           0.000        3.9637518         1039.583 /Distance, WSElev, Q
+        6170.000        3.9397002          936.335 /Distance, WSElev, Q
+       12340.000        3.9476210          801.018 /Distance, WSElev, Q
+         383 /Channel
+           3 /Locations
+           0.000        4.0818169         2324.643 /Distance, WSElev, Q
+        6264.000        4.0157833         2240.805 /Distance, WSElev, Q
+       12528.000        3.9648058         2099.535 /Distance, WSElev, Q
+         384 /Channel
+           3 /Locations
+           0.000        3.9648058         2104.475 /Distance, WSElev, Q
+        5288.500        3.9486975         1937.468 /Distance, WSElev, Q
+       10577.000        3.9476210         1730.406 /Distance, WSElev, Q
+         385 /Channel
+           2 /Locations
+           0.000        3.9476210         2526.004 /Distance, WSElev, Q
+        8928.000        3.9659186         1848.489 /Distance, WSElev, Q
+         386 /Channel
+           4 /Locations
+           0.000        3.9659186         1850.599 /Distance, WSElev, Q
+        5231.333        3.9839524         1333.353 /Distance, WSElev, Q
+       10462.667        4.0065629          918.486 /Distance, WSElev, Q
+       15694.000        4.0296315          423.406 /Distance, WSElev, Q
+         387 /Channel
+           3 /Locations
+           0.000        4.0296315          455.896 /Distance, WSElev, Q
+        5679.000        4.0530314         -200.143 /Distance, WSElev, Q
+       11358.000        4.0750209         -975.625 /Distance, WSElev, Q
+         388 /Channel
+           3 /Locations
+           0.000        3.9637518         2432.191 /Distance, WSElev, Q
+        6153.500        3.8238406         2294.093 /Distance, WSElev, Q
+       12307.000        3.6677409         2086.933 /Distance, WSElev, Q
+         389 /Channel
+           2 /Locations
+           0.000        3.6677409         2093.013 /Distance, WSElev, Q
+        8822.000        3.6110700         1704.410 /Distance, WSElev, Q
+         390 /Channel
+           4 /Locations
+           0.000        3.6110700         1708.350 /Distance, WSElev, Q
+        6005.333        3.5985573         1429.551 /Distance, WSElev, Q
+       12010.667        3.6044966         1140.002 /Distance, WSElev, Q
+       18016.000        3.6216214          839.019 /Distance, WSElev, Q
+         391 /Channel
+           4 /Locations
+           0.000        2.7563077            0.000 /Distance, WSElev, Q
+        6593.667        2.7571434        -1115.056 /Distance, WSElev, Q
+       13187.333        2.7597844        -2224.735 /Distance, WSElev, Q
+       19781.000        2.7644855        -3309.233 /Distance, WSElev, Q
+         392 /Channel
+           5 /Locations
+           0.000        2.7644855        -3274.753 /Distance, WSElev, Q
+        5974.250        2.7720849        -4209.505 /Distance, WSElev, Q
+       11948.500        2.7826345        -5111.157 /Distance, WSElev, Q
+       17922.750        2.7962827        -5970.992 /Distance, WSElev, Q
+       23897.000        2.8134001        -6800.796 /Distance, WSElev, Q
+         393 /Channel
+           4 /Locations
+           0.000        2.8134001        -6789.836 /Distance, WSElev, Q
+        5171.667        2.8309648        -7506.409 /Distance, WSElev, Q
+       10343.333        2.8528266        -8207.280 /Distance, WSElev, Q
+       15515.000        2.8809894        -8893.488 /Distance, WSElev, Q
+         394 /Channel
+           5 /Locations
+           0.000        2.8809894        -8892.948 /Distance, WSElev, Q
+        5315.250        2.9172947        -9611.485 /Distance, WSElev, Q
+       10630.500        2.9579598       -10341.359 /Distance, WSElev, Q
+       15945.750        3.0022399       -11064.767 /Distance, WSElev, Q
+       21261.000        3.0496651       -11778.197 /Distance, WSElev, Q
+         395 /Channel
+           4 /Locations
+           0.000        3.0496651       -11778.197 /Distance, WSElev, Q
+        5363.667        3.0996502       -12482.768 /Distance, WSElev, Q
+       10727.333        3.1513038       -13182.119 /Distance, WSElev, Q
+       16091.000        3.2041103       -13898.626 /Distance, WSElev, Q
+         396 /Channel
+           5 /Locations
+           0.000        3.2041103       -13867.276 /Distance, WSElev, Q
+        6075.750        3.2707380       -14754.498 /Distance, WSElev, Q
+       12151.500        3.3408996       -15587.686 /Distance, WSElev, Q
+       18227.250        3.4210678       -16406.665 /Distance, WSElev, Q
+       24303.000        3.4908094       -17348.755 /Distance, WSElev, Q
+         397 /Channel
+           3 /Locations
+           0.000        3.4908094       -17347.385 /Distance, WSElev, Q
+        7415.500        3.5528330       -18614.279 /Distance, WSElev, Q
+       14831.000        3.6216214       -19911.613 /Distance, WSElev, Q
+         398 /Channel
+           5 /Locations
+           0.000        3.6216214       -80812.197 /Distance, WSElev, Q
+        5338.250        3.7877975       -81868.960 /Distance, WSElev, Q
+       10676.500        3.9223460       -83291.742 /Distance, WSElev, Q
+       16014.750        3.9837327       -84584.899 /Distance, WSElev, Q
+       21353.000        4.0750209       -86001.746 /Distance, WSElev, Q
+         399 /Channel
+           4 /Locations
+           0.000        3.6185600           -0.240 /Distance, WSElev, Q
+        5700.000        3.6135689         -469.799 /Distance, WSElev, Q
+       11400.000        3.6032118         -952.872 /Distance, WSElev, Q
+       17100.000        3.5954319        -1524.142 /Distance, WSElev, Q
+         400 /Channel
+           2 /Locations
+           0.000        3.5954319        -1424.162 /Distance, WSElev, Q
+        6300.000        3.5908931        -2383.218 /Distance, WSElev, Q
+         401 /Channel
+           6 /Locations
+           0.000        3.6622731            9.300 /Distance, WSElev, Q
+        5140.000        3.6590440         -739.311 /Distance, WSElev, Q
+       10280.000        3.6507608        -1463.024 /Distance, WSElev, Q
+       15420.000        3.6407455        -2154.233 /Distance, WSElev, Q
+       20560.000        3.6342574        -2968.640 /Distance, WSElev, Q
+       25700.000        3.6287840        -3884.165 /Distance, WSElev, Q
+         402 /Channel
+           3 /Locations
+           0.000        3.6503196           39.340 /Distance, WSElev, Q
+        7300.000        3.6427358        -1902.674 /Distance, WSElev, Q
+       14600.000        3.6287840        -4207.605 /Distance, WSElev, Q
+         403 /Channel
+           2 /Locations
+           0.000        3.6287840        -8078.460 /Distance, WSElev, Q
+        6200.000        3.6122588        -9381.963 /Distance, WSElev, Q
+         404 /Channel
+           2 /Locations
+           0.000        3.6122588       -57471.200 /Distance, WSElev, Q
+        2600.000        3.5908931       -58177.771 /Distance, WSElev, Q
+         405 /Channel
+           2 /Locations
+           0.000        3.5908931       -60560.989 /Distance, WSElev, Q
+        4000.000        3.6216214       -61779.333 /Distance, WSElev, Q
+         406 /Channel
+           2 /Locations
+           0.000        3.6638109          -50.000 /Distance, WSElev, Q
+        8900.000        3.6506158         -397.680 /Distance, WSElev, Q
+         407 /Channel
+           2 /Locations
+           0.000        3.6506158         -397.680 /Distance, WSElev, Q
+        7700.000        3.6328155        -1000.733 /Distance, WSElev, Q
+         408 /Channel
+           2 /Locations
+           0.000        3.6328155        -1000.733 /Distance, WSElev, Q
+        7500.000        3.6225929        -1976.496 /Distance, WSElev, Q
+         409 /Channel
+           3 /Locations
+           0.000        3.6225929        -1973.376 /Distance, WSElev, Q
+        7050.000        3.6164708        -3193.399 /Distance, WSElev, Q
+       14100.000        3.6122588        -4245.782 /Distance, WSElev, Q
+         410 /Channel
+           3 /Locations
+           0.000        5.7910586        10299.906 /Distance, WSElev, Q
+        7023.500        5.6868342        10657.093 /Distance, WSElev, Q
+       14047.000        5.6154518        11018.763 /Distance, WSElev, Q
+         411 /Channel
+           4 /Locations
+           0.000        5.6154518        11017.303 /Distance, WSElev, Q
+        6206.667        5.5575982        11277.301 /Distance, WSElev, Q
+       12413.333        5.5182268        11504.463 /Distance, WSElev, Q
+       18620.000        5.4803637        11734.186 /Distance, WSElev, Q
+         412 /Channel
+           4 /Locations
+           0.000        5.4803637        11736.016 /Distance, WSElev, Q
+        5780.000        5.4107626        11958.914 /Distance, WSElev, Q
+       11560.000        5.3225756        12248.514 /Distance, WSElev, Q
+       17340.000        5.2299973        12519.369 /Distance, WSElev, Q
+         413 /Channel
+           3 /Locations
+           0.000        5.2299973        12531.019 /Distance, WSElev, Q
+        5914.000        5.1211288        12811.855 /Distance, WSElev, Q
+       11828.000        5.0238402        13061.153 /Distance, WSElev, Q
+         414 /Channel
+           5 /Locations
+           0.000        5.0238402        13068.763 /Distance, WSElev, Q
+        6044.250        4.9044723        13354.109 /Distance, WSElev, Q
+       12088.500        4.8280149        13584.880 /Distance, WSElev, Q
+       18132.750        4.7497757        13805.144 /Distance, WSElev, Q
+       24177.000        4.6780419        13990.372 /Distance, WSElev, Q
+         415 /Channel
+           2 /Locations
+           0.000        4.6780419        14200.452 /Distance, WSElev, Q
+        6300.000        4.5904721        14398.485 /Distance, WSElev, Q
+         416 /Channel
+           6 /Locations
+           0.000        4.5904721        14401.895 /Distance, WSElev, Q
+        5083.600        4.5072148        14564.313 /Distance, WSElev, Q
+       10167.200        4.4048536        14703.209 /Distance, WSElev, Q
+       15250.800        4.3545907        14801.107 /Distance, WSElev, Q
+       20334.400        4.3113621        14865.238 /Distance, WSElev, Q
+       25418.000        4.2826063        14922.770 /Distance, WSElev, Q
+         417 /Channel
+           2 /Locations
+           0.000        4.2826063        14937.110 /Distance, WSElev, Q
+        6133.000        4.2356623        14982.778 /Distance, WSElev, Q
+         418 /Channel
+           3 /Locations
+           0.000        4.2356623        14984.298 /Distance, WSElev, Q
+        6781.000        4.1924817        14995.846 /Distance, WSElev, Q
+       13562.000        4.1449831        14964.804 /Distance, WSElev, Q
+         419 /Channel
+           2 /Locations
+           0.000        4.1449831        11825.959 /Distance, WSElev, Q
+        8273.000        4.0818169        11722.593 /Distance, WSElev, Q
+         420 /Channel
+           3 /Locations
+           0.000        4.0818169         9392.290 /Distance, WSElev, Q
+        7387.000        4.0087234         9280.121 /Distance, WSElev, Q
+       14774.000        3.9554783         9128.386 /Distance, WSElev, Q
+         421 /Channel
+           3 /Locations
+           0.000        3.9554783         9121.476 /Distance, WSElev, Q
+        6604.500        3.9198033         8942.824 /Distance, WSElev, Q
+       13209.000        3.8921137         8721.668 /Distance, WSElev, Q
+         422 /Channel
+           2 /Locations
+           0.000        3.8921137         8721.898 /Distance, WSElev, Q
+        5317.000        3.8761136         8521.625 /Distance, WSElev, Q
+         423 /Channel
+           3 /Locations
+           0.000        3.8761136         4893.993 /Distance, WSElev, Q
+        5827.500        3.8788648         4708.014 /Distance, WSElev, Q
+       11655.000        3.8819229         4472.658 /Distance, WSElev, Q
+         424 /Channel
+           3 /Locations
+           0.000        3.8819229         4484.138 /Distance, WSElev, Q
+        7082.500        3.8903319         4141.870 /Distance, WSElev, Q
+       14165.000        3.9074746         3746.403 /Distance, WSElev, Q
+         426 /Channel
+           2 /Locations
+           0.000        3.9074746         3744.953 /Distance, WSElev, Q
+        8874.000        3.9362295         3102.585 /Distance, WSElev, Q
+         427 /Channel
+           3 /Locations
+           0.000        3.9362295         3099.185 /Distance, WSElev, Q
+        5732.500        3.9578622         2520.183 /Distance, WSElev, Q
+       11465.000        3.9861886         1910.977 /Distance, WSElev, Q
+         428 /Channel
+           2 /Locations
+           0.000        3.9861886         1907.277 /Distance, WSElev, Q
+        8769.000        4.0344051          907.881 /Distance, WSElev, Q
+         429 /Channel
+           2 /Locations
+           0.000        4.0344051          907.881 /Distance, WSElev, Q
+        8661.000        4.0750209         -769.773 /Distance, WSElev, Q
+         430 /Channel
+           3 /Locations
+           0.000        4.0750209       -87681.054 /Distance, WSElev, Q
+        6965.500        4.1399993       -91101.142 /Distance, WSElev, Q
+       13931.000        4.2036509       -94800.367 /Distance, WSElev, Q
+         431 /Channel
+           3 /Locations
+           0.000        4.2036509       -94799.337 /Distance, WSElev, Q
+        6891.500        4.2896199       -98732.650 /Distance, WSElev, Q
+       13783.000        4.3751930      -103081.855 /Distance, WSElev, Q
+         432 /Channel
+           4 /Locations
+           0.000        4.3751930       -15855.157 /Distance, WSElev, Q
+        5270.667        4.4194991       -16854.053 /Distance, WSElev, Q
+       10541.333        4.4585011       -17787.376 /Distance, WSElev, Q
+       15812.000        4.4920858       -18760.973 /Distance, WSElev, Q
+         433 /Channel
+           3 /Locations
+           0.000        4.3751930      -107346.273 /Distance, WSElev, Q
+        6067.000        4.4308819      -110791.249 /Distance, WSElev, Q
+       12134.000        4.4920858      -114157.756 /Distance, WSElev, Q
+         434 /Channel
+           5 /Locations
+           0.000        4.4920858      -132915.069 /Distance, WSElev, Q
+        5035.250        4.5330033      -135596.370 /Distance, WSElev, Q
+       10070.500        4.5760688      -138064.542 /Distance, WSElev, Q
+       15105.750        4.6269980      -140444.833 /Distance, WSElev, Q
+       20141.000        4.6815617      -142811.671 /Distance, WSElev, Q
+         435 /Channel
+           3 /Locations
+           0.000        4.6815617      -157896.294 /Distance, WSElev, Q
+        5413.500        4.7282014      -160631.092 /Distance, WSElev, Q
+       10827.000        4.7745459      -163293.080 /Distance, WSElev, Q
+         436 /Channel
+           2 /Locations
+           0.000        4.7745459      -173848.427 /Distance, WSElev, Q
+        7094.000        4.8604900      -178599.045 /Distance, WSElev, Q
+         437 /Channel
+           5 /Locations
+           0.000        4.9369574      -310960.027 /Distance, WSElev, Q
+        5050.000        4.9781259      -313854.863 /Distance, WSElev, Q
+       10100.000        5.0226065      -316290.416 /Distance, WSElev, Q
+       15150.000        5.0889655      -318387.810 /Distance, WSElev, Q
+       20200.000        5.1397658      -320503.567 /Distance, WSElev, Q
+         438 /Channel
+           3 /Locations
+           0.000        5.2600939      -216855.249 /Distance, WSElev, Q
+        6050.000        5.3112789      -219544.847 /Distance, WSElev, Q
+       12100.000        5.4126445      -222216.688 /Distance, WSElev, Q
+         439 /Channel
+           3 /Locations
+           0.000        5.4126445      -172936.327 /Distance, WSElev, Q
+        5100.000        5.4739480      -175593.376 /Distance, WSElev, Q
+       10200.000        5.5388768      -178103.960 /Distance, WSElev, Q
+         440 /Channel
+           3 /Locations
+           0.000        5.5388768      -228754.669 /Distance, WSElev, Q
+        7400.000        5.6662336      -234175.585 /Distance, WSElev, Q
+       14800.000        5.7603742      -237292.063 /Distance, WSElev, Q
+         441 /Channel
+           2 /Locations
+           0.000        5.7603742      -484143.362 /Distance, WSElev, Q
+        5398.000        5.7686000      -486995.933 /Distance, WSElev, Q
+         442 /Channel
+           3 /Locations
+           0.000        4.9369574        -5025.302 /Distance, WSElev, Q
+        5350.000        5.0285301        -5152.155 /Distance, WSElev, Q
+       10700.000        5.1633596        -5288.595 /Distance, WSElev, Q
+         443 /Channel
+           3 /Locations
+           0.000        5.1397658      -210584.605 /Distance, WSElev, Q
+        5750.000        5.1987101      -213635.958 /Distance, WSElev, Q
+       11500.000        5.2600939      -216855.249 /Distance, WSElev, Q
+         444 /Channel
+           3 /Locations
+           0.000        5.2411693       -58792.022 /Distance, WSElev, Q
+        6315.500        5.2723594       -61341.744 /Distance, WSElev, Q
+       12631.000        5.4233140       -64182.417 /Distance, WSElev, Q
+         445 /Channel
+           2 /Locations
+           0.000        5.4233140       -64182.417 /Distance, WSElev, Q
+        9098.000        5.5512585       -69081.706 /Distance, WSElev, Q
+         447 /Channel
+           3 /Locations
+           0.000        5.3104813       -78939.579 /Distance, WSElev, Q
+        5450.000        5.3532741       -80200.072 /Distance, WSElev, Q
+       10900.000        5.4166165       -82520.922 /Distance, WSElev, Q
+         448 /Channel
+           2 /Locations
+           0.000        5.4166165       -66458.915 /Distance, WSElev, Q
+        8200.000        5.4516811       -75342.933 /Distance, WSElev, Q
+         449 /Channel
+           2 /Locations
+           0.000        5.4432508       -30789.357 /Distance, WSElev, Q
+        7000.000        5.4516811       -34579.385 /Distance, WSElev, Q
+         450 /Channel
+           3 /Locations
+           0.000        5.3104813        38012.012 /Distance, WSElev, Q
+        5000.000        5.2815001        37001.313 /Distance, WSElev, Q
+       10000.000        5.2411693        35964.691 /Distance, WSElev, Q
+         451 /Channel
+           4 /Locations
+           0.000        5.4516811      -148092.565 /Distance, WSElev, Q
+        5266.667        5.5722319      -151560.049 /Distance, WSElev, Q
+       10533.333        5.6302527      -154880.237 /Distance, WSElev, Q
+       15800.000        5.6705201      -158077.523 /Distance, WSElev, Q
+         452 /Channel
+           2 /Locations
+           0.000        5.4126445       -49280.361 /Distance, WSElev, Q
+        9000.000        5.5388768       -50650.708 /Distance, WSElev, Q
+         453 /Channel
+           3 /Locations
+           0.000        5.5512585       -69081.706 /Distance, WSElev, Q
+        7214.000        5.6140690       -74975.331 /Distance, WSElev, Q
+       14428.000        5.6705201       -80502.051 /Distance, WSElev, Q
+         454 /Channel
+           3 /Locations
+           0.000        5.6705201      -238579.575 /Distance, WSElev, Q
+        6100.000        5.7149194      -243370.054 /Distance, WSElev, Q
+       12200.000        5.7603742      -246851.298 /Distance, WSElev, Q
+         455 /Channel
+           2 /Locations
+           0.000        3.7390006            0.000 /Distance, WSElev, Q
+        3000.000        3.7395642          -52.045 /Distance, WSElev, Q
+         456 /Channel
+           3 /Locations
+           0.000        3.7395642          -52.045 /Distance, WSElev, Q
+        5100.000        3.7407526         -780.292 /Distance, WSElev, Q
+       10200.000        3.7474611        -1505.047 /Distance, WSElev, Q
+         457 /Channel
+           4 /Locations
+           0.000        5.0683972            0.000 /Distance, WSElev, Q
+        5200.000        5.0684698          -25.732 /Distance, WSElev, Q
+       10400.000        5.0686881          -58.812 /Distance, WSElev, Q
+       15600.000        5.0690574         -106.952 /Distance, WSElev, Q
+         458 /Channel
+           2 /Locations
+           0.000        5.5294280            0.000 /Distance, WSElev, Q
+        8189.000        5.5243932         -866.444 /Distance, WSElev, Q
+         459 /Channel
+           2 /Locations
+           0.000        5.5243932        -2242.523 /Distance, WSElev, Q
+        3546.000        5.5161903        -2667.697 /Distance, WSElev, Q
+         460 /Channel
+           3 /Locations
+           0.000        5.5161903        -4340.660 /Distance, WSElev, Q
+        5728.000        5.5106518        -4799.796 /Distance, WSElev, Q
+       11456.000        5.4994528        -5301.018 /Distance, WSElev, Q
+         461 /Channel
+           3 /Locations
+           0.000        5.4994528        -5273.972 /Distance, WSElev, Q
+        5464.500        5.4911251        -5773.682 /Distance, WSElev, Q
+       10929.000        5.4812705        -6232.259 /Distance, WSElev, Q
+         462 /Channel
+           2 /Locations
+           0.000        5.4812705        -6232.259 /Distance, WSElev, Q
+        7577.000        5.4707496        -7097.862 /Distance, WSElev, Q
+         463 /Channel
+           2 /Locations
+           0.000        5.4707496        -8137.416 /Distance, WSElev, Q
+        7670.000        5.4594117        -8763.695 /Distance, WSElev, Q
+         464 /Channel
+           3 /Locations
+           0.000        5.4566224        -2973.700 /Distance, WSElev, Q
+        5333.000        5.4523291        -3525.978 /Distance, WSElev, Q
+       10666.000        5.4460016        -4074.624 /Distance, WSElev, Q
+         465 /Channel
+           2 /Locations
+           0.000        5.4460016        -6845.181 /Distance, WSElev, Q
+        3782.000        5.4471540        -7330.445 /Distance, WSElev, Q
+         466 /Channel
+           2 /Locations
+           0.000        5.4471540        -7330.445 /Distance, WSElev, Q
+        6218.000        5.4432508        -9317.862 /Distance, WSElev, Q
+         467 /Channel
+           2 /Locations
+           0.000        3.7474611        -1505.047 /Distance, WSElev, Q
+        7000.000        3.8745367        -1709.443 /Distance, WSElev, Q
+         468 /Channel
+           3 /Locations
+           0.000        3.8745367        -1709.443 /Distance, WSElev, Q
+        7000.000        4.5058034        -1836.170 /Distance, WSElev, Q
+       14000.000        5.0775340        -1955.499 /Distance, WSElev, Q
+         469 /Channel
+           2 /Locations
+           0.000        5.0775340        -1337.485 /Distance, WSElev, Q
+        9552.000        5.3243808        -1489.038 /Distance, WSElev, Q
+         470 /Channel
+           3 /Locations
+           0.000        5.3651535        -1915.699 /Distance, WSElev, Q
+        5577.000        5.4078164        -2023.716 /Distance, WSElev, Q
+       11154.000        5.4460016        -2130.209 /Distance, WSElev, Q
+         471 /Channel
+           2 /Locations
+           0.000        5.4388214         -505.709 /Distance, WSElev, Q
+        7216.000        5.4460016         -640.348 /Distance, WSElev, Q
+         472 /Channel
+           3 /Locations
+           0.000        5.4208596          -81.517 /Distance, WSElev, Q
+        6116.500        5.4174834         -200.135 /Distance, WSElev, Q
+       12233.000        5.4212135         -297.786 /Distance, WSElev, Q
+         473 /Channel
+           2 /Locations
+           0.000        5.4225745            0.000 /Distance, WSElev, Q
+        3909.000        5.4208596          -81.517 /Distance, WSElev, Q
+         474 /Channel
+           2 /Locations
+           0.000        5.3243808        -1831.828 /Distance, WSElev, Q
+        4692.000        5.3651535        -1915.699 /Distance, WSElev, Q
+         475 /Channel
+           2 /Locations
+           0.000        5.4364909            0.000 /Distance, WSElev, Q
+        6300.000        5.4319657          -69.412 /Distance, WSElev, Q
+         476 /Channel
+           2 /Locations
+           0.000        5.0690574         -106.952 /Distance, WSElev, Q
+        9200.000        5.3288880         -142.488 /Distance, WSElev, Q
+         477 /Channel
+           2 /Locations
+           0.000        5.3288880         -831.836 /Distance, WSElev, Q
+        4000.000        5.4319657         -878.533 /Distance, WSElev, Q
+         478 /Channel
+           2 /Locations
+           0.000        5.4319657         -947.944 /Distance, WSElev, Q
+        4137.000        5.4707496        -1039.554 /Distance, WSElev, Q
+         479 /Channel
+           3 /Locations
+           0.000        5.3288880          689.348 /Distance, WSElev, Q
+        5280.000        5.3075784          589.407 /Distance, WSElev, Q
+       10560.000        5.2897456          471.326 /Distance, WSElev, Q
+         480 /Channel
+           3 /Locations
+           0.000        5.2897456         -178.508 /Distance, WSElev, Q
+        6501.000        5.3115045         -261.810 /Distance, WSElev, Q
+       13002.000        5.3243808         -342.790 /Distance, WSElev, Q
+         481 /Channel
+           2 /Locations
+           0.000        5.0775340         -618.014 /Distance, WSElev, Q
+        2078.000        5.2897456         -649.834 /Distance, WSElev, Q
+         483 /Channel
+           3 /Locations
+           0.000        5.5388880            0.000 /Distance, WSElev, Q
+        6750.000        5.5336288         -261.339 /Distance, WSElev, Q
+       13500.000        5.5243932         -519.140 /Distance, WSElev, Q
+         484 /Channel
+           5 /Locations
+           0.000        4.5428589         -129.204 /Distance, WSElev, Q
+        5425.000        4.5589103         -778.527 /Distance, WSElev, Q
+       10850.000        4.7756026        -1146.059 /Distance, WSElev, Q
+       16275.000        5.1179215        -1449.386 /Distance, WSElev, Q
+       21700.000        5.5161903        -1672.963 /Distance, WSElev, Q
+         485 /Channel
+           2 /Locations
+           0.000        5.5033425            0.000 /Distance, WSElev, Q
+        6000.000        5.4994528         -130.297 /Distance, WSElev, Q
+         486 /Channel
+           3 /Locations
+           0.000        5.5425148         -301.076 /Distance, WSElev, Q
+        5769.000        5.5332380         -520.419 /Distance, WSElev, Q
+       11538.000        5.5243932         -856.938 /Distance, WSElev, Q
+         487 /Channel
+           2 /Locations
+           0.000        4.5433973            0.000 /Distance, WSElev, Q
+        3500.000        4.5428589         -129.204 /Distance, WSElev, Q
+         488 /Channel
+           2 /Locations
+           0.000        5.5007462            0.000 /Distance, WSElev, Q
+        6052.000        5.4967445          -78.404 /Distance, WSElev, Q
+         489 /Channel
+           2 /Locations
+           0.000        5.4994528         -157.342 /Distance, WSElev, Q
+        1930.000        5.4967445         -201.998 /Distance, WSElev, Q
+         490 /Channel
+           2 /Locations
+           0.000        5.4967445         -280.402 /Distance, WSElev, Q
+        8824.000        5.4844707         -487.390 /Distance, WSElev, Q
+         491 /Channel
+           3 /Locations
+           0.000        5.4844707         -487.390 /Distance, WSElev, Q
+        5476.500        5.4762719         -607.080 /Distance, WSElev, Q
+       10953.000        5.4718113         -730.764 /Distance, WSElev, Q
+         497 /Channel
+           2 /Locations
+           0.000        5.4858417            0.000 /Distance, WSElev, Q
+        7449.000        5.4794323         -101.108 /Distance, WSElev, Q
+         498 /Channel
+           3 /Locations
+           0.000        5.4794323         -622.026 /Distance, WSElev, Q
+        5174.500        5.4709978         -812.440 /Distance, WSElev, Q
+       10349.000        5.4602057        -1003.610 /Distance, WSElev, Q
+         499 /Channel
+           2 /Locations
+           0.000        5.4602057        -1303.434 /Distance, WSElev, Q
+        5920.000        5.4442834        -1616.884 /Distance, WSElev, Q
+         500 /Channel
+           2 /Locations
+           0.000        5.4212135         -393.811 /Distance, WSElev, Q
+        3011.000        5.4304752         -439.516 /Distance, WSElev, Q
+         501 /Channel
+           2 /Locations
+           0.000        5.4304752         -439.516 /Distance, WSElev, Q
+        3814.000        5.4388214         -505.709 /Distance, WSElev, Q
+         502 /Channel
+           3 /Locations
+           0.000        5.5024493            0.000 /Distance, WSElev, Q
+        7150.000        5.4964072          -84.815 /Distance, WSElev, Q
+       14300.000        5.4794323         -183.239 /Distance, WSElev, Q
+         503 /Channel
+           3 /Locations
+           0.000        5.4794323          337.679 /Distance, WSElev, Q
+        5083.500        5.4676998          286.696 /Distance, WSElev, Q
+       10167.000        5.4622728          111.934 /Distance, WSElev, Q
+         505 /Channel
+           2 /Locations
+           0.000        5.4622728          111.934 /Distance, WSElev, Q
+        3226.000        5.4602057         -252.104 /Distance, WSElev, Q
+         506 /Channel
+           2 /Locations
+           0.000        5.4641479            0.000 /Distance, WSElev, Q
+        6836.000        5.4602057          -47.720 /Distance, WSElev, Q
+         507 /Channel
+           2 /Locations
+           0.000        5.5538024            0.000 /Distance, WSElev, Q
+        5262.000        5.5508750         -126.840 /Distance, WSElev, Q
+         508 /Channel
+           2 /Locations
+           0.000        5.5508750         -126.840 /Distance, WSElev, Q
+        6213.000        5.5425148         -301.076 /Distance, WSElev, Q
+         509 /Channel
+           3 /Locations
+           0.000        5.4495751            0.000 /Distance, WSElev, Q
+        5703.500        5.4482396          -73.603 /Distance, WSElev, Q
+       11407.000        5.4442834         -148.459 /Distance, WSElev, Q
+         511 /Channel
+           2 /Locations
+           0.000        4.8604900        -4363.160 /Distance, WSElev, Q
+        5773.000        4.8993796        -4623.989 /Distance, WSElev, Q
+         512 /Channel
+           2 /Locations
+           0.000        4.8993796        -4623.989 /Distance, WSElev, Q
+        6038.000        4.9631967        -4825.374 /Distance, WSElev, Q
+         513 /Channel
+           7 /Locations
+           0.000        4.9991507        -4825.374 /Distance, WSElev, Q
+        5240.833        5.0468120        -5056.324 /Distance, WSElev, Q
+       10481.667        5.1045029        -5310.088 /Distance, WSElev, Q
+       15722.500        5.1621422        -5541.982 /Distance, WSElev, Q
+       20963.333        5.2221177        -5782.597 /Distance, WSElev, Q
+       26204.167        5.2722192        -5976.746 /Distance, WSElev, Q
+       31445.000        5.3255540        -6191.553 /Distance, WSElev, Q
+         515 /Channel
+           3 /Locations
+           0.000        5.3255540        -6191.553 /Distance, WSElev, Q
+        6146.000        5.3931481        -6458.889 /Distance, WSElev, Q
+       12292.000        5.4442834        -6752.921 /Distance, WSElev, Q
+         516 /Channel
+           2 /Locations
+           0.000        5.4442834        -8518.264 /Distance, WSElev, Q
+        8664.000        5.4590854        -9070.551 /Distance, WSElev, Q
+         517 /Channel
+           3 /Locations
+           0.000        5.4590854        -9070.551 /Distance, WSElev, Q
+        6454.500        5.4639292        -9532.778 /Distance, WSElev, Q
+       12909.000        5.4718113       -10091.996 /Distance, WSElev, Q
+         522 /Channel
+           5 /Locations
+           0.000        5.4718113       -11001.929 /Distance, WSElev, Q
+        5685.500        5.4700215       -11621.118 /Distance, WSElev, Q
+       11371.000        5.4663591       -12206.777 /Distance, WSElev, Q
+       17056.500        5.4644172       -12863.687 /Distance, WSElev, Q
+       22742.000        5.4620135       -13721.827 /Distance, WSElev, Q
+         523 /Channel
+           3 /Locations
+           0.000        5.4620135       -20195.036 /Distance, WSElev, Q
+        5007.500        5.4531007       -20876.690 /Distance, WSElev, Q
+       10015.000        5.4432508       -21471.495 /Distance, WSElev, Q
+         527 /Channel
+           4 /Locations
+           0.000        5.4900896            0.000 /Distance, WSElev, Q
+        5233.333        5.4873639          -56.567 /Distance, WSElev, Q
+       10466.667        5.4803899         -115.234 /Distance, WSElev, Q
+       15700.000        5.4718113         -179.170 /Distance, WSElev, Q
+         528 /Channel
+           2 /Locations
+           0.000        5.4594117        -6417.134 /Distance, WSElev, Q
+        2107.000        5.4620135        -6473.209 /Distance, WSElev, Q
+         529 /Channel
+           2 /Locations
+           0.000        7.9507067            0.000 /Distance, WSElev, Q
+        1250.000        7.9507067            0.000 /Distance, WSElev, Q
+         530 /Channel
+           3 /Locations
+           0.000        7.9507067            0.000 /Distance, WSElev, Q
+        7125.000        7.9507067            0.000 /Distance, WSElev, Q
+       14250.000        7.9507067            0.000 /Distance, WSElev, Q
+         531 /Channel
+           3 /Locations
+           0.000        7.9507067            0.000 /Distance, WSElev, Q
+        5875.000        7.9507067            0.000 /Distance, WSElev, Q
+       11750.000        7.9507067            0.000 /Distance, WSElev, Q
+         532 /Channel
+           3 /Locations
+           0.000        7.9507067            0.000 /Distance, WSElev, Q
+        7375.000        7.9507067            0.000 /Distance, WSElev, Q
+       14750.000        7.9507067            0.000 /Distance, WSElev, Q
+         537 /Channel
+           2 /Locations
+           0.000        2.9025981           96.025 /Distance, WSElev, Q
+        3500.000        2.9015409           67.083 /Distance, WSElev, Q
+         539 /Channel
+           2 /Locations
+           0.000        2.9015409           36.394 /Distance, WSElev, Q
+        5500.000        2.9011771            0.000 /Distance, WSElev, Q
+         542 /Channel
+           2 /Locations
+           0.000        2.9015409           30.690 /Distance, WSElev, Q
+        4200.000        2.9013212            0.000 /Distance, WSElev, Q
+         543 /Channel
+           2 /Locations
+           0.000        5.4594117        -2346.562 /Distance, WSElev, Q
+        4398.000        5.4566224        -2888.233 /Distance, WSElev, Q
+         544 /Channel
+           2 /Locations
+           0.000        5.4606123            0.000 /Distance, WSElev, Q
+        7164.000        5.4566224          -85.467 /Distance, WSElev, Q
+         549 /Channel
+           2 /Locations
+           0.000        2.7867743           70.000 /Distance, WSElev, Q
+        2501.000        2.7863326           85.470 /Distance, WSElev, Q
+         550 /Channel
+           2 /Locations
+           0.000        2.8251443          290.000 /Distance, WSElev, Q
+        2617.000        2.7863326          301.097 /Distance, WSElev, Q
+         552 /Channel
+           2 /Locations
+           0.000        2.7409208            0.000 /Distance, WSElev, Q
+        9487.000        2.7454297          145.935 /Distance, WSElev, Q
+         553 /Channel
+           3 /Locations
+           0.000        2.7454297          145.935 /Distance, WSElev, Q
+        5059.000        2.7498842          223.368 /Distance, WSElev, Q
+       10118.000        2.7556863          292.349 /Distance, WSElev, Q
+         555 /Channel
+           2 /Locations
+           0.000        2.7458346            0.000 /Distance, WSElev, Q
+        5248.000        2.7469592           76.120 /Distance, WSElev, Q
+         556 /Channel
+           2 /Locations
+           0.000        2.7469592           76.120 /Distance, WSElev, Q
+        7237.000        2.7506197          197.934 /Distance, WSElev, Q
+         557 /Channel
+           2 /Locations
+           0.000        2.7506197          197.934 /Distance, WSElev, Q
+        7701.000        2.7566352          372.228 /Distance, WSElev, Q
+         558 /Channel
+           2 /Locations
+           0.000        2.7566352          439.758 /Distance, WSElev, Q
+        2039.000        2.7556863          461.712 /Distance, WSElev, Q
+         559 /Channel
+           2 /Locations
+           0.000        2.7559353            0.000 /Distance, WSElev, Q
+        4951.000        2.7566352           67.530 /Distance, WSElev, Q
+         560 /Channel
+           2 /Locations
+           0.000        2.7451712            0.000 /Distance, WSElev, Q
+        6244.000        2.7490608         -312.693 /Distance, WSElev, Q
+         561 /Channel
+           2 /Locations
+           0.000        2.7490608         -312.693 /Distance, WSElev, Q
+        6259.000        2.7539412         -823.109 /Distance, WSElev, Q
+         570 /Channel
+           2 /Locations
+           0.000        5.1397658      -107402.774 /Distance, WSElev, Q
+        7400.000        5.2411693      -110487.235 /Distance, WSElev, Q
+         571 /Channel
+           3 /Locations
+           0.000        5.2411693       -36702.574 /Distance, WSElev, Q
+        5575.000        5.2894747       -38423.927 /Distance, WSElev, Q
+       11150.000        5.3104813       -40927.567 /Distance, WSElev, Q
+         572 /Channel
+           2 /Locations
+           0.000        5.4298175       -27244.181 /Distance, WSElev, Q
+        8000.000        5.4516811       -38170.247 /Distance, WSElev, Q
+         573 /Channel
+           2 /Locations
+           0.000        5.4166165       -16062.007 /Distance, WSElev, Q
+        8000.000        5.4298175       -27244.181 /Distance, WSElev, Q
+         574 /Channel
+           3 /Locations
+           0.000        5.1633596       -15513.185 /Distance, WSElev, Q
+        6659.000        5.2184199       -17900.014 /Distance, WSElev, Q
+       13318.000        5.2411693       -20972.053 /Distance, WSElev, Q
+         575 /Channel
+           3 /Locations
+           0.000        5.1633596        10224.590 /Distance, WSElev, Q
+        6500.000        5.1510423         6752.596 /Distance, WSElev, Q
+       13000.000        5.1397658         2516.189 /Distance, WSElev, Q
+         700 /Channel
+           3 /Locations
+           0.000        5.7993526         1258.370 /Distance, WSElev, Q
+        5000.000        5.7960748         1469.168 /Distance, WSElev, Q
+       10000.000        5.7910586         1701.366 /Distance, WSElev, Q
+         701 /Channel
+           3 /Locations
+           0.000        5.8128166          831.589 /Distance, WSElev, Q
+        5000.000        5.8078234         1028.729 /Distance, WSElev, Q
+       10000.000        5.7993526         1258.370 /Distance, WSElev, Q
+         702 /Channel
+           3 /Locations
+           0.000        5.8218655          401.629 /Distance, WSElev, Q
+        5000.000        5.8181175          629.081 /Distance, WSElev, Q
+       10000.000        5.8128166          831.589 /Distance, WSElev, Q
+         703 /Channel
+           3 /Locations
+           0.000        5.8224967            0.000 /Distance, WSElev, Q
+        5000.000        5.8223667          208.637 /Distance, WSElev, Q
+       10000.000        5.8218655          401.629 /Distance, WSElev, Q
+
+    6 /Number of Reservoir
+    1 /Reservoir Number
+    1 /Connections
+       3.7890952E+00 /Yres
+    1 -2.2943958E+03 /Connection, Qres
+    2 /Reservoir Number
+    1 /Connections
+       3.6990700E+00 /Yres
+    1  0.0000000E+00 /Connection, Qres
+    3 /Reservoir Number
+    2 /Connections
+       2.7068160E+00 /Yres
+    1 -4.5010636E+02 /Connection, Qres
+    2  3.1650545E+02 /Connection, Qres
+    4 /Reservoir Number
+    6 /Connections
+       3.4007420E+00 /Yres
+    1 -3.0517077E+03 /Connection, Qres
+    2 -2.9237080E+03 /Connection, Qres
+    3 -4.6624509E+03 /Connection, Qres
+    4 -6.8834431E+03 /Connection, Qres
+    5 -7.4018308E+03 /Connection, Qres
+    6  2.4564687E+03 /Connection, Qres
+    5 /Reservoir Number
+    1 /Connections
+       3.0816174E+00 /Yres
+    1 -4.3843454E+04 /Connection, Qres
+    6 /Reservoir Number
+    4 /Connections
+       3.0089586E+00 /Yres
+    1  1.8691194E+02 /Connection, Qres
+    2 -3.1407979E+03 /Connection, Qres
+    3 -3.3500585E+03 /Connection, Qres
+    4 -1.3605685E+03 /Connection, Qres
