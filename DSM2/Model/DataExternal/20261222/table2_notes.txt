@@ -1,3 +1,3 @@
 **Notes:**
 
-¹OMR forecast scenarios are named based on discrete levels. actual average OMRI values for the forecast period are shown in the table. The OMR bin for all three weeks generally reflects the average OMRI for Week 1. However, daily OMRI during and after Week 1 generally fluctuate and do not necessarily match the value in the OMR bin. The OMR bin naming convention is maintained for all tables and figures throughout this report. 
+¹The OMR bins represent the four modeled OMR scenarios (-6,500, -5,000, -3,500, and -2,000 cfs). Actual modeled OMRI values may differ from the corresponding OMR bins due to operational constraints and may fluctuate throughout the forecast period. The OMR bin naming convention is maintained for all tables and figures throughout this report. 
