@@ -29,6 +29,61 @@ from plotly.subplots import make_subplots
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Model"))
 from scenario_discovery import load_scenarios
 
+# Diagnostic RMS screening. Set to False to disable; original DEZOI CSVs remain untouched.
+APPLY_RMS_SCREEN = True
+RMS_THRESHOLD_FTPS = 0.01
+RMS_SCREEN_WEEKS = {"week3"}
+OUTPUT_SUFFIX = ""  # Preserve original output names.
+
+
+def rms_screen_for_scenario(zoi_path, forecast_start, scenario_letter, week_label):
+    """Return per-channel RMS diagnostics from 15-min pumping/no-pumping velocity CSVs.
+
+    The upstream DSM2 workflow calculates hourly mean velocities before KDE.
+    We use exactly the same inclusive weekly boundaries (including midnight
+    at the start of the next week). Input velocities are already rounded to
+    4 decimal places in these saved CSVs, so this is a diagnostic screen.
+    """
+    week_number = int(week_label[-1])
+    start = pd.Timestamp(forecast_start) + pd.Timedelta(days=7 * (week_number - 1))
+    end = start + pd.Timedelta(days=7)
+    arrays = []
+    for suffix in ("", "_NP"):
+        path = os.path.join(zoi_path, f"{forecast_start}_{scenario_letter}{suffix}_output_velocity_by_node.csv")
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"RMS screening requires velocity CSV: {path}")
+        data = pd.read_csv(path, header=[0, 1, 2], index_col=0)
+        data.index = pd.to_datetime(data.index)
+        data = data.loc[start:end]
+        if data.empty:
+            raise ValueError(f"No velocity records for {week_label} in {path}")
+        data = data.apply(pd.to_numeric, errors="coerce").resample("h").mean()
+        rms = np.sqrt(data.pow(2).mean(axis=0))
+        arrays.append(pd.DataFrame({
+            "channel_number": [int(col[1]) for col in rms.index],
+            "rms_ftps": rms.to_numpy(),
+        }))
+    a = arrays[0].rename(columns={"rms_ftps": "rms_pump_ftps"})
+    b = arrays[1].rename(columns={"rms_ftps": "rms_nopump_ftps"})
+    result = a.merge(b, on="channel_number", how="outer", validate="one_to_one", indicator=True)
+    if not (result["_merge"] == "both").all():
+        raise ValueError("Pumping and no-pumping velocity channel lists differ")
+    result = result.drop(columns="_merge")
+    if result[["rms_pump_ftps", "rms_nopump_ftps"]].isna().any().any():
+        raise ValueError("Missing RMS velocity: refusing to silently drop a channel")
+    result["rms_screen_ftps"] = result[["rms_pump_ftps", "rms_nopump_ftps"]].max(axis=1)
+    result["keep_channel"] = result["rms_screen_ftps"] >= RMS_THRESHOLD_FTPS
+    return result
+
+
+def scenario_letter_for_omr(scenarios, omr):
+    matches = [letter for letter, info in scenarios.items() if int(info["omri"]) == int(omr)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one scenario letter for OMR {omr}; got {matches}")
+    return matches[0]
+
+
+
 def parse_omr_flow(filename: str) -> str:
     """Extract the OMR value from a DEZOI filename (DEZOI_OMR_Neg6500_... -> '-6500')."""
     m = re.search(r"OMR_(Neg)?(\d+)_", filename)
@@ -279,6 +334,29 @@ def main():
                   f"LOW(>0.75)={(sub > 0.75).sum()}")
         print("=============================================================")
 
+        # Screen only Week 3. Preserve the original total-channel-length
+        # denominator so excluded lengths are visible as unclassified fractions.
+        original_valid = zoi_channel_group.copy()
+        if APPLY_RMS_SCREEN and week in RMS_SCREEN_WEEKS:
+            screens = []
+            for omr in available_omrs:
+                letter = scenario_letter_for_omr(scen, omr)
+                screen = rms_screen_for_scenario(ZOI_path, Week, letter, week)
+                screen["OMR_Flow"] = int(omr)
+                screens.append(screen)
+            screen_all = pd.concat(screens, ignore_index=True)
+            screen_all.to_csv(f"RMS_screen_{week}_all_OMR{OUTPUT_SUFFIX}.csv", index=False)
+            zoi_channel_group = zoi_channel_group.merge(
+                screen_all[["channel_number", "OMR_Flow", "keep_channel"]],
+                on=["channel_number", "OMR_Flow"], how="left", validate="many_to_one")
+            if zoi_channel_group["keep_channel"].isna().any():
+                raise ValueError("RMS screening missing channel matches in channel-length data")
+            excluded = zoi_channel_group.loc[~zoi_channel_group["keep_channel"]].copy()
+            excluded.groupby("OMR_Flow", as_index=False)["length"].sum().rename(
+                columns={"length": "excluded_length_ft"}).to_csv(
+                f"RMS_excluded_length_{week}{OUTPUT_SUFFIX}.csv", index=False)
+            zoi_channel_group = zoi_channel_group.loc[zoi_channel_group["keep_channel"]].copy()
+            print(f"RMS screen {week}: excluded {len(excluded)} scenario-channel rows")
         # Filter to contours of interest
         filtered_dat_high = zoi_channel_group[zoi_channel_group['overlap'] < 0.25].copy()
         filtered_dat_med = zoi_channel_group[(zoi_channel_group['overlap'] >= 0.25) & 
@@ -332,7 +410,7 @@ def main():
         
         # Calculate total channel length
         total_channel_length = (
-            zoi_channel_group
+            original_valid
             .drop_duplicates(subset='channel_number')
             ['length']
             .sum()
@@ -500,14 +578,14 @@ def main():
             template="plotly_white"
         )
 
-        html_out = f"ZOI_Proportional_ChannelLength_{week}.html"
+        html_out = f"ZOI_Proportional_ChannelLength_{week}{OUTPUT_SUFFIX}.html"
         fig.write_html(html_out, include_plotlyjs="cdn")
 
         # ============================
         # PNG export (Matplotlib)
         # ============================
 
-        png_out = f"ZOI_Proportional_ChannelLength_{week}.png"
+        png_out = f"ZOI_Proportional_ChannelLength_{week}{OUTPUT_SUFFIX}.png"
 
         # Match Plotly / R-style colors
         color_map = {o: mpl_color(o) for o in active_omrs}
@@ -645,13 +723,7 @@ def main():
     # Create Excel workbook
     create_excel_output(template_df, Week1_dates, Week2_dates, Week3_dates, active_omrs)
     
-    # Clean up CSV files
-    csv_files = glob.glob("*.csv")
-    for f in csv_files:
-        try:
-            os.remove(f)
-        except:
-            pass
+    # Preserve diagnostic CSVs; do not delete them after processing.
     
     print("\nProcessing complete!")
 
@@ -790,8 +862,8 @@ def create_excel_output(template_df, Week1_dates, Week2_dates, Week3_dates, omr_
         row += n_bins
     
     # Save workbook
-    wb.save("ChannelLength_Data.xlsx")
-    print("Saved Excel file: ChannelLength_Data.xlsx")
+    wb.save(f"ChannelLength_Data{OUTPUT_SUFFIX}.xlsx")
+    print(f"Saved Excel file: ChannelLength_Data{OUTPUT_SUFFIX}.xlsx")
 
 
 if __name__ == "__main__":

@@ -52,6 +52,65 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from scenario_discovery import load_scenarios
 warnings.filterwarnings("ignore")
 
+# Diagnostic RMS screening. Set to False to disable; original DEZOI CSVs remain untouched.
+APPLY_RMS_SCREEN = True
+RMS_THRESHOLD_FTPS = 0.01
+RMS_SCREEN_WEEKS = {"week3"}
+OUTPUT_SUFFIX = ""  # Preserve original output names.
+
+
+def rms_screen_for_scenario(zoi_path, forecast_start, scenario_letter, week_label):
+    """Return per-channel RMS diagnostics from 15-min pumping/no-pumping velocity CSVs.
+
+    The upstream DSM2 workflow calculates hourly mean velocities before KDE.
+    We use exactly the same inclusive weekly boundaries (including midnight
+    at the start of the next week). Input velocities are already rounded to
+    4 decimal places in these saved CSVs, so this is a diagnostic screen.
+    """
+    week_number = int(week_label[-1])
+    start = pd.Timestamp(forecast_start) + pd.Timedelta(days=7 * (week_number - 1))
+    end = start + pd.Timedelta(days=7)
+    arrays = []
+    for suffix in ("", "_NP"):
+        path = os.path.join(zoi_path, f"{forecast_start}_{scenario_letter}{suffix}_output_velocity_by_node.csv")
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"RMS screening requires velocity CSV: {path}")
+        data = pd.read_csv(path, header=[0, 1, 2], index_col=0)
+        data.index = pd.to_datetime(data.index)
+        data = data.loc[start:end]
+        if data.empty:
+            raise ValueError(f"No velocity records for {week_label} in {path}")
+        data = data.apply(pd.to_numeric, errors="coerce").resample("h").mean()
+        rms = np.sqrt(data.pow(2).mean(axis=0))
+        arrays.append(pd.DataFrame({
+            "channel_number": [int(col[1]) for col in rms.index],
+            "rms_ftps": rms.to_numpy(),
+        }))
+    a = arrays[0].rename(columns={"rms_ftps": "rms_pump_ftps"})
+    b = arrays[1].rename(columns={"rms_ftps": "rms_nopump_ftps"})
+    result = a.merge(b, on="channel_number", how="outer", validate="one_to_one", indicator=True)
+    if not (result["_merge"] == "both").all():
+        raise ValueError("Pumping and no-pumping velocity channel lists differ")
+    result = result.drop(columns="_merge")
+    if result[["rms_pump_ftps", "rms_nopump_ftps"]].isna().any().any():
+        raise ValueError("Missing RMS velocity: refusing to silently drop a channel")
+    result["rms_screen_ftps"] = result[["rms_pump_ftps", "rms_nopump_ftps"]].max(axis=1)
+    result["keep_channel"] = result["rms_screen_ftps"] >= RMS_THRESHOLD_FTPS
+    return result
+
+
+def omr_tag_for_filename(omr):
+    return f"Neg{abs(int(omr))}" if int(omr) < 0 else str(int(omr))
+
+
+def scenario_letter_for_omr(scenarios, omr):
+    matches = [letter for letter, info in scenarios.items() if int(info["omri"]) == int(omr)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one scenario letter for OMR {omr}; got {matches}")
+    return matches[0]
+
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 0.  Parse command-line arguments (mirrors R args <- commandArgs(...))
 # ─────────────────────────────────────────────────────────────────────────────
@@ -417,6 +476,19 @@ for week_num, week_label in enumerate(["week1", "week2", "week3"], start=1):
             flow
         )
 
+        if APPLY_RMS_SCREEN and week_label in RMS_SCREEN_WEEKS:
+            letter = scenario_letter_for_omr(_scen, flow)
+            screen = rms_screen_for_scenario(ZOI_path, Week, letter, week_label)
+            screen["OMR_Flow"] = int(flow)
+            screen.to_csv(os.path.join(week_dir, f"RMS_screen_{week_label}_OMR_{omr_tag_for_filename(flow)}.csv"), index=False)
+            before = len(df_flow)
+            df_flow = df_flow.merge(screen[["channel_number", "keep_channel"]],
+                                    on="channel_number", how="left", validate="many_to_one")
+            if df_flow["keep_channel"].isna().any():
+                raise ValueError(f"Missing velocity RMS for OMR {flow} channels")
+            df_flow = df_flow.loc[df_flow["keep_channel"]].drop(columns="keep_channel").copy()
+            print(f"  OMR {flow}: retained {len(df_flow)} / {before} spatial input rows; "
+                  f"excluded {int((~screen['keep_channel']).sum())} channels")
         if len(df_flow) == 0:
             print(f"Skipping {flow}: no records")
             continue
@@ -581,13 +653,13 @@ for week_num, week_label in enumerate(["week1", "week2", "week3"], start=1):
     ax.spines["right"].set_visible(False)
 
     # ── 7j. Save PNG  (mirrors ggsave) ──────────────────────────────────────
-    out_png = os.path.join(week_dir, f"ZOI_0.75Contour_{week_label}.png")
+    out_png = os.path.join(week_dir, f"ZOI_0.75Contour_{week_label}{OUTPUT_SUFFIX}.png")
     fig.savefig(out_png, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"  Saved: {out_png}")
 
     # ── 7k. Export 0.75-contour shapefile  (mirrors st_write block) ─────────
-    shp_dir = os.path.join(week_dir, f"0.75Contour_{week_label}_shapefile")
+    shp_dir = os.path.join(week_dir, f"0.75Contour_{week_label}{OUTPUT_SUFFIX}_shapefile")
     os.makedirs(shp_dir, exist_ok=True)
 
     sf_rows = []
@@ -608,7 +680,7 @@ for week_num, week_label in enumerate(["week1", "week2", "week3"], start=1):
 
 
     contour_sf = gpd.GeoDataFrame(sf_rows, crs="EPSG:4326")
-    out_shp = os.path.join(shp_dir, f"0.75Contour_{week_label}.shp")
+    out_shp = os.path.join(shp_dir, f"0.75Contour_{week_label}{OUTPUT_SUFFIX}.shp")
     contour_sf.to_file(out_shp)
     print(f"  Saved shapefile: {out_shp}")
     # CARTO basemaps (folium's "cartodbpositron") now need an API key and otherwise
@@ -649,7 +721,7 @@ for week_num, week_label in enumerate(["week1", "week2", "week3"], start=1):
 
     folium.LayerControl(collapsed=False).add_to(m)
 
-    out_html = os.path.join(week_dir, f"ZOI_Map_{week_label}.html")
+    out_html = os.path.join(week_dir, f"ZOI_Map_{week_label}{OUTPUT_SUFFIX}.html")
     m.save(out_html)
 
     print(f"  Saved HTML map: {out_html}")
